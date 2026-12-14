@@ -27,8 +27,7 @@ for variant in original migrated; do
   for opt in 0 3; do
     export E7_MIR_OPT="$opt"
     (cd "$kani"; cargo +nightly-2026-11-23 test --locked -p kani-compiler --bin kani-compiler -- e7_required_constants_in_tree --nocapture --test-threads=1) 2>&1 | tee "$out/kani-$variant-$opt.log"
-    grep '^IN_TREE' "$out/kani-$variant-$opt.log" > "$out/kani-$variant-$opt.tsv"
-    test "$(wc -l < "$out/kani-$variant-$opt.tsv")" = 11
+    python3 "$root/integration/parse_kani.py" "$out/kani-$variant-$opt.log" "$out/kani-$variant-$opt.tsv"
   done
 done
 for opt in 0 3; do
