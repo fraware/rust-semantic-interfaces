@@ -1,0 +1,46 @@
+name: E4 required constants
+on:
+  push:
+    branches: ['research/e4-required-constants']
+    paths: ['e4/**', '.github/workflows/e4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned compiler and rustc-dev
+        shell: bash
+        run: |
+          mkdir -p evidence-e4
+          git rev-parse HEAD > evidence-e4/revision.txt
+          rustup toolchain install nightly-2026-12-14 --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-e4/install.log
+          compiler="$(rustup which --toolchain nightly-2026-12-14 rustc)"
+          "$compiler" -vV | tee evidence-e4/compiler.txt
+          grep -Fx 'commit-hash: a27f10be2667d9e20097e243fd5e9c25c6b5c7fe' evidence-e4/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "E4_COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "E4_SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Build read-only projection
+        shell: bash
+        run: |
+          "$E4_COMPILER" --edition=2021 e4/driver.rs -L "native=$E4_SYSROOT/lib" -o evidence-e4/driver 2>&1 | tee evidence-e4/build.log
+      - name: Execute public MIR and source comparison
+        run: python3 e4/check.py --rustc "$E4_COMPILER" --sysroot "$E4_SYSROOT" --driver evidence-e4/driver --out evidence-e4/results.json
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e4-required-constants
+          path: |
+            evidence-e4/*.txt
+            evidence-e4/*.log
+            evidence-e4/*.json
+          if-no-files-found: error
+          retention-days: 30
