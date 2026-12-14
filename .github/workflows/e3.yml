@@ -31,6 +31,9 @@ jobs:
         shell: bash
         run: |
           "$E3_COMPILER" --edition=2021 e3/driver.rs -L "native=$E3_SYSROOT/lib" -o evidence-e3/driver 2>&1 | tee evidence-e3/build.log
+      - name: Test diagnostic matcher
+        working-directory: e3
+        run: python3 -m unittest -v
       - name: Compare clause evaluation and compilation stages
         shell: bash
         run: python3 e3/check.py --rustc "$E3_COMPILER" --sysroot "$E3_SYSROOT" --driver evidence-e3/driver --out evidence-e3/results.json

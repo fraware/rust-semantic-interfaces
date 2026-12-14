@@ -37,6 +37,22 @@ def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def span_matches(span, filename, target_line, follow_expansion=False):
+    """Match primary location or, for E0080, its macro invocation chain.
+    
+    Do not match macro definition sites, arbitrary secondary spans or notes.
+    """
+    while isinstance(span, dict):
+        if (Path(span.get("file_name", "")).name == filename
+                and span.get("line_start", 0) <= target_line <= span.get("line_end", -1)):
+            return True
+        if not follow_expansion:
+            break
+        expansion = span.get("expansion")
+        span = expansion.get("span") if isinstance(expansion, dict) else None
+    return False
+
+
 def matches(record, expected, code, filename, target_line):
     if expected:
         return record["returncode"] == 0 and "internal compiler error" not in record["stderr"].lower()
@@ -63,8 +79,7 @@ def matches(record, expected, code, filename, target_line):
             return False
         if code == "E0080" and "E3 guard requires N >= 4" not in json.dumps(e):
             return False
-        if not any(s.get("is_primary") and Path(s.get("file_name", "")).name == filename
-                   and s.get("line_start", 0) <= target_line <= s.get("line_end", -1)
+        if not any(s.get("is_primary") and span_matches(s, filename, target_line, code == "E0080")
                    for s in e.get("spans", [])):
             return False
     return True
