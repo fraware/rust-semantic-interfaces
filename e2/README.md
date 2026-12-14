@@ -17,3 +17,6 @@ Does filtering the instantiated predicates to trait clauses preserve the full pr
 The check is not a proposed public API or proof of soundness. All outcomes remain hypotheses until CI runs. No claim that all public methods were exhaustively audited, that a public query is impossible, or that Kani migration is complete. No lifetime/const/parent-chain coverage in this experiment. Next steps: inherited predicates, region obligations, and compare alternative existing APIs only within documented preconditions.
 
 The pinned nightly distribution must match the full compiler commit. Installation, driver compilation, and source/driver observations are distinct gates. Retain raw output even on failure.
+
+## API drift correction
+The [current Kani implementation at `5cc279ed`](https://github.com/model-checking/kani/blob/5cc279ed661517b473331148347c7c8c72523c9e/kani-compiler/src/kani_middle/codegen_units.rs#L533-L556) uses `clauses_of`, `skip_normalization`, and `TraitErrors::no_errors`. The pinned Rust source declares `clauses_of` rather than the older `predicates_of`. The driver tracks the newer API. The experiment hypotheses and cases are unchanged. This is an adapter compatibility correction, not a semantic outcome adjustment.

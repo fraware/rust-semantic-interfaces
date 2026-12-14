@@ -21,17 +21,18 @@ use std::ops::ControlFlow;
 fn evaluate(tcx: TyCtxt<'_>, function: FnDef, args: &GenericArgs, traits_only: bool) -> bool {
     let def = rustc_internal::internal(tcx, function.def_id());
     let substitution = rustc_internal::internal(tcx, args);
-    let predicates = tcx.predicates_of(def).instantiate(tcx, substitution);
+    let predicates = tcx.clauses_of(def).instantiate(tcx, substitution);
     let inference = tcx.infer_ctxt().build(TypingMode::PostAnalysis);
     let obligations = ObligationCtxt::new(&inference);
     for (predicate, _) in predicates {
+        let predicate = predicate.skip_normalization();
         if !traits_only || predicate.as_trait_clause().is_some() {
             obligations.register_obligation(Obligation::new(
                 tcx, ObligationCause::dummy(), ty::ParamEnv::empty(), predicate,
             ));
         }
     }
-    obligations.evaluate_obligations_error_on_ambiguity().is_empty()
+    obligations.evaluate_obligations_error_on_ambiguity().no_errors()
 }
 
 fn analyze(tcx: TyCtxt<'_>) -> ControlFlow<()> {
