@@ -52,6 +52,9 @@ PY
 
 "$COMPILER" --edition=2021 -Copt-level=3 e6h/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \
   -L "native=$SYSROOT/lib" -L "dependency=$target_lib" -o "$out/driver"
+"$COMPILER" --edition=2021 -Copt-level=3 e6h/boundary.rs --extern "rustc_public=$out/librustc_public.rlib" \
+  -L "native=$SYSROOT/lib" -L "dependency=$target_lib" -o "$out/boundary"
+"$out/boundary" "$root/e6h/fixture.rs" "$SYSROOT" | tee "$out/boundary.tsv"
 work="$RUNNER_TEMP/e6h-cargo"
 mkdir -p "$work/src"
 cat > "$work/Cargo.toml" <<'EOF'
