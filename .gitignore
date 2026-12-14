@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.rmeta
+results.json
+witnesses/fixtures/
