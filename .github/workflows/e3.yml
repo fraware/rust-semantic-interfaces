@@ -1,0 +1,47 @@
+name: E3 clause scope
+on:
+  push:
+    branches: ['research/e3-clause-scope']
+    paths: ['e3/**', '.github/workflows/e3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-clause-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install exact compiler and rustc-dev
+        shell: bash
+        run: |
+          mkdir -p evidence-e3
+          git rev-parse HEAD > evidence-e3/revision.txt
+          rustup toolchain install nightly-2026-12-14 --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-e3/install.log
+          compiler="$(rustup which --toolchain nightly-2026-12-14 rustc)"
+          "$compiler" -vV | tee evidence-e3/compiler.txt
+          grep -Fx 'commit-hash: a27f10be2667d9e20097e243fd5e9c25c6b5c7fe' evidence-e3/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "E3_COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "E3_SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Build read-only driver
+        shell: bash
+        run: |
+          "$E3_COMPILER" --edition=2021 e3/driver.rs -L "native=$E3_SYSROOT/lib" -o evidence-e3/driver 2>&1 | tee evidence-e3/build.log
+      - name: Compare clause evaluation and compilation stages
+        shell: bash
+        run: python3 e3/check.py --rustc "$E3_COMPILER" --sysroot "$E3_SYSROOT" --driver evidence-e3/driver --out evidence-e3/results.json
+      - name: Preserve raw evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e3-clause-scope
+          path: |
+            evidence-e3/*.txt
+            evidence-e3/*.log
+            evidence-e3/*.json
+          if-no-files-found: error
+          retention-days: 30
