@@ -24,7 +24,7 @@ done
   "$upstream/compiler/rustc_public/src/lib.rs" -o "$out/librustc_public.rlib"
 curl --fail --silent --show-error --location --retry 2 \
   https://raw.githubusercontent.com/model-checking/kani/5cc279ed661517b473331148347c7c8c72523c9e/kani-compiler/src/kani_middle/codegen_units.rs -o "$out/kani-source.rs"
-python3 e6b/extract.py "$out/kani-source.rs" "$out/extracted"
+python3 e6b/extract.py "$out/kani-source.rs" "$out/extracted" "$COMPILER_PIN"
 export E6B_EXTRACT="$out/extracted"
 diff -u "$out/extracted/original.rs" "$out/extracted/migrated.rs" > "$out/worklist.patch" || test "$?" -eq 1
 "$COMPILER" --edition=2021 e6b/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \

@@ -35,6 +35,7 @@ macro_rules! worklist {
             use rustc_public::{CrateDef, rustc_internal};
             use rustc_public::ty::FnDef;
             use rustc_data_structures::fx::FxHashSet;
+            use rustc_hir::def_id::DefId;
             include!(concat!(env!("E6B_EXTRACT"), $file));
             pub(super) fn root(tcx: TyCtxt<'_>, f: FnDef) -> bool {
                 has_generic_const_precondition(tcx, f)

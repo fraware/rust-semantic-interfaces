@@ -32,6 +32,8 @@ jobs:
           [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
           if [ "$TOOLCHAIN" = nightly-2026-12-14 ]; then
             test "$pin" = a27f10be2667d9e20097e243fd5e9c25c6b5c7fe
+          else
+            test "$pin" = 137d1d49458b73b7b85d2c1599d8730886d65e47
           fi
           sysroot="$("$compiler" --print sysroot)"
           echo "COMPILER=$compiler" >> "$GITHUB_ENV"
