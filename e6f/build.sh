@@ -38,6 +38,17 @@ diff -u "$out/extracted/original.rs" "$out/extracted/migrated.rs" > "$out/workli
 
 
 python3 e6f/instrument.py "$E6B_EXTRACT"
+python3 - "$E6B_EXTRACT" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+s=(p/"lazy.rs").read_text()
+old="crate::classify_lazy(tcx, rustc_internal::stable(def_id), args).unwrap_or(true)"
+new="crate::classify_lazy(tcx, rustc_internal::stable(def_id), args).unwrap_or_else(|| body_has_generic_const_block(tcx, body, args))"
+assert s.count(old)==1
+(p/"hybrid.rs").write_text(s.replace(old,new,1))
+PY
+
 "$COMPILER" --edition=2021 -Copt-level=3 e6f/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \
   -L "native=$SYSROOT/lib" -L "dependency=$target_lib" -o "$out/driver"
 work="$RUNNER_TEMP/e6f-cargo"
@@ -53,7 +64,7 @@ smallvec = { version = "=1.15.1", features = ["const_generics", "const_new"] }
 num-traits = "=0.2.19"
 EOF
 printf '%s\n' 'pub fn marker() {}' > "$work/src/lib.rs"
-cargo +nightly-2026-11-23 generate-lockfile --manifest-path "$work/Cargo.toml"
+cp e6f/Cargo.lock "$work/Cargo.lock"
 cp "$work/Cargo.lock" "$out/Cargo.lock"
 cp "$work/Cargo.toml" "$out/Cargo.toml"
 chmod +x e6f/capture.py

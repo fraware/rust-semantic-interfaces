@@ -51,6 +51,7 @@ worklist!(original, "/original.rs");
 worklist!(migrated, "/migrated.rs");
 worklist!(lazy, "/lazy.rs");
 worklist!(profiled, "/profiled.rs");
+worklist!(hybrid, "/hybrid.rs");
 fn classify_lazy<'tcx>(tcx: TyCtxt<'tcx>, owner: DefId, args: ty::GenericArgs<'tcx>) -> Option<bool> {
     let mut operands = owner.required_consts_iter()?;
     Some(operands.any(|op| {
@@ -96,6 +97,9 @@ fn record_visit(tcx: TyCtxt<'_>, def: rustc_hir::def_id::DefId, body: &rustc_mid
         s.max_list=s.max_list.max(n);
         s.excluded_intrinsic+=usize::from(tcx.intrinsic(def).is_some_and(|i|i.must_be_overridden));
         s.excluded_trivial+=usize::from(tcx.is_trivial_const(def));
+        if tcx.intrinsic(def).is_some_and(|i|i.must_be_overridden) || tcx.is_trivial_const(def) {
+            println!("EXCLUSION\t{}\t{n}",tcx.def_path_str(def));
+        }
         s.current_len=n; s.current_demand=0;
     });
 }
@@ -126,6 +130,9 @@ fn analyze(tcx:TyCtxt<'_>)->ControlFlow<()> {
             stat.excluded_intrinsic,stat.excluded_trivial,stat.early);
         let new=b();
         println!("COMPARE\t{name}\t{old}\t{new}");
+        let fallback=hybrid::root(tcx,f);
+        println!("HYBRID\t{name}\t{old}\t{new}\t{fallback}");
+        assert_eq!(old,fallback,"hybrid mismatch {name}");
         // Disagreements are retained as observations, not silently discarded.
         for _ in 0..5 {black_box(a());black_box(b());}
         for round in 0..5 {
