@@ -7,3 +7,5 @@ Run `python3 evidence/verify.py` from the repository root. Artifacts with missin
 ## First successful durable archive
 
 Commit cdb28a50201e4969e5a66a5d21b1e1cfa16ef318, run 49528205799: 90 original ZIPs (1,112,145 bytes), 51 completed runs and one pending run, zero expired/not preserved and zero empty runs. See manifest.json and verification-report.json. The historical local digest list records 31 hashes previously computed from locally downloaded bytes. Run audit_sources.py and audit_observations.py in addition to verify.py to recheck selected results. The expanded verifier is an adaptation of the earlier portable E7f audit, not a byte-identical copy.
+
+Fresh-checkout audit passed: [49529100675](https://github.com/fraware/rust-semantic-interfaces/actions/runs/49529100675). [Durable JSON report](audits/49529100675.json) records the exact output from the successful audit at fd8c7625288e8a90eb1a73f2639cd8bd8068d737. The audit includes 31 prior local digests and selected E1–E8 observations, including failed E4 and first Lean run. This does not re-execute experiments.

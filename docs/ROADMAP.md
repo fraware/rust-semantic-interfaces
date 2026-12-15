@@ -4,7 +4,7 @@ As of 15 December 2026. Priorities below supersede open-ended expansion of exper
 
 ## Track A — finish one technical contribution
 
-**Current checkpoint:** A0 source and archive transfer passed (122 unchanged source files; 90 ZIPs from 51 completed runs). One historical run pending; fresh-checkout observation audit requested. A1 still open. A2 is the next new experimental gate; no additional API work is authorized by this roadmap.
+**Current checkpoint:** A0 source and archive transfer passed (122 unchanged source files; 90 ZIPs from 51 completed runs). One historical run pending; fresh-checkout observation audit passed (49529100675, 31 prior local digests, selected E1–E8 raw observations). A1 still open. A2 is the next new experimental gate; no additional API work is authorized by this roadmap.
 
 | Gate | Priority / dependency | Exact deliverable and acceptance | Failure/stop rule |
 |---|---|---|---|

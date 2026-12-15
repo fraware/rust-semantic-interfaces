@@ -28,7 +28,7 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 
 ## Consolidation checkpoint
 
-Reference branch preserves all 122 non-README source blobs and original file modes; README intentionally replaced. Archive commit `cdb28a50201e4969e5a66a5d21b1e1cfa16ef318` contains 90 original ZIPs (1,112,145 bytes). All 51 completed historical runs are represented, zero expired or missing listed artifacts; corrected bootstrap is the only pending historical run. This covers uploaded artifacts, not every unarchived CI job log. A fresh-checkout audit additionally checks historical local digests and recorded headline observations; its terminal result must be recorded before claiming success.
+Reference branch preserves all 122 non-README source blobs and original file modes; README intentionally replaced. Archive commit `cdb28a50201e4969e5a66a5d21b1e1cfa16ef318` contains 90 original ZIPs (1,112,145 bytes). All 51 completed historical runs are represented, zero expired or missing listed artifacts; corrected bootstrap is the only pending historical run. This covers uploaded artifacts, not every unarchived CI job log. Fresh-checkout audit [49529100675](https://github.com/fraware/rust-semantic-interfaces/actions/runs/49529100675) passed at fd8c7625288e8a90eb1a73f2639cd8bd8068d737: 90 ZIPs, 122 unchanged source files, 33 relative links, 31 prior local digests, selected E1–E8 raw observations and formal source hash. The exact JSON report is committed at [evidence/audits/49529100675.json](../evidence/audits/49529100675.json). A0 is complete for the terminal historical run snapshot; refresh after the pending bootstrap ends.
 
 ## Prioritized next decision
 

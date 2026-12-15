@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "run_id": 49529100675,
+  "job_id": 152488378298,
+  "revision": "fd8c7625288e8a90eb1a73f2639cd8bd8068d737",
+  "artifact": {
+    "id": 16873200708,
+    "digest": "sha256:a3e570d4851cf50898e6d05787142baf22fb2c75b4137b0948588a4af8875f29",
+    "size": 1641
+  },
+  "conclusion": "success",
+  "integrity": {
+    "archived": 90,
+    "completed": 51,
+    "empty_runs": 0,
+    "expired_not_preserved": 0,
+    "integrity": "passed",
+    "pending": 1,
+    "runs": 52,
+    "scope": "archived bytes, not fresh experiments"
+  },
+  "source_audit": {
+    "source_files_verified": 122,
+    "intentional_overrides": [
+      "README.md"
+    ],
+    "relative_links_verified": 33
+  },
+  "observations": {
+    "16719971850": {
+      "demanded": 1380,
+      "disagreements": 18,
+      "early": 40,
+      "empty": 599,
+      "equal_root_ratio": 1.5248778398822247,
+      "excluded_intrinsic": 20,
+      "excluded_trivial": 0,
+      "migrated_positive": 73,
+      "operands": 1430,
+      "original_positive": 55,
+      "roots": 499,
+      "timing_pairs": 2495,
+      "visits": 1015
+    },
+    "16720767275": {
+      "demanded": 1380,
+      "disagreements": 0,
+      "early": 40,
+      "empty": 599,
+      "equal_root_ratio": 1.6887069257983103,
+      "excluded_intrinsic": 20,
+      "excluded_trivial": 0,
+      "migrated_positive": 55,
+      "operands": 1430,
+      "original_positive": 55,
+      "roots": 499,
+      "timing_pairs": 2495,
+      "visits": 1015
+    },
+    "16725544439": {
+      "demanded": 1380,
+      "disagreements": 0,
+      "early": 40,
+      "empty": 599,
+      "equal_root_ratio": 1.7097605465469699,
+      "excluded_intrinsic": 20,
+      "excluded_trivial": 0,
+      "migrated_positive": 55,
+      "operands": 1430,
+      "original_positive": 55,
+      "roots": 499,
+      "timing_pairs": 2495,
+      "visits": 1015
+    },
+    "16726756915": {
+      "demanded": 1380,
+      "disagreements": 0,
+      "early": 40,
+      "empty": 579,
+      "equal_root_ratio": 1.6970974531780334,
+      "excluded_intrinsic": 0,
+      "excluded_trivial": 0,
+      "migrated_positive": 55,
+      "operands": 1430,
+      "original_positive": 55,
+      "roots": 499,
+      "timing_pairs": 2495,
+      "visits": 995
+    },
+    "E1_control_probe_pairs": 42,
+    "E2_cases": 6,
+    "E3_cases": 10,
+    "E4_predictions_matched": 5,
+    "E4b_observations": 162,
+    "E5_oracle_matches": 6,
+    "E6_helper_comparisons": 36,
+    "E6b_owner_comparisons": 16,
+    "E6b_root_comparisons": 40,
+    "E6c_cross": 12,
+    "E6c_external": 24,
+    "E6c_pairs": 280,
+    "E6c_ratio_range": [
+      9.58397312859885,
+      863.4385698808234
+    ],
+    "E6c_unavailable": 8,
+    "E6e_early_eager_lazy_local_range": [
+      49.06460901792564,
+      56.67108419797917
+    ],
+    "E6e_early_eager_lazy_root_range": [
+      32.474349569222895,
+      41.398847362268015
+    ],
+    "E6e_iterator_checks": 84,
+    "E6e_lazy_original_local_range": [
+      1.8793794974637255,
+      19.755681431970093
+    ],
+    "E6e_lazy_original_root_range": [
+      1.3914212391543443,
+      18.74835562859954
+    ],
+    "E6e_rounds": 828,
+    "E6e_timed_invocations": 820800,
+    "E6f": {
+      "demanded": 1380,
+      "disagreements": 18,
+      "early": 40,
+      "empty": 599,
+      "equal_root_ratio": 1.520729663691965,
+      "excluded_intrinsic": 20,
+      "excluded_trivial": 0,
+      "migrated_positive": 73,
+      "operands": 1430,
+      "original_positive": 55,
+      "roots": 499,
+      "timing_pairs": 2495,
+      "visits": 1015
+    },
+    "E7a_root_comparisons": 998,
+    "E7b_direct_native_executions": 12,
+    "E7b_in_tree_comparisons": 22,
+    "E7c_unit_test_executions": 100,
+    "E7d_expected_table_entries": 64,
+    "E7d_verification_executions": 46,
+    "E7e_initial": "infrastructure failure before compiler build; no compiletest result",
+    "E8_nonstandard_axioms": 0,
+    "E8_theorems": 10,
+    "prior_local_archives_matched": 31
+  },
+  "scope": "Exact JSON report extracted from successful fresh-checkout CI logs; historical observations, not fresh experiments."
+}
