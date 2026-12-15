@@ -1,0 +1,10 @@
+{
+  "archived": 90,
+  "completed": 51,
+  "empty_runs": 0,
+  "expired_not_preserved": 0,
+  "integrity": "passed",
+  "pending": 1,
+  "runs": 52,
+  "scope": "archived bytes, not fresh experiments"
+}
