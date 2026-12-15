@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "archive_count": 29,
+  "offline_audit": "passed",
+  "package": {
+    "filename": "rust-semantic-interfaces-review-ledger-E7f.zip",
+    "sha256": "3561dfc5a09736c9c992c841fa1dc46c992c34519dd0fa3c786689df5e420ef8",
+    "manifest_sha256": "6ecbe6f3d38bea96d11deeaade74a02d91fa347a8f305912047f62b5f5d51040",
+    "verifier_sha256": "f9d116d1153429d72d6785624d2f9eab83f0e7097e030d9eff9057dd9c942698",
+    "audit_results_sha256": "8c293731666d4e2ae0b061f3a41191928f909a094882cd7a322c877767fe5098"
+  },
+  "evidence": {
+    "e7a": [
+      16725544439,
+      16726756915
+    ],
+    "e7b": [
+      16725844533,
+      16726527750,
+      16726079520
+    ],
+    "e7c": [
+      16860049965
+    ],
+    "e7d": [
+      16860787071
+    ],
+    "e7e_initial": [
+      16859724945
+    ]
+  },
+  "bootstrap": {
+    "original_run": 49503501148,
+    "original_result": "infrastructure_failure_before_compiler_build",
+    "corrected_run": 49520289393,
+    "corrected_revision": "4bbe11241ba87b5c4636e2f34edd5cc837fce1d4",
+    "corrected_outcome": "unverified"
+  },
+  "scope": "Offline audit of selected recorded observations; no experiment reexecution."
+}

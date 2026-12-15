@@ -1,0 +1,35 @@
+# Status — 15 December 2026
+
+At the checkpoint before consolidation, 17 PRs were open and draft, none merged; main was 4993317e979c2e633c5e0cca89cd611a62312e50. The consolidated snapshot preserves those branches and does not change main. See source-inventory.json and run-inventory.json.
+
+| Gate | State | Evidence |
+|---|---|---|
+| E1–E4b witness and scope | Tested; negative E4 preserved | PRs #1,#3–5 |
+| E5–E6h candidate alternatives | Tested, availability correction established in sample | #6–12 |
+| E7a standalone eager candidate | Both pins passed | #13; 998 classifications, 2010 operand comparisons, 16 boundary cases |
+| E7b actual integration | Focused tests passed | #14; 12 selected native test executions, 8 targeted cases, 22 in-tree Kani differential comparisons |
+| E7c complete compiler unit suite | Passed | #15; 50 per arm (49 upstream plus one private), no ignored/filtered |
+| E7d selected full verification | Passed | #15; each 23 harnesses, 22 successes, one expected overflow failure, nine skip entries |
+| E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected run 49520289393 executing at snapshot |
+| E7f evidence preservation | Prior 29-archive offline audit passed; permanent Git archive tracked separately | #17; archive manifest must be checked before claiming full preservation |
+| E8 abstraction | Ten named theorems checked on Lean 4.34.1 | #18; no sorryAx/nonstandard axioms in audited closure |
+| Stock unmodified control, real performance, independent review, upstream adoption | OPEN | Roadmap A/B |
+| Novel scientific theorem and second-system validation | OPEN | Roadmap C |
+
+## Most consequential findings
+
+1. Trait-only and local-clause observations omit relevant obligations. Clause satisfaction is not equivalent to compilation success.
+2. Required constants may survive optimization after operand use disappears from the public traversal. E4's source-level prediction failed on four of nine cases; E4b identified optimization/export sensitivity, not a compiler bug.
+3. E6f real workload: 499 roots, 1015 original visits, 599 empty lists, 1380/1430 operands demanded, maximum list 12. Public executable-body policy caused 18 additional conservative skips. Original-only fallback restored 499/499; corrected metadata availability restored 499/499 without that extraction fallback. All 20 observed intrinsic exclusion visits had empty internal lists, not a universal rule.
+4. Trivial constants must remain excluded: pinned CTFE/promoted MIR providers have debug assertions. Narrowed availability preserves this, and both metadata accessors passed direct boundary checks. Eager is the minimal review baseline, not proven faster than lazy.
+5. Native and December E7a original/migrated classifications match, but native visited 1015 bodies vs 995 in December; both demanded 1380/1430 operands. Cause of inter-version visit change not isolated.
+6. Actual Kani compiler and CBMC regression passed, with both arms sharing the modified interface library. A stock unmodified control is still needed. The sysroot builder does not internally enforce locked resolution.
+7. Lean establishes abstract conditional results, not verified compiler semantics.
+
+## Prioritized next decision
+
+Resolve corrected bootstrap outcome first. Then run the stock control and matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
+
+## Claim discipline
+
+CI success, raw log verification, formal proof, fresh reproduction, and external review are separate evidence types. Repeated runs share fixtures and compiler conversion machinery; counts are not statistically independent. All timings to date are warm microbenchmark or equal-root aggregates, not application-level slowdown. No complete Rust suite, whole Kani regression suite, general migration correctness, ecosystem impact or scientific novelty established.

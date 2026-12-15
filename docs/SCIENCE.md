@@ -1,0 +1,19 @@
+# Scientific agenda
+
+## Established abstract results
+
+See [InterfaceContracts.lean](../formal/InterfaceContracts.lean). Ten checked statements: a Prop query factors through observation iff constant on fibers; a collision refutes exact readout; partial observation plus exact available readout yields equality under conservative true policy iff unavailable states already classify true; preservation of positive skips; unavailable-negative changes decision; fallback equality; empty/unavailable collapse counterexample; bounded deterministic worklist equivalence given same initial full state, shared transitions/budget and local equality along original trace; lazy <= eager iff k*q <= (n-k)*p under additive shared costs; full scan additional n*q. Exact proof assumptions in source. No proof of compiler source. Lean axioms audited, standard elementary factorization criterion not novel.
+
+## Unification candidate (not proved)
+
+A task-relative contract over a family of downstream procedures should specify observation equivalence, availability/coverage, admissible composition/transitions, assurance level and trust assumptions, cost budgets, and version correspondence. A query-correct observation is insufficient if availability removes useful cases, transitions differ, or cost exceeds a task budget. Avoid vacuous sufficient answers (encoding all answers, always returning unknown) by specifying allowed observations, coverage and resource constraints.
+
+Assurance distinction: solver success, codegen acceptance, verification classification and execution property are not interchangeable. Formal equivalence in an abstraction does not imply implementation correspondence. Evolution: formulate version mappings and invalidation/transport obligations, then test on actual changes. Institutional independence is an empirical claim requiring adoption and maintenance data, not a theorem following from factorization.
+
+## Prior-art protocol (open)
+
+Search and record date, exact terms, databases and inclusion criteria. Compare observational equivalence, quotient/factorization, abstract interpretation and Galois connections, full abstraction, assume-guarantee reasoning, behavioral interfaces, modular verification, compositionality, information/communication complexity, evolving compiler APIs, StableMIR and formal compiler specifications. For every paper: result, assumptions, difference from our claim, candidate test or implication. Starting names are literature-search topics, not a verified bibliography. Do not assert novelty until checked. Seek a substantive theorem or empirically falsifiable principle under constrained interface design, rather than a collection of standard lemmas.
+
+## Empirical external validity
+
+Current corpus purposive; synthetic early-match cases deliberately stress overhead; real cases share libraries and roots; compiler conversions shared; same patched library in original/migrated pipeline. Treat failed source predictions and extra skip decisions as informative counterexamples. Second-system choice must be driven by genuine downstream demand, reproducible tests and different semantic substrate. A negative result that rejects proposed generality is valuable. See Track C in ROADMAP.md.

@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-15",
+  "snapshot_count": 52,
+  "runs": [
+    {
+      "id": 49208095400,
+      "name": "E1 source witnesses",
+      "head_sha": "4b3a63f089dbd1d2bd0ff090325de2e2ae95fcd6",
+      "head_branch": "research/e1-source-witnesses",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49208777139,
+      "name": "E1 source witnesses",
+      "head_sha": "4b3a63f089dbd1d2bd0ff090325de2e2ae95fcd6",
+      "head_branch": "research/e2-predicate-boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49208893777,
+      "name": "E1 source witnesses",
+      "head_sha": "647c847b2f17b4500508e098b6957f1365b6b86b",
+      "head_branch": "research/e2-predicate-boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49208893839,
+      "name": "E2 predicate boundary",
+      "head_sha": "647c847b2f17b4500508e098b6957f1365b6b86b",
+      "head_branch": "research/e2-predicate-boundary",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49208998171,
+      "name": "E1 source witnesses",
+      "head_sha": "6d6a30c7cad326d16cc2d51728beee9045e8729a",
+      "head_branch": "research/e2-predicate-boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49208998177,
+      "name": "E2 predicate boundary",
+      "head_sha": "6d6a30c7cad326d16cc2d51728beee9045e8729a",
+      "head_branch": "research/e2-predicate-boundary",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49209512031,
+      "name": "E1 source witnesses",
+      "head_sha": "6d6a30c7cad326d16cc2d51728beee9045e8729a",
+      "head_branch": "research/e3-clause-scope",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49209636761,
+      "name": "E1 source witnesses",
+      "head_sha": "214ea24e1a8c4831238eeb5cd440b07fea1e06bf",
+      "head_branch": "research/e3-clause-scope",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49209636937,
+      "name": "E3 clause scope",
+      "head_sha": "214ea24e1a8c4831238eeb5cd440b07fea1e06bf",
+      "head_branch": "research/e3-clause-scope",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49209770409,
+      "name": "E3 clause scope",
+      "head_sha": "56b8e5ee6b07c947d78ab7feb12ad7faedf793e6",
+      "head_branch": "research/e3-clause-scope",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49209770432,
+      "name": "E1 source witnesses",
+      "head_sha": "56b8e5ee6b07c947d78ab7feb12ad7faedf793e6",
+      "head_branch": "research/e3-clause-scope",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49210950436,
+      "name": "E1 source witnesses",
+      "head_sha": "56b8e5ee6b07c947d78ab7feb12ad7faedf793e6",
+      "head_branch": "research/e4-required-constants",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211123879,
+      "name": "E1 source witnesses",
+      "head_sha": "bdb3c7ede4122f347307dc2261f34867b233302f",
+      "head_branch": "research/e4-required-constants",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211123942,
+      "name": "E4 required constants",
+      "head_sha": "bdb3c7ede4122f347307dc2261f34867b233302f",
+      "head_branch": "research/e4-required-constants",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49211407690,
+      "name": "E1 source witnesses",
+      "head_sha": "8bd1cb9c086acdcfe7f1c81ec70ea046f3aad6fe",
+      "head_branch": "research/e4-required-constants",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49211407893,
+      "name": "E4b optimization sensitivity",
+      "head_sha": "8bd1cb9c086acdcfe7f1c81ec70ea046f3aad6fe",
+      "head_branch": "research/e4-required-constants",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49213934938,
+      "name": "E1 source witnesses",
+      "head_sha": "8bd1cb9c086acdcfe7f1c81ec70ea046f3aad6fe",
+      "head_branch": "research/e5-required-accessor",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49214043071,
+      "name": "E1 source witnesses",
+      "head_sha": "df456a68b11cfe38a778ec1dc10e9520833df3b4",
+      "head_branch": "research/e5-required-accessor",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49214043094,
+      "name": "E5 experimental accessor",
+      "head_sha": "df456a68b11cfe38a778ec1dc10e9520833df3b4",
+      "head_branch": "research/e5-required-accessor",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49215676538,
+      "name": "E1 source witnesses",
+      "head_sha": "df456a68b11cfe38a778ec1dc10e9520833df3b4",
+      "head_branch": "research/e6-kani-extraction",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49215797103,
+      "name": "E1 source witnesses",
+      "head_sha": "ce8ad2436be7c0fc6f1e6394f5fa7660419c83cb",
+      "head_branch": "research/e6-kani-extraction",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49215797127,
+      "name": "E6 Kani extraction migration",
+      "head_sha": "ce8ad2436be7c0fc6f1e6394f5fa7660419c83cb",
+      "head_branch": "research/e6-kani-extraction",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49216184366,
+      "name": "E1 source witnesses",
+      "head_sha": "ce8ad2436be7c0fc6f1e6394f5fa7660419c83cb",
+      "head_branch": "research/e6b-mir-owners",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49216367053,
+      "name": "E1 source witnesses",
+      "head_sha": "b67d805b3164e1a7e0f65a3c0115b5c87ffbb653",
+      "head_branch": "research/e6b-mir-owners",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49216367122,
+      "name": "E6b MIR owner and native nightly",
+      "head_sha": "b67d805b3164e1a7e0f65a3c0115b5c87ffbb653",
+      "head_branch": "research/e6b-mir-owners",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49216505719,
+      "name": "E6b MIR owner and native nightly",
+      "head_sha": "de647d436f25aff7f7125e6f1a10d755f61a385d",
+      "head_branch": "research/e6b-mir-owners",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49216505720,
+      "name": "E1 source witnesses",
+      "head_sha": "de647d436f25aff7f7125e6f1a10d755f61a385d",
+      "head_branch": "research/e6b-mir-owners",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49216893451,
+      "name": "E1 source witnesses",
+      "head_sha": "de647d436f25aff7f7125e6f1a10d755f61a385d",
+      "head_branch": "research/e6c-cost-cross-crate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49217017472,
+      "name": "E1 source witnesses",
+      "head_sha": "a83f91ab34923e1ad9a3bc5ac668092f3680aca8",
+      "head_branch": "research/e6c-cost-cross-crate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49217017666,
+      "name": "E6c cross-crate and cost",
+      "head_sha": "a83f91ab34923e1ad9a3bc5ac668092f3680aca8",
+      "head_branch": "research/e6c-cost-cross-crate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49217429804,
+      "name": "E1 source witnesses",
+      "head_sha": "a83f91ab34923e1ad9a3bc5ac668092f3680aca8",
+      "head_branch": "research/e6e-lazy-projection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49217557750,
+      "name": "E1 source witnesses",
+      "head_sha": "061b4a8ade5e88a483ad7a868e8bf9d1f485cdac",
+      "head_branch": "research/e6e-lazy-projection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49217557786,
+      "name": "E6e lazy projection",
+      "head_sha": "061b4a8ade5e88a483ad7a868e8bf9d1f485cdac",
+      "head_branch": "research/e6e-lazy-projection",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49218353145,
+      "name": "E1 source witnesses",
+      "head_sha": "061b4a8ade5e88a483ad7a868e8bf9d1f485cdac",
+      "head_branch": "research/e6f-real-workloads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49218531484,
+      "name": "E1 source witnesses",
+      "head_sha": "b34b916f678f2c7a2764ef1f828436fe3cc777e4",
+      "head_branch": "research/e6f-real-workloads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49218531561,
+      "name": "E6f real library profiling",
+      "head_sha": "b34b916f678f2c7a2764ef1f828436fe3cc777e4",
+      "head_branch": "research/e6f-real-workloads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49218835974,
+      "name": "E1 source witnesses",
+      "head_sha": "343e9c061475fec1b8151661e194e2b88549f46b",
+      "head_branch": "research/e6f-real-workloads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49218836026,
+      "name": "E6f real library profiling",
+      "head_sha": "343e9c061475fec1b8151661e194e2b88549f46b",
+      "head_branch": "research/e6f-real-workloads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49221172434,
+      "name": "E1 source witnesses",
+      "head_sha": "343e9c061475fec1b8151661e194e2b88549f46b",
+      "head_branch": "research/e6h-metadata-availability",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49221267255,
+      "name": "E1 source witnesses",
+      "head_sha": "3712feda58ef9b7404e818e051ce6f72dddd4a08",
+      "head_branch": "research/e6h-metadata-availability",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49221267257,
+      "name": "E6h metadata availability",
+      "head_sha": "3712feda58ef9b7404e818e051ce6f72dddd4a08",
+      "head_branch": "research/e6h-metadata-availability",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49221569726,
+      "name": "E6h metadata availability",
+      "head_sha": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "head_branch": "research/e6h-metadata-availability",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49221569827,
+      "name": "E1 source witnesses",
+      "head_sha": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "head_branch": "research/e6h-metadata-availability",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49234556343,
+      "name": "E7 standalone eager candidate",
+      "head_sha": "30ca9a331b988f2b43119c5e664656d14a568a4c",
+      "head_branch": "review/e7-standalone-required-constants",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49236063335,
+      "name": "E7b private integration",
+      "head_sha": "182516cf7a28498c8bbbc00520bd91ac2a5b7212",
+      "head_branch": "review/e7b-integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49236355392,
+      "name": "E7b private integration",
+      "head_sha": "3062dc1949056afa3cf5619a6f223dbb84cb8b03",
+      "head_branch": "review/e7b-integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49236630903,
+      "name": "E7b private integration",
+      "head_sha": "f7255013af76980e425d5da9921232bfed12cef4",
+      "head_branch": "review/e7b-integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49502088063,
+      "name": "E7c Kani verification",
+      "head_sha": "68e3924f693e79d85dc31be128fa06f3acf65514",
+      "head_branch": "review/e7c-kani-verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49503501148,
+      "name": "E7e native Rust bootstrap",
+      "head_sha": "970ca1bd1f656e6047c59f3e5cdcb0163ed91e3d",
+      "head_branch": "review/e7e-native-bootstrap",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49520289393,
+      "name": "E7e native Rust bootstrap",
+      "head_sha": "4bbe11241ba87b5c4636e2f34edd5cc837fce1d4",
+      "head_branch": "review/e7e-native-bootstrap",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 49524491207,
+      "name": "E8 abstract interface contracts",
+      "head_sha": "d05ba72fe5ab0dddb27d88f9480cb6189a2b0c85",
+      "head_branch": "research/e8-interface-contracts",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 49524758048,
+      "name": "E8 abstract interface contracts",
+      "head_sha": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "head_branch": "research/e8-interface-contracts",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

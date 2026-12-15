@@ -1,0 +1,37 @@
+# Reproduction and evidence
+
+## Pins
+
+| Component | Exact revision |
+|---|---|
+| Native Kani Rust | 137d1d49458b73b7b85d2c1599d8730886d65e47 (nightly-2026-11-23) |
+| December Rust | a27f10be2667d9e20097e243fd5e9c25c6b5c7fe (nightly-2026-12-14) |
+| E1 stable baseline | 4d91de4e48198da2e33413efdcd9cd2cc0c46688 (1.85.0) |
+| Kani | 5cc279ed661517b473331148347c7c8c72523c9e |
+| Kani Charon submodule | 01d8875fd599a2a38f56fb96fed6880b8492fb09 |
+| Kani classifier blob | 6ba5c807d586e853891ffd2e1df2332e702c8085 |
+| Rust crate_def.rs / compiler_interface.rs | 6f641b2a28753397e4f5b61fcf5e4ea6ba2bb09c / d8021447be79d0955876120bcc5481829eac68b4 |
+| CBMC | 6.11.0 |
+| Lean | 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52 |
+| Lean Linux tar.zst SHA256 | 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4 |
+| Workload crates | arrayvec 0.7.6, smallvec 1.15.1 (const_generics/const_new), num-traits 0.2.19; lockfile includes autocfg 1.5.2 |
+ 
+## Reproduce an experiment
+
+Use the exact original commit from the run inventory, then read the corresponding workflow and directory README. The historical branch filters are intentionally retained in this source union, so a push to the reference branch does not rerun historical experiments. For a fresh rerun, use the historical branch/workflow or an explicitly reviewed rerun branch with pinned source and environment. Do not silently use today's nightly. Hosted Ubuntu 24.04, Rust compiler components, Cargo/network and enough storage/memory required for builds; full bootstrap much more demanding. The earlier failed bootstrap runner had 28 GB free after setup. Standard library and system dependencies are not fully hermetic; Kani sysroot build does not use --locked internally.
+
+Principal commands (run from repository root with env prepared exactly as workflow):
+
+- E7a: `bash review/build.sh`, see e7.yml for TOOLCHAIN, COMPILER_PIN, COMPILER, SYSROOT, LD_LIBRARY_PATH, RUNNER_TEMP.
+- E7b: `bash integration/build.sh`, MODE=rustc-tests or kani, exact workflow env.
+- E7c/d: `bash verification/build.sh`, MODE=suite or pipeline, native pinned toolchain.
+- E7e: `bash bootstrap/build.sh` **only on disposable hosted runner**: script removes unused preinstalled SDKs and runs native stage-2 bootstrap. Do not execute on a workstation as-is.
+- E8: `lean -DwarningAsError=true formal/InterfaceContracts.lean` followed by `python3 formal/check_axioms.py <proof-log>` on verified Lean distribution. Redirect proof log before audit as workflow does.
+
+## Durable archive
+
+The archive workflow retrieves artifact ZIPs for the explicit historical run IDs in run-inventory.json through GitHub's authenticated artifact API, verifies advertised SHA-256 and ZIP integrity, checks for obvious credential patterns, and stores the original bytes under evidence/archives. It never executes archive contents. The manifest records run ID, head, conclusion, artifact ID, advertised digest, local digest, Git path and exceptions. The workflow writes only the private reference branch, with non-force push and scoped token. Review repository permission or expiry failures; no omission silently counted as success.
+
+Check offline: `python3 evidence/verify.py`. This validates Git-backed bytes, ZIP integrity and inventory coverage, not fresh experiment execution or independent authenticity. Raw archive review includes failed/negative runs. It is not necessarily a complete archive of job logs that were never uploaded as artifacts. The initial corrected bootstrap is pending; refresh with a manual workflow run after it terminates. The archive workflow itself is deliberately outside historical snapshot to avoid self-archiving. Existing prior 29-archive audit described in review/evidence-ledger.md; current archive is a separate expanded inventory.
+
+Claims must cite exact run, head, artifact, raw record and comparison unit. Never overwrite historical observations with rerun results. If an artifact is expired or unavailable, list it and identify alternate local preservation; do not fabricate bytes or hashes. Private only; no external redistribution of logs or source absent rights/policy review.

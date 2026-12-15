@@ -1,5 +1,40 @@
 # Rust semantic interfaces
 
-Private research workspace investigating minimal semantic interfaces for independent program analysis, starting with [rustc_public #92](https://github.com/rust-lang/rustc_public/issues/92).
+**Private research reference — 15 December 2026.** This branch consolidates the full source trees of the exploratory and standalone review families, rather than merging their draft PRs. No upstream submission or license grant. The original source snapshots and history remain intact.
 
-Research changes are reviewed on separate branches. No merge or public upstream submission without human review and compliance with the target project's contribution policy. Compiler acceptance and tests are empirical evidence, not proofs of compiler soundness.
+## Mission
+
+Identify, design and validate the smallest semantic infrastructure that enables trustworthy independent innovation within complex computational systems. Rust and Kani are the initial industrial substrate. Our first concrete result is a 23-line experimental required-constant accessor that removes one category of internal MIR extraction dependency in Kani; it does not eliminate all compiler-internal dependencies or prove ecosystem decentralization.
+
+## Start here
+
+| Document | Purpose |
+|---|---|
+| [Project charter](docs/CHARTER.md) | Original motivation, scope, research questions and success criteria |
+| [Current status](docs/STATUS.md) | Measured results, negative findings, open gates and immediate priorities |
+| [Roadmap](docs/ROADMAP.md) | Ordered technical, adoption and scientific work with exit criteria and stop rules |
+| [Experiment register](docs/EXPERIMENTS.md) | E0–E8, source paths, commits/PRs, CI runs and claim boundaries |
+| [Interface specification](docs/INTERFACE.md) | Candidate contract, availability, trust boundary and architecture decisions |
+| [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
+| [Scientific agenda](docs/SCIENCE.md) | Abstract results, novelty questions, literature plan and second-system test |
+| [Review and governance](docs/REVIEW.md) | Human review, policy gates, branch rules and release discipline |
+| [Source and run snapshot](docs/source-inventory.json) | Machine-readable source blob and PR provenance |
+| [Historical runs](docs/run-inventory.json) | Exact Actions run inventory at the consolidation checkpoint |
+
+The original [central research issue](https://github.com/fraware/rust-semantic-interfaces/issues/2) is the discussion index. This branch is the readable reference, not a release or upstream patch. The private standalone candidate is [review/candidate.patch](review/candidate.patch); its evidence lives in [PR #13](https://github.com/fraware/rust-semantic-interfaces/pull/13), [PR #15](https://github.com/fraware/rust-semantic-interfaces/pull/15) and the [formal model](formal/InterfaceContracts.lean).
+
+## Quick status
+
+- 998/998 root classifications matched on two exact compiler pins across three purposively selected libraries.
+- 100/100 compiler unit-test executions passed; one existing Kani end-to-end autoharness regression produced 22 successes, one expected arithmetic-overflow failure and nine reported skip entries in each arm.
+- Ten abstract Lean theorems checked; these do not verify Rust or Kani source.
+- Native stage-2 Rust bootstrap remains open (first run failed due to checkout history; corrected run pending at this checkpoint).
+- Human review, stock-toolchain end-to-end control, application performance acceptance, upstream adoption and scientific novelty remain open.
+
+Read the detailed status before quoting any result. Counts are correlated and refer to different experimental units; never pool them as an overall success rate.
+
+## Repository layout
+
+Exploration: `witnesses/`, `e2/` through `e6h/` (see experiment register for gaps in numbering). Standalone review and integration: `review/`, `integration/`, `verification/`, `bootstrap/`. Formal abstraction: `formal/`. CI recipes: `.github/workflows/` (original branch filters retained; read reproduction instructions). Project-level documentation and durable evidence: `docs/` and `evidence/`.
+
+All work is private AI-assisted research. No merge to main, public contribution, reviewer request or external publication without human review and policy compliance.

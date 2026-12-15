@@ -1,0 +1,58 @@
+name: E7c Kani verification
+on:
+  push:
+    branches: ['review/e7c-kani-verification']
+    paths: ['verification/**', '.github/workflows/e7c.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nightly: nightly-2026-11-23, mode: suite, pin: 137d1d49458b73b7b85d2c1599d8730886d65e47}
+          - {nightly: nightly-2026-11-23, mode: pipeline, pin: 137d1d49458b73b7b85d2c1599d8730886d65e47}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install exact compiler
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+          EXPECTED_PIN: ${{ matrix.pin }}
+        run: |
+          mkdir -p evidence-e7c
+          git rev-parse HEAD > evidence-e7c/revision.txt
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-e7c/install.log
+          compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
+          "$compiler" -vV | tee evidence-e7c/compiler.txt
+          grep -Fx "commit-hash: $EXPECTED_PIN" evidence-e7c/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "COMPILER_PIN=$EXPECTED_PIN" >> "$GITHUB_ENV"
+          echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Run private integration
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+        run: bash verification/build.sh 2>&1 | tee evidence-e7c/build.log
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e7c-${{ matrix.nightly }}-${{ matrix.mode }}
+          path: |
+            evidence-e7c/*.txt
+            evidence-e7c/*.log
+            evidence-e7c/*.tsv
+            evidence-e7c/*.patch
+            evidence-e7c/*.json
+            evidence-e7c/*Cargo.lock
+          if-no-files-found: error
+          retention-days: 30

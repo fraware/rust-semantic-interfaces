@@ -1,0 +1,799 @@
+{
+  "schema": 1,
+  "source_commits": {
+    "exploration": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+    "review": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238"
+  },
+  "prs": [
+    {
+      "number": 1,
+      "title": "E1: reproduce trait-query witness corpus in CI",
+      "head": "4b3a63f089dbd1d2bd0ff090325de2e2ae95fcd6",
+      "branch": "research/e1-source-witnesses",
+      "base": "main",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 3,
+      "title": "E2: test the boundary between trait-only and full predicate evaluation",
+      "head": "6d6a30c7cad326d16cc2d51728beee9045e8729a",
+      "branch": "research/e2-predicate-boundary",
+      "base": "research/e1-source-witnesses",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 4,
+      "title": "E3: characterize inherited clauses and code-generation obligations",
+      "head": "56b8e5ee6b07c947d78ab7feb12ad7faedf793e6",
+      "branch": "research/e3-clause-scope",
+      "base": "research/e2-predicate-boundary",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 5,
+      "title": "E4: preserve required constants across the public MIR boundary",
+      "head": "8bd1cb9c086acdcfe7f1c81ec70ea046f3aad6fe",
+      "branch": "research/e4-required-constants",
+      "base": "research/e3-clause-scope",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 6,
+      "title": "E5: prototype and consume a minimal required-constant accessor",
+      "head": "df456a68b11cfe38a778ec1dc10e9520833df3b4",
+      "branch": "research/e5-required-accessor",
+      "base": "research/e4-required-constants",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 7,
+      "title": "E6: differential test of Kani required-constant extraction migration",
+      "head": "ce8ad2436be7c0fc6f1e6394f5fa7660419c83cb",
+      "branch": "research/e6-kani-extraction",
+      "base": "research/e5-required-accessor",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 8,
+      "title": "E6b: cover nested MIR owners and Kani's native nightly",
+      "head": "de647d436f25aff7f7125e6f1a10d755f61a385d",
+      "branch": "research/e6b-mir-owners",
+      "base": "research/e6-kani-extraction",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 9,
+      "title": "E6c: characterize cross-crate semantics and projection overhead",
+      "head": "a83f91ab34923e1ad9a3bc5ac668092f3680aca8",
+      "branch": "research/e6c-cost-cross-crate",
+      "base": "research/e6b-mir-owners",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 10,
+      "title": "E6e: compare lazy projection against matched classifier and worklist baselines",
+      "head": "061b4a8ade5e88a483ad7a868e8bf9d1f485cdac",
+      "branch": "research/e6e-lazy-projection",
+      "base": "research/e6c-cost-cross-crate",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 11,
+      "title": "E6f: profile actual generic libraries and availability policy",
+      "head": "343e9c061475fec1b8151661e194e2b88549f46b",
+      "branch": "research/e6f-real-workloads",
+      "base": "research/e6e-lazy-projection",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 12,
+      "title": "E6h: separate required-constant metadata availability from executable MIR",
+      "head": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "branch": "research/e6h-metadata-availability",
+      "base": "research/e6f-real-workloads",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 13,
+      "title": "E7a: private standalone required-constant interface review packet",
+      "head": "30ca9a331b988f2b43119c5e664656d14a568a4c",
+      "branch": "review/e7-standalone-required-constants",
+      "base": "main",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 14,
+      "title": "E7b: private native regression and actual Kani compiler integration",
+      "head": "f7255013af76980e425d5da9921232bfed12cef4",
+      "branch": "review/e7b-integration",
+      "base": "review/e7-standalone-required-constants",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 15,
+      "title": "E7c: private complete compiler unit suite and autoharness verification",
+      "head": "68e3924f693e79d85dc31be128fa06f3acf65514",
+      "branch": "review/e7c-kani-verification",
+      "base": "review/e7b-integration",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 16,
+      "title": "E7e: private native stage-2 Rust bootstrap and compiletest",
+      "head": "4bbe11241ba87b5c4636e2f34edd5cc837fce1d4",
+      "branch": "review/e7e-native-bootstrap",
+      "base": "review/e7c-kani-verification",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 17,
+      "title": "E7f: private evidence audit and reproducibility ledger",
+      "head": "1cf1a6945c131c9a17b07fa50f1340dadea36110",
+      "branch": "review/e7f-evidence-ledger",
+      "base": "review/e7e-native-bootstrap",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    },
+    {
+      "number": 18,
+      "title": "E8: formal abstract observation, availability, traversal and cost contracts",
+      "head": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "branch": "research/e8-interface-contracts",
+      "base": "review/e7f-evidence-ledger",
+      "state": "open",
+      "draft": true,
+      "merged_at": null
+    }
+  ],
+  "files": {
+    ".github/workflows/e1.yml": {
+      "blob": "6f2ae57faa40e7dc7c589364f35ba2ed38b02498",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e2.yml": {
+      "blob": "e0a5eabb6bf87aab3ab9458b51cb83e902d5e2ab",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e3.yml": {
+      "blob": "037385e981f1c9fa1529023bd2b00e02ede4ca5a",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e4.yml": {
+      "blob": "aebfae9887fd20e21300cafd464685a4487e4eaa",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e4b.yml": {
+      "blob": "9c6013d15b30fd968adccec8914b931bdcfece27",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e5.yml": {
+      "blob": "5148e1e7b37214bcd5da1a4212de180525052263",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6.yml": {
+      "blob": "5525c5602fe06066083cd4c692e085f510ef6650",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6b.yml": {
+      "blob": "fa6521758432daf10b3a51d5580e61b9f0cca270",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6c.yml": {
+      "blob": "e18c72f2eeaad8e9d3ea0de4875fbf8c360628c9",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6e.yml": {
+      "blob": "bf881e4c56693c82508f9f3d099cee0400db9637",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6f.yml": {
+      "blob": "2a3e1eb37bd79bf9ff95a3ffc7cba858ea78ce7f",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e6h.yml": {
+      "blob": "28acdfcdd5175e3aafc1753de6353654b74b8e3b",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".gitignore": {
+      "blob": "cbcc984b419ded5ae8abebf9d4ff3a8ef1951deb",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "038858a2bff17abf3015ceceee74672641861cb4",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "e2/README.md": {
+      "blob": "de5e044dcd8897a1586f6adb9190bdf6370fc107",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e2/check.py": {
+      "blob": "3f8f133e598ad2d2244eee2454dc61343de4dc85",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e2/driver.rs": {
+      "blob": "0f13bfee0eee7aaf20f4ae730c8047d38967a3dd",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e2/fixture.rs": {
+      "blob": "cbea273e375790ed86e97cb8bbbd4cc9fd98b52f",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e3/README.md": {
+      "blob": "f2aec686be91e2b432b7e0a2842eaa7938bd3af4",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e3/check.py": {
+      "blob": "1a6cc48786939d991dd272edb9ae28873d459f96",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e3/driver.rs": {
+      "blob": "13c1e0f668bc4ac2d7d461393fd10d401c79a1a6",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e3/fixture.rs": {
+      "blob": "3579b3c2d20c5b64a94feceeace167f06b302a5d",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e3/test_check.py": {
+      "blob": "bf4f84ddd525270182e9eddbd42a4f6e38e0e9e4",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4/README.md": {
+      "blob": "5e2bb565f1919d9c51718e726cfe79bbab71bebb",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4/check.py": {
+      "blob": "6fd502a3633a03c46739ed265e2b31c3602ce9e7",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4/driver.rs": {
+      "blob": "b8ec12d0bdfc5efbe9907eb065be5d101fd9c5c3",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4/fixture.rs": {
+      "blob": "f098e0386cefe8c3f2a17dc056f0d965e1db4c69",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4b/README.md": {
+      "blob": "669ad3d937eb5eac434ec06034b565f862fea312",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e4b/isolate.py": {
+      "blob": "8468a218ca90d8dfea1c69fc3fb05dfc2b3035ab",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/README.md": {
+      "blob": "f8e31aa7894c300e20d3cba2498c90585168a1a5",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/apply.py": {
+      "blob": "b5339afbaa30eec75064775b57788b83b67ea6e1",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/build.sh": {
+      "blob": "54c9d4e404ad20f69c9a297994612818eed33e07",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/consumer.rs": {
+      "blob": "3b1d0cc89e427bef987e9d0b34ea0aeab48c1b71",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/fixture.rs": {
+      "blob": "cc0b0eceb0c8bc2f070aaa9dc9392fb294e3aa6f",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e5/oracle.rs": {
+      "blob": "aeea52eca60e24632845aff5fa18978c1abcd212",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/README.md": {
+      "blob": "e3aa83eaa40fa2ca6936ee2e55045fc8e478a980",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/driver.rs": {
+      "blob": "9346bb7b532e57e87e9266208255fc040fe4590b",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/extract.py": {
+      "blob": "4f4c979a6be3064d83a5eb3dc57435acf7448d75",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/fixture.rs": {
+      "blob": "057487e44dddf5f63a700789c56ae53ca4017ce1",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/migrated.rs": {
+      "blob": "f601c6b956a8d4c64fe2d1e086ebf8fc86501746",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6/run.sh": {
+      "blob": "484a53d1e34ac4e2cec7bbf212a9c36c211bc9ca",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/README.md": {
+      "blob": "6ec7a95ae7696297577ab47a72365941644b97d1",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/apply.py": {
+      "blob": "18483a21d1c8b0e078c7631ece66a1aab8d198b4",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/build.sh": {
+      "blob": "6ec6f65254f01faaef31025679c9785b1e134921",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/driver.rs": {
+      "blob": "85795b17276e104cdb231daa7214c9cee1efcf75",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/extract.py": {
+      "blob": "1cf59ef49ba8c613a3982921e9ae192f2a56b7c5",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6b/fixture.rs": {
+      "blob": "ff20eb20946ba7fc54d99b8bee5c905a01ab248f",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/README.md": {
+      "blob": "3323b9708cf07c45d60a0dab33981f4842f98263",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/build.sh": {
+      "blob": "df93dfa8638ba73cb82686bfcbdc2820bb044934",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/dependency.rs": {
+      "blob": "40df0810a098b8ced8849a1394962b83078efa22",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/driver.rs": {
+      "blob": "e1a3fd3899eb93a24c6e0188cfa93dbff1278386",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/generate.py": {
+      "blob": "7e868a3dcd96d3056f7efbbc1763b56ca335f67c",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6c/summarize.py": {
+      "blob": "d996f528a982072d8bff1d404037771487e4ac2b",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6e/README.md": {
+      "blob": "160012b844f9ab38c6d7d3535171f5350ed96257",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6e/apply_lazy.py": {
+      "blob": "5b0629e13164a0ced81038eeb5eb9306ebb7072f",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6e/build.sh": {
+      "blob": "9c3a2ae7f8d1fe3fe2736c55dbce230b4720662d",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6e/driver.rs": {
+      "blob": "1eebfdf6585baa6731b3de05bb0eab7ebba9cf0a",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6e/summarize.py": {
+      "blob": "fa56deffd4bcadbeed5a2edbe444b8b9c7f1f38c",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/Cargo.lock": {
+      "blob": "388da9039b3c7c613ee4518c47b2862d0455ab83",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/FOLLOWUP.md": {
+      "blob": "bbae7bdf6cc386a8705cb6f927abf0b1a3bcd5ec",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/README.md": {
+      "blob": "f4f030e0f93eea719cf2ac2157c9e1e95b7a725a",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/build.sh": {
+      "blob": "e3c93f224536238b4a76d6b7628ddf91d759d174",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/capture.py": {
+      "blob": "f43cec80e308472d2fd223a8c439bb2ee3b3e4e2",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/driver.rs": {
+      "blob": "e10de63ade38e7bb65ecf660ad99177971cc7824",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/instrument.py": {
+      "blob": "10e085d09333f313158fe28edee35f27f8bfbebc",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/replay.py": {
+      "blob": "b7cc3af65a244f8ffb172bf9458d5e04bbb36044",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6f/summarize.py": {
+      "blob": "f92ed8c1867830159c05ddb85ddbb8767848a6a4",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/FOLLOWUP.md": {
+      "blob": "42caa339fb7ada1694e039e57bfc488b9efe92df",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/README.md": {
+      "blob": "b25de3aeb68c5b97648a7baaa8856ed91829076e",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/apply_availability.py": {
+      "blob": "977aff15d5f86576f00ef436dc0fccdd493eb643",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/boundary.rs": {
+      "blob": "3a8d4eadfaf7aaed35d89dfbd6a6dd5f49712146",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/build.sh": {
+      "blob": "a5cd81e9f66e5ae5627a2cfa85fda980dbefdb9b",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/driver.rs": {
+      "blob": "ab3acfbc86da31da66cdec4270dffdf313daf55c",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/fixture.rs": {
+      "blob": "bc05c85352770fb0c06ff348cf321d80704aba14",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "e6h/summarize.py": {
+      "blob": "2ff3253eae55086799f4203e795b7379b553c0cd",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "witnesses/README.md": {
+      "blob": "46acaa251dfac9a6b6cfa9ffdee6bc96f1cfd3d5",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "witnesses/cases.json": {
+      "blob": "7d2fe2685c87dbca8bbd9795661b0b781c4f711e",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "witnesses/run.py": {
+      "blob": "ced4b0b39d24cf8fd63581661c88da1a45c60dc3",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    "witnesses/test_run.py": {
+      "blob": "042f9dd9d775dddea7f5bd7f935d2b3439aea823",
+      "source_commit": "eb9765a4b2d1fd6338b3cf1ff43195a54933d60d",
+      "mode": "100644"
+    },
+    ".github/workflows/e7.yml": {
+      "blob": "1b1b329adc0241748b3d426a1364651002d48927",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    ".github/workflows/e7b.yml": {
+      "blob": "e8b7e013b13f641c29e4a04b426d8730d0ee1770",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    ".github/workflows/e7c.yml": {
+      "blob": "457855511a2525d724ca064c42110fdfd46688a5",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    ".github/workflows/e7e.yml": {
+      "blob": "66e2b9668720e00b9030843147bf15b5687a1af9",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    ".github/workflows/e8.yml": {
+      "blob": "83abc1a225fb442cc648d75e6c44fcae2c44b465",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/FOLLOWUP.md": {
+      "blob": "94c3dd06fb3d2a072855f98e54c9fcd63f6d3f8c",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/README.md": {
+      "blob": "1a496236f8b05d903f0e24dac27c0da56c31d5a0",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/bootstrap.toml": {
+      "blob": "d4179a5f56f9c1b96d1a4fca3ddfb835abc61e59",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/build.sh": {
+      "blob": "cfc9af58e3a26e5f2539676f149bbf344c1834fe",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/check.py": {
+      "blob": "07306ae5ef96d6a5ecc74d47b767d51037bcf676",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "bootstrap/private_required_consts_boundary.rs": {
+      "blob": "d1284a15205795fc2a830c221ab3d14ee47e36f7",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "formal/InterfaceContracts.lean": {
+      "blob": "439027c75962b6630779332ae543ffbfd32b8fcc",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "formal/README.md": {
+      "blob": "de2553737a95a6aef7e48da27d0938c23f8e30e8",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "formal/check_axioms.py": {
+      "blob": "1f92c12e26523955837f9d81b0b6b5e0412fecca",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "formal/lean-toolchain": {
+      "blob": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/README.md": {
+      "blob": "8c1caaa824ab92b0234a2f51585e2c235dd4d128",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/build.sh": {
+      "blob": "57a5fa844652612435c509deaf8911f68c5b708b",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/check_required_consts.rs": {
+      "blob": "f41ae230a65ca7614c419ab5df0e425750bbaba6",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/kani_fixture.rs": {
+      "blob": "8ebe79d263ed10b5479c3774f50b8b5ad78717f5",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/kani_test.rs": {
+      "blob": "e903f7c92403995354d08bf5e63ef4ba97e6dcbd",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/migrate.py": {
+      "blob": "a879bfb23d0e418c9df22dfdac690d1ef72b2617",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/parse_kani.py": {
+      "blob": "4093c38a1600747a994d2e939b76209bce2fde6b",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/run_kani.sh": {
+      "blob": "6610ebe8776dff26750a8d64bec1271605037c6f",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/run_rustc_tests.sh": {
+      "blob": "eaef0acd266947002c0269186e9d68e95908b74e",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "integration/rustc_wrapper.py": {
+      "blob": "137db2cdef94947854416c1484da64e3d6f9e4f2",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/Cargo.lock": {
+      "blob": "388da9039b3c7c613ee4518c47b2862d0455ab83",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/Cargo.toml": {
+      "blob": "879686060a13ddbe66bf481125eee0da71f6f912",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/README.md": {
+      "blob": "0897c3f54094ed21f1843a614094246d8702c60e",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/boundary.rs": {
+      "blob": "53b567ba82bca98472fddfbff75ce8c81a8f9a72",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/build.sh": {
+      "blob": "9d8edb7b4f99bcfa8e8338852680420fc3e9456d",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/candidate.patch": {
+      "blob": "cf968ad01c8026eab4bdb6d8e7b82b251cb42f99",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/capture.py": {
+      "blob": "f43cec80e308472d2fd223a8c439bb2ee3b3e4e2",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/driver.rs": {
+      "blob": "22d55d3b0efe03376a0b672666fcf2bf1f14dca9",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/evidence-checkpoint.json": {
+      "blob": "3f8e8a9d8acee261135ca47105b414701eaabd68",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/evidence-ledger.md": {
+      "blob": "e18615fd26cf96aec9109606192e15b0ed4a866c",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/extract.py": {
+      "blob": "1cf59ef49ba8c613a3982921e9ae192f2a56b7c5",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/fixture.rs": {
+      "blob": "d114c0d7d315297d2df94ee5d0091ba689ff2712",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/instrument.py": {
+      "blob": "10e085d09333f313158fe28edee35f27f8bfbebc",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/replay.py": {
+      "blob": "b7cc3af65a244f8ffb172bf9458d5e04bbb36044",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "review/summarize.py": {
+      "blob": "0d76711f0d231ef45bf0abcd1c5202ccac343add",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "verification/README.md": {
+      "blob": "21946620ca584a650696ff33f3359fbcc17f649d",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "verification/build.sh": {
+      "blob": "8cda9caf5aa56f79608b6e857a948e1382e9d7e8",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "verification/check.py": {
+      "blob": "0c609891907ae0dd2e48fe20ebb1a7565a71978f",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    },
+    "verification/run.sh": {
+      "blob": "efdd37b26e851d8c57179e16436c5e6732d5c4ad",
+      "source_commit": "b6ab6bb48e2ed4bbd5c3d81c41fb0beb9d4be238",
+      "mode": "100644"
+    }
+  },
+  "overridden": [
+    "README.md"
+  ]
+}
