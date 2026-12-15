@@ -32,6 +32,16 @@ Principal commands (run from repository root with env prepared exactly as workfl
 
 The archive workflow retrieves artifact ZIPs for the explicit historical run IDs in run-inventory.json through GitHub's authenticated artifact API, verifies advertised SHA-256 and ZIP integrity, checks for obvious credential patterns, and stores the original bytes under evidence/archives. It never executes archive contents. The manifest records run ID, head, conclusion, artifact ID, advertised digest, local digest, Git path and exceptions. The workflow writes only the private reference branch, with non-force push and scoped token. Review repository permission or expiry failures; no omission silently counted as success.
 
-Check offline: `python3 evidence/verify.py`. This validates Git-backed bytes, ZIP integrity and inventory coverage, not fresh experiment execution or independent authenticity. Raw archive review includes failed/negative runs. It is not necessarily a complete archive of job logs that were never uploaded as artifacts. The initial corrected bootstrap is pending; refresh with a manual workflow run after it terminates. The archive workflow itself is deliberately outside historical snapshot to avoid self-archiving. Existing prior 29-archive audit described in review/evidence-ledger.md; current archive is a separate expanded inventory.
+Check offline from repository root:
+
+```bash
+python3 evidence/verify.py
+python3 evidence/audit_sources.py
+python3 evidence/audit_observations.py
+```
+
+The first command audits every committed archive; the second checks original source blobs/modes and new relative documentation links; the third replays selected recorded observations from E1–E8 and cross-checks 31 previously downloaded local archive digests (29 E7f plus two E8). It extends the prior E7f audit; it is not the byte-identical old portable verifier. The earlier packet's hashes are preserved in review/evidence-checkpoint.json.
+
+At commit cdb28a50201e4969e5a66a5d21b1e1cfa16ef318, the archival workflow passed and committed 90 ZIPs from all 51 completed historical runs; the 52nd run (corrected bootstrap) was pending. No listed artifact was missing or expired. This validates Git-backed bytes, ZIP integrity and inventory coverage, not fresh experiment execution or independent authenticity. Raw archive review includes failed/negative runs. It is not necessarily a complete archive of job logs that were never uploaded as artifacts. The corrected bootstrap was pending at archival time. Refresh the archive after it terminates; for future experiments explicitly append run records to run-inventory.json after verifying their provenance. The archive workflow itself is deliberately outside historical snapshot to avoid self-archiving. Existing prior 29-archive audit described in review/evidence-ledger.md; current archive is a separate expanded inventory.
 
 Claims must cite exact run, head, artifact, raw record and comparison unit. Never overwrite historical observations with rerun results. If an artifact is expired or unavailable, list it and identify alternate local preservation; do not fabricate bytes or hashes. Private only; no external redistribution of logs or source absent rights/policy review.

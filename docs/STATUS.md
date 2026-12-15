@@ -11,7 +11,7 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 | E7c complete compiler unit suite | Passed | #15; 50 per arm (49 upstream plus one private), no ignored/filtered |
 | E7d selected full verification | Passed | #15; each 23 harnesses, 22 successes, one expected overflow failure, nine skip entries |
 | E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected run 49520289393 executing at snapshot |
-| E7f evidence preservation | Prior 29-archive offline audit passed; permanent Git archive tracked separately | #17; archive manifest must be checked before claiming full preservation |
+| E7f evidence preservation | 90 original ZIPs committed from all 51 completed runs; one pending | #17, #19; archive run 49528205799 passed; 52-run manifest, no expired/empty runs |
 | E8 abstraction | Ten named theorems checked on Lean 4.34.1 | #18; no sorryAx/nonstandard axioms in audited closure |
 | Stock unmodified control, real performance, independent review, upstream adoption | OPEN | Roadmap A/B |
 | Novel scientific theorem and second-system validation | OPEN | Roadmap C |
@@ -25,6 +25,10 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 5. Native and December E7a original/migrated classifications match, but native visited 1015 bodies vs 995 in December; both demanded 1380/1430 operands. Cause of inter-version visit change not isolated.
 6. Actual Kani compiler and CBMC regression passed, with both arms sharing the modified interface library. A stock unmodified control is still needed. The sysroot builder does not internally enforce locked resolution.
 7. Lean establishes abstract conditional results, not verified compiler semantics.
+
+## Consolidation checkpoint
+
+Reference branch preserves all 122 non-README source blobs and original file modes; README intentionally replaced. Archive commit `cdb28a50201e4969e5a66a5d21b1e1cfa16ef318` contains 90 original ZIPs (1,112,145 bytes). All 51 completed historical runs are represented, zero expired or missing listed artifacts; corrected bootstrap is the only pending historical run. This covers uploaded artifacts, not every unarchived CI job log. A fresh-checkout audit additionally checks historical local digests and recorded headline observations; its terminal result must be recorded before claiming success.
 
 ## Prioritized next decision
 

@@ -4,6 +4,8 @@ As of 15 December 2026. Priorities below supersede open-ended expansion of exper
 
 ## Track A — finish one technical contribution
 
+**Current checkpoint:** A0 source and archive transfer passed (122 unchanged source files; 90 ZIPs from 51 completed runs). One historical run pending; fresh-checkout observation audit requested. A1 still open. A2 is the next new experimental gate; no additional API work is authorized by this roadmap.
+
 | Gate | Priority / dependency | Exact deliverable and acceptance | Failure/stop rule |
 |---|---|---|---|
 | A0 evidence consolidation | P0 now | One reference branch containing both source families, Git-backed archive of available historical artifacts, manifest and verifier; inventory all completed, missing, expired and pending runs. Compare source blobs to pinned tree snapshots. | No claim of full preservation if any artifact fails verification; list omissions. |
