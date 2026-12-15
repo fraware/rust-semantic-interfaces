@@ -49,8 +49,14 @@ theorem conservative_eq_iff (observe : X → Option Y) (readout : Y → Bool)
     conservative readout (observe x) = query x ↔
       (observe x = none → query x = true) := by
   cases eq : observe x with
-  | none => simp [conservative, eq, eq_comm]
-  | some y => simp [conservative, eq, h x y eq]
+  | none =>
+    change true = query x ↔ (none = none → query x = true)
+    constructor
+    · intro heq _
+      exact heq.symm
+    · intro heq
+      exact (heq rfl).symm
+  | some y => simp [conservative, h x y eq]
 
 /-- With exact available results, the conservative policy never turns an
     original positive skip classification into a negative one. -/
@@ -138,7 +144,7 @@ theorem run_eq_of_trace_agreement {S : Type u} (a b : S → Bool)
       cases hn : next s with
       | none => simp [run, ha, hb, hn]
       | some t =>
-        simp only [run, ha, hb, Bool.false_eq_true, if_false, hn]
+        simp only [run, ha, hb, Bool.false_eq_true, ite_false, hn]
         apply ih
         intro q hq
         apply h
