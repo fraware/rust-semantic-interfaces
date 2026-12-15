@@ -15,7 +15,7 @@ sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
 df -h > "$out/disk-after-cleanup.txt"
 git init -q "$upstream"
 git -C "$upstream" remote add origin https://github.com/rust-lang/rust.git
-git -C "$upstream" -c protocol.version=2 fetch --depth=1 origin "$pin"
+git -C "$upstream" -c protocol.version=2 fetch --depth=64 --filter=blob:none origin "$pin"
 git -C "$upstream" checkout --detach FETCH_HEAD
 test "$(git -C "$upstream" rev-parse HEAD)" = "$pin"
 git -C "$upstream" rev-parse HEAD > "$out/upstream-revision.txt"
@@ -35,6 +35,11 @@ sha256sum "$upstream/tests/ui-fulldeps/rustc_public"/private_required_consts*.rs
 # harness. Downloaded CI LLVM is intentional; downloaded rustc is disabled.
 cd "$upstream"
 unset RUSTUP_TOOLCHAIN RUSTC_WRAPPER RUSTC RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
+# This is a pinned upstream checkout in third-party CI, not a rust-lang PR merge.
+# Use the upstream bootstrap's documented local-history selection semantics.
+unset GITHUB_ACTIONS
+git rev-parse HEAD^1 > "$out/upstream-first-parent.txt"
+git log -1 --format='%H %ae' > "$out/upstream-author.txt"
 set +e
 python3 x.py test --stage 2 tests/ui-fulldeps/rustc_public 2>&1 | tee "$out/compiletest.log"
 rc=${PIPESTATUS[0]}
