@@ -34,3 +34,33 @@ Follow-up [classification revision b76ed821](https://github.com/fraware/rust-sem
 ## Dependency claim
 
 At Kani pin 5cc279ed661517b473331148347c7c8c72523c9e, classifier blob 6ba5c807d586e853891ffd2e1df2332e702c8085, the migration removes exactly one direct `body.required_consts()` read in body_has_generic_const_block and changes its owner argument at one caller. It still uses rustc_internal::internal for definition and generic arguments, internal early binding/substitution, anon-const kind, flags, raw availability, instance_mir and internal GenericCalleeCollector. Conversion is a new dependence, not elimination of rustc_private. The observed upstream event affects availability/worklist traversal that both original and migrated code already handle; it does not demonstrate that this accessor avoids a repair. Count only actually prevented repairs if a relevant transition and counterfactual are established.
+
+## Terminal upstream classification (job 154340291517)
+
+[50063543066](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50063543066) passed at b76ed821c0ecadaf7acc1bfb73d207e59757e1dd. All 91 run records classified at the level of observed workflow actions: 9 pr-step-succeeded, 73 update-succeeded-no-action-unresolved, 8 failure-issue-linked, 1 cancelled. All 45 distinct Kani head toolchain records resolved; 91/91 job logs unavailable through attempted retrieval. Job metadata, recovered pin source, per-run missing-log reasons and exact classification preserved in artifact 17121386769 (82291 bytes, SHA-256 13c5afd31ff31da732f8f7c5d0f54ae5dc89b1c4be4637cf1c3445298de7ec79). A passed classification job means the frozen data was processed, not that every outcome or repair is known. No upgrade success rate from 90 CI successes, no missing logs imputed. Redundant 50063542916 passed (artifacts 17121791277/17120418772); retain it as redundant refresh rather than independent replication.
+
+## Independent landed toolchain-commit screen — negative maintenance result
+
+Read-only GitHub REST commits listing at immutable upstream Kani main head 6eb6985c5ffe44593367a9c84bc0f02882b90b31, path rust-toolchain.toml, since 2026-09-01T00:00:00Z, until 2026-11-30T23:59:59Z, per_page=100. Returned 17 entries; retrieved all 17 exact commit details and file lists. Window is commit listing time, not target nightly date, and these are landed file-change commits, not all upgrade attempts or all preparatory repairs. 8 pin-file-only commits, 9 with additional files. One touched the exact target classifier file kani-compiler/src/kani_middle/codegen_units.rs. Its complete patch changes args_mention_const_param parameter type from ty::GenericArgsRef<'_> to ty::GenericArgs<'_>; it does not change the required-constant extraction. This dependency is still present in the migrated classifier design (raw generic arguments), so do not count as a prevented repair. No direct required_consts extraction change identified in any of these 17 listed commits; this is a negative observation in a bounded commit screen, not proof that no historical break occurred, and not a causal counterfactual. Prior versions may predate the extraction helper. Additional repair/preparatory commits and PR links must be inspected before any maintenance savings estimate.
+
+| Kani commit | Nightly transition | Changed files | Other than pin |
+|---|---|---:|---:|
+| [18a8d803](https://github.com/model-checking/kani/commit/18a8d8031edfe47f3ef3d3aceea8ee40b8843f6d) | Nov 22→23 | 1 | 0 |
+| [bd74dd6f](https://github.com/model-checking/kani/commit/bd74dd6fa59abb71282564009c3fac8e7d5caea3) | Nov 21→22 | 1 | 0 |
+| [87c87010](https://github.com/model-checking/kani/commit/87c87010eda7797d7fa14033ca68bcbe17184a63) | Nov 20→21 | 1 | 0 |
+| [b62331c9](https://github.com/model-checking/kani/commit/b62331c9d7c2acc78559f2d2fbfa11b95e4a0fcc) | Nov 19→20 | 16 | 15 |
+| [62e6f800](https://github.com/model-checking/kani/commit/62e6f800a2138bdc85ce57a379e7007583803a91) | Nov 18→19 | 4 | 3 |
+| [969f4648](https://github.com/model-checking/kani/commit/969f4648980a8e66cd0ca32fd3e714a55ac32cef) | Nov 12→18 | 31 | 30 |
+| [faffcee3](https://github.com/model-checking/kani/commit/faffcee3bca2770c03bd21c3bde89cc8f6f7a14e) | Nov 11→12 | 1 | 0 |
+| [a3c8b861](https://github.com/model-checking/kani/commit/a3c8b8610739aab7d2c864bd4021086a5e7c0d94) | Oct 23→Nov 11 | 62 | 61 |
+| [72e1f2a7](https://github.com/model-checking/kani/commit/72e1f2a7f707002271fec0790334d2c9f2d44429) | Oct 22→23 | 1 | 0 |
+| [cd355b0b](https://github.com/model-checking/kani/commit/cd355b0bccd32300713bc2ce4f765dafa1510607) | Oct 21→22 | 1 | 0 |
+| [e6c34ef2](https://github.com/model-checking/kani/commit/e6c34ef287f5e19c1be7b463ed2f100adbf5fbe4) | Oct 12→21 | 10 | 9 |
+| [9461e07a](https://github.com/model-checking/kani/commit/9461e07af7ec929f050aa4192f29363c9be07779) | Oct 11→12 | 1 | 0 |
+| [08c1e7ca](https://github.com/model-checking/kani/commit/08c1e7ca1bf9b3d988a7a2fe2b0a2034609a5d0f) | Sep 25→Oct 11 | 32 | 31 |
+| [fb8c50ea](https://github.com/model-checking/kani/commit/fb8c50ea4e84d8b1bf566d605e4e5ce9e69d73a2) | Sep 24→25 | 1 | 0 |
+| [c35cb962](https://github.com/model-checking/kani/commit/c35cb962263e954554f3476ebe58dc5fc375fb78) | Sep 23→24 | 2 | 1 |
+| [de756c93](https://github.com/model-checking/kani/commit/de756c93615670fee1bcd34efba02c672ab2dcce) | Sep 22→23 | 3 | 2 |
+| [b35a4464](https://github.com/model-checking/kani/commit/b35a4464cdecd97ec535b15ce839a2bc5ce0916a) | Aug 21→Sep 22 | 32 | 31 |
+
+Do not infer maintenance effort from file counts; mixed changes may be unrelated to pin migration. This screen does not establish a benefit for the narrow accessor. A4 remains open.

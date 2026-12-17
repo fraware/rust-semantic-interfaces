@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 59,
+  "snapshot_count": 61,
   "runs": [
     {
       "id": 49208095400,
@@ -471,6 +471,22 @@
       "id": 50063066160,
       "name": "A4 evolution evidence and upstream corpus",
       "head_sha": "d9a120761abf33226bf0c8f88540d4dfffab0e23",
+      "head_branch": "review/a4-evolution-corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50063543066,
+      "name": "A4 classify frozen Kani upgrade inventory",
+      "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
+      "head_branch": "review/a4-evolution-corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50063542916,
+      "name": "A4 evolution evidence and upstream corpus",
+      "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
       "head_branch": "review/a4-evolution-corpus",
       "status": "completed",
       "conclusion": "success"
