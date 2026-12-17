@@ -2,7 +2,7 @@ name: A2 stock toolchain control
 on:
   push:
     branches: ['review/a2-stock-control']
-    paths: ['stock-control/**', '.github/workflows/a2.yml']
+    paths: ['stock-control/build.sh', 'stock-control/run.sh', 'stock-control/check.py', '.github/workflows/a2.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +14,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Test evidence parser
+        run: python3 -m unittest discover -s stock-control -p 'test_*.py' -v
       - name: Install exact compiler
         shell: bash
         env:

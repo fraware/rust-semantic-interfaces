@@ -45,7 +45,12 @@ def observe(text, expected):
     tables = {}
     active = None
     for line in text.splitlines():
-        if line.strip().startswith("|"):
+        stripped = line.strip()
+        # Kani's non-TTY table renderer includes pipe-bounded horizontal rules.
+        # Recognize only the actual rule grammar, never discard arbitrary rows.
+        if re.fullmatch(r"\|-+(?:\+-+)+\|", stripped):
+            continue
+        if stripped.startswith("|"):
             row = cells(line)
             if row in HEADERS:
                 active = HEADERS[row]
@@ -53,7 +58,7 @@ def observe(text, expected):
                 tables[active] = []
             elif active is not None:
                 tables[active].append(row)
-        elif not line.strip().startswith("+"):
+        elif not stripped.startswith("+"):
             active = None
     require(set(tables) == set(expected), "missing table")
     for kind, rows in expected.items():

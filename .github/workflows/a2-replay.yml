@@ -1,0 +1,31 @@
+name: A2 original evidence replay
+on:
+  push:
+    branches: ['review/a2-stock-control']
+    paths: ['stock-control/check.py', 'stock-control/test_check.py', 'stock-control/replay.py', '.github/workflows/a2-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Parser unit and negative controls
+        run: python3 -m unittest discover -s stock-control -p 'test_*.py' -v
+      - name: Replay verified original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17118271077/zip > "$RUNNER_TEMP/a2.zip"
+          python3 stock-control/replay.py "$RUNNER_TEMP/a2.zip" evidence-replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a2-replay
+          path: evidence-replay/*.json
+          if-no-files-found: warn
