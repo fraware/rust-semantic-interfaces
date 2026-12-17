@@ -64,3 +64,25 @@ Read-only GitHub REST commits listing at immutable upstream Kani main head 6eb69
 | [b35a4464](https://github.com/model-checking/kani/commit/b35a4464cdecd97ec535b15ce839a2bc5ce0916a) | Aug 21→Sep 22 | 32 | 31 |
 
 Do not infer maintenance effort from file counts; mixed changes may be unrelated to pin migration. This screen does not establish a benefit for the narrow accessor. A4 remains open.
+
+## Classifier-file history — explicit downstream need and retained dependencies
+
+At immutable Kani main head 6eb6985c5ffe44593367a9c84bc0f02882b90b31, same UTC commit-listing window Sep 1–Nov 30, queried commits by path kani-compiler/src/kani_middle/codegen_units.rs (per_page=100). 13 returned commits; fetched each exact commit and inspected target-file patch for changed extraction, provider, availability, substitution or parameter types. This supplements the 17 pin-file commit screen; no claim that path history captures all upstream dependencies or preparatory changes.
+
+| Commit | Subject / relation to target |
+|---|---|
+| [783e7f7d](https://github.com/model-checking/kani/commit/783e7f7d1995103b9b0e3f1cb9c2a24be81f750b) | Sep 22 #4820 introduces the const-block classifier and direct required_consts read; explicit source comment identifies lack of rustc_public observation. PR links std autoharness failure #4794 and verify-rust-std #687. Direct evidence of missing observation at introduction, not independent endorsement of our API. |
+| [3e07bd2d](https://github.com/model-checking/kani/commit/3e07bd2de6a8e143d3a577014a8941b0425486e8) | Formatting trait support; no targeted changed line. |
+| [ce4f94c2](https://github.com/model-checking/kani/commit/ce4f94c2a90f7e6a447d30f4596f8a2bd828dbe1) | Sep 30 #4848 repairs optimized_mir selection via instance_mir and adds comptime skip. Direct relevant repair, but our migration still calls instance_mir for traversal; do not count as avoided. |
+| [e8e1e1f5](https://github.com/model-checking/kani/commit/e8e1e1f5c4f98ce665177f5794aa93ce0015fab8) | Variadic ABI skip; no targeted changed line. |
+| [c8464039](https://github.com/model-checking/kani/commit/c8464039a771d6b0a6553492379dfc073074c520) | Generic instantiation unit type; no targeted changed line. |
+| [5193da65](https://github.com/model-checking/kani/commit/5193da65e5987bb66edeb7593f8eb8566fc323fc) | SIMD scalar unsupported; no targeted changed line. |
+| [1640445d](https://github.com/model-checking/kani/commit/1640445da3fa0d2cb19739652057dc992fef3f18) | SIMD float mask handling; no targeted changed line. |
+| [1d997018](https://github.com/model-checking/kani/commit/1d997018a45f1ed7bc654fc6995e1a0160094218) | Bounded MultiCharEq arguments; no targeted changed line. |
+| [7f89576f](https://github.com/model-checking/kani/commit/7f89576f810972d79eadc818635e98e8b5386d13) | Tail calls unsupported; no targeted changed line. |
+| [a3c8b861](https://github.com/model-checking/kani/commit/a3c8b8610739aab7d2c864bd4021086a5e7c0d94) | Nov 16 #5157 GenericArgsRef -> GenericArgs; retained dependence. |
+| [f12e0f3b](https://github.com/model-checking/kani/commit/f12e0f3b1f14c6aac79ffd7846d107715b9062b1) | Nov 18 #4981 extends classifier to type-dependent guards, argument substitution and worklist; retained client analysis responsibility. Direct extraction remains unchanged. |
+| [c242c1ea](https://github.com/model-checking/kani/commit/c242c1eafc3f13be9980d7eefab53737528b06c0) | Bounded Rc/Arc reporting; no targeted changed line. |
+| [1ec4892d](https://github.com/model-checking/kani/commit/1ec4892d4da0e841cea8329856d04aad3e54a977) | Panic contract clauses; no targeted changed line. |
+
+Conclusion: explicit unmet observation demand is evidenced by upstream code, but this is distinct from observed avoided repairs. No direct extraction break or repair identified after introduction in the bounded classifier-file commit screen. The relevant provider fix and generic-argument change both affect retained dependencies. A more expansive interface would need a separate demonstrated downstream requirement and validation; no automatic API scope increase. User/maintainer decision: consider this as a narrow extraction abstraction, not a proven maintenance optimization. Continue only on demonstrated value, policy eligibility and reviewer feedback.

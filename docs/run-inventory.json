@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 61,
+  "snapshot_count": 62,
   "runs": [
     {
       "id": 49208095400,
@@ -488,6 +488,14 @@
       "name": "A4 evolution evidence and upstream corpus",
       "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
       "head_branch": "review/a4-evolution-corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50065906430,
+      "name": "A4 independent evidence analysis",
+      "head_sha": "9c68e95236b7bce799b5eb12ad358f84f0f04226",
+      "head_branch": "review/a4-evidence-analysis",
       "status": "completed",
       "conclusion": "success"
     }

@@ -19,6 +19,7 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [A4 prospective protocol](docs/A4_PROTOCOL.md) | Frozen six-block application-cost pilot and maintenance evaluation |
 | [Evolution evidence](docs/EVOLUTION_EVIDENCE.md) | 499-root reconciliation and bounded upstream upgrade inventory |
 | [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
+| [A5 independent reproduction packet](docs/A5_REPRODUCTION.md) | Private reviewer protocol, expected evidence and blank acceptance record |
 | [Scientific agenda](docs/SCIENCE.md) | Abstract results, novelty questions, literature plan and second-system test |
 | [Prior-art screening](docs/PRIOR_ART.md) | C1 comparison matrix, search ledger and negative novelty findings |
 | [Review and governance](docs/REVIEW.md) | Human review, policy gates, branch rules and release discipline |

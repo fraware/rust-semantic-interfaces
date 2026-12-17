@@ -1,0 +1,31 @@
+name: Private A5 offline reproduction audit
+on:
+  push:
+    branches: ['review/project-reference']
+    paths: ['evidence/audit_gates.py', '.github/workflows/a5-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Audit unchanged source and later gate records
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit-output
+          python3 evidence/audit_sources.py | tee audit-output/source-audit.json
+          python3 evidence/audit_observations.py | tee audit-output/observations.json
+          python3 evidence/audit_gates.py | tee audit-output/gates.json
+          git rev-parse HEAD > audit-output/revision.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a5-offline-audit
+          path: audit-output/
+          retention-days: 30
