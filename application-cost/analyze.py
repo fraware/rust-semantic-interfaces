@@ -126,6 +126,49 @@ def estimates(blocks):
     return report
 
 
+def feasibility(jobs, metadata):
+    job = [j for j in jobs["jobs"] if j["name"].startswith("integration (0,")]
+    require(len(job)==1,"missing feasibility job")
+    j=job[0]
+    result={"job":j["id"],"status":j["status"],"conclusion":j["conclusion"]}
+    if j["status"]!="completed":
+        return result
+    found=[a for a in metadata["artifacts"] if a["name"]=="a4-feasibility-block-0"]
+    if not found:
+        return {**result,"artifact_status":"missing"}
+    require(len(found)==1 and not found[0]["expired"],"ambiguous feasibility evidence")
+    result["artifact"]={"id":found[0]["id"],"digest":found[0]["digest"]}
+    import io
+    with zipfile.ZipFile(io.BytesIO(fetch_zip(found[0]))) as z:
+        require(z.testzip() is None,"corrupt feasibility archive")
+        members={}
+        for i in z.infolist():
+            if not i.is_dir():
+                name=Path(i.filename).name
+                require(name not in members,"duplicate member")
+                members[name]=i
+        def read(name):
+            return z.read(members[name]).decode(errors="replace") if name in members else None
+        result["recorded_revision"]=read("revision.txt")
+        if result["recorded_revision"] is not None:
+            require(result["recorded_revision"].strip()==REV,"wrong feasibility revision")
+        result["libraries"]={}
+        for name in ("arrayvec","smallvec","num-traits"):
+            log=read(name+"-feasibility.log")
+            lock=read(name+"-lock-exit.txt")
+            exit_code=read(name+"-exit.txt")
+            summary=re.findall(r"Complete - .*?successfully verified functions, .*?failures, .*?total\.",log or "")
+            result["libraries"][name]={"lock_exit":int(lock) if lock is not None else None,
+                "verification_exit":int(exit_code) if exit_code is not None else None,
+                "lock_changed":name+"-lock-changed.txt" in members,
+                "summary":summary,
+                "panic_or_ice":bool(re.search(r"panicked at|internal compiler error|Kani unexpectedly panicked",log or "",re.I)),
+                "diagnostic_lines":[line for line in (log or "").splitlines() if re.search(r"^error|^warning:.*(failed|unsupported)",line)][:20],
+                "standalone_lock_sha256":hashlib.sha256(z.read(members[name+"-Cargo.lock"])).hexdigest() if name+"-Cargo.lock" in members else None,
+                "log_available":log is not None}
+    return result
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     run = get_json(f"repos/{REPO}/actions/runs/{RUN}")
@@ -160,6 +203,7 @@ def main():
               "run_conclusion": run["conclusion"], "complete_blocks": sorted(blocks),
               "pending_blocks": pending, "failed_blocks": failures, "sources": sources,
               "blocks": blocks, "estimates": estimates(blocks) if len(blocks)==6 else None,
+              "external_feasibility": feasibility(jobs, metadata),
               "scope": "matched fixture pilot; no independent human reproduction or accepted overhead budget"}
     (OUT / "analysis.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k not in ("blocks", "estimates")},indent=2))
