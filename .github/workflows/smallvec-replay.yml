@@ -1,0 +1,30 @@
+name: A4 external smallvec evidence replay
+on:
+  push:
+    branches: ['review/a4-smallvec-replay']
+    paths: ['external-smallvec/replay.py', '.github/workflows/smallvec-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay immutable original ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17123471116/zip > "$RUNNER_TEMP/feasibility.zip"
+          gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17136749006/zip > "$RUNNER_TEMP/smallvec.zip"
+          python3 external-smallvec/replay.py "$RUNNER_TEMP/feasibility.zip" "$RUNNER_TEMP/smallvec.zip" evidence-smallvec-replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: smallvec-replay
+          path: evidence-smallvec-replay/
+          if-no-files-found: warn
