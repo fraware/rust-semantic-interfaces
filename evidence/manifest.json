@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "49528205799",
-  "inventory_sha256": "79b64f61d0f682d18ca872194a403db2feb7e678d0b674b70cd16f5deb782196",
+  "archive_workflow_run": "50053699385",
+  "inventory_sha256": "4c00c89b042b1ea885f12d4aa1bdf7e3fb6661265ce30f1f099394e48f406d72",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1374,13 +1374,24 @@
       "status": "completed"
     },
     {
-      "artifacts": [],
-      "conclusion": null,
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:d208e2543ee25d5ebd0c39c899d1b7f3bf90f754dc9361b31aa90da0a0ad60b3",
+          "expired": false,
+          "id": 16873181126,
+          "name": "e7e-native-bootstrap",
+          "path": "archives/github-actions-artifact-16873181126.zip",
+          "sha256": "d208e2543ee25d5ebd0c39c899d1b7f3bf90f754dc9361b31aa90da0a0ad60b3",
+          "size": 23042,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
       "head_sha": "4bbe11241ba87b5c4636e2f34edd5cc837fce1d4",
       "id": 49520289393,
       "name": "E7e native Rust bootstrap",
-      "state": "pending",
-      "status": "in_progress"
+      "state": "listed",
+      "status": "completed"
     },
     {
       "artifacts": [
