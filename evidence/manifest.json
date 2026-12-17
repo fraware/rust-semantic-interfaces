@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50117206436",
-  "inventory_sha256": "1bb2673e7ccf46746370d12891315a8c3836c0d1ab9abd8d5ee28a50e90b67d0",
+  "archive_workflow_run": "50119953009",
+  "inventory_sha256": "a1437643b63e12b5f256f53a55fbbf3fb40d7bd7e7f0a329b69b93d39f89b83d",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2169,6 +2169,86 @@
       "head_sha": "fc089a8f72cd6a57dfcebdc76a31693dad25a738",
       "id": 50116169267,
       "name": "C1 bounded semantic responsibility placement model",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:bfb5f1e22ba4371ad3eb5365c9f05acbc22fab392071c23b647e6889cd7ad26a",
+          "expired": false,
+          "id": 17141684719,
+          "name": "smallvec-cost-block-3",
+          "path": "archives/github-actions-artifact-17141684719.zip",
+          "sha256": "bfb5f1e22ba4371ad3eb5365c9f05acbc22fab392071c23b647e6889cd7ad26a",
+          "size": 971579,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:a8a64cdaa6c69ced7b8fbe36fffa2b461a59b744dad06bbddf867c2341d08c30",
+          "expired": false,
+          "id": 17142961770,
+          "name": "smallvec-cost-block-1",
+          "path": "archives/github-actions-artifact-17142961770.zip",
+          "sha256": "a8a64cdaa6c69ced7b8fbe36fffa2b461a59b744dad06bbddf867c2341d08c30",
+          "size": 968574,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:82b5671e9ed15a9e96bb7bc98017a1e28476f97d9794bfd34eb19e07478b985e",
+          "expired": false,
+          "id": 17143837085,
+          "name": "smallvec-cost-block-4",
+          "path": "archives/github-actions-artifact-17143837085.zip",
+          "sha256": "82b5671e9ed15a9e96bb7bc98017a1e28476f97d9794bfd34eb19e07478b985e",
+          "size": 969767,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:59f2ef6f081b906da8ea21de6cc3047597f9803b293f342a40c678331aa0de6c",
+          "expired": false,
+          "id": 17144194453,
+          "name": "smallvec-cost-block-5",
+          "path": "archives/github-actions-artifact-17144194453.zip",
+          "sha256": "59f2ef6f081b906da8ea21de6cc3047597f9803b293f342a40c678331aa0de6c",
+          "size": 971832,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:332ff232029c7d76c266bf26ffbcb8c6356e245562cb44f3dc68d2873f0cfeda",
+          "expired": false,
+          "id": 17145091711,
+          "name": "smallvec-cost-block-6",
+          "path": "archives/github-actions-artifact-17145091711.zip",
+          "sha256": "332ff232029c7d76c266bf26ffbcb8c6356e245562cb44f3dc68d2873f0cfeda",
+          "size": 970694,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "08a977a05416cab430ca22384edd3d583bb012a6",
+      "id": 50108502887,
+      "name": "A4 representative smallvec cost pilot",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:ec2e91efd0b0f75cba7784bb280146e571b6944d79aea26d3a244c15b05ff0ab",
+          "expired": false,
+          "id": 17146946367,
+          "name": "smallvec-cost-analysis",
+          "path": "archives/github-actions-artifact-17146946367.zip",
+          "sha256": "ec2e91efd0b0f75cba7784bb280146e571b6944d79aea26d3a244c15b05ff0ab",
+          "size": 27089,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "103ec60dc50db196b506a760ab0e725bcd60831a",
+      "id": 50119205589,
+      "name": "A4 external smallvec cost evidence analysis",
       "state": "listed",
       "status": "completed"
     }
