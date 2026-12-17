@@ -1,0 +1,62 @@
+name: A3 targeted boundary closure
+on:
+  push:
+    branches: ['review/a3-boundary-closure']
+    paths: ['boundary-closure/**', '.github/workflows/a3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nightly: nightly-2026-11-23, pin: 137d1d49458b73b7b85d2c1599d8730886d65e47, mode: boundaries}
+          - {nightly: nightly-2026-12-14, pin: a27f10be2667d9e20097e243fd5e9c25c6b5c7fe, mode: boundaries}
+          - {nightly: nightly-2026-11-23, pin: 137d1d49458b73b7b85d2c1599d8730886d65e47, mode: const-error}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install exact compiler
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+          EXPECTED_PIN: ${{ matrix.pin }}
+        run: |
+          mkdir -p evidence-a3
+          git rev-parse HEAD > evidence-a3/revision.txt
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-a3/install.log
+          compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
+          "$compiler" -vV | tee evidence-a3/compiler.txt
+          grep -Fx "commit-hash: $EXPECTED_PIN" evidence-a3/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "COMPILER_PIN=$EXPECTED_PIN" >> "$GITHUB_ENV"
+          echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Run private integration
+        shell: bash
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          for f in boundary-closure/*.sh; do bash -n "$f"; done
+          python3 -m py_compile boundary-closure/check-error.py
+          bash boundary-closure/build.sh 2>&1 | tee evidence-a3/build.log
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a3-${{ matrix.nightly }}-${{ matrix.mode }}
+          path: |
+            evidence-a3/*.txt
+            evidence-a3/*.log
+            evidence-a3/*.tsv
+            evidence-a3/*.patch
+            evidence-a3/*.json
+            evidence-a3/*Cargo.lock
+          if-no-files-found: error
+          retention-days: 30
