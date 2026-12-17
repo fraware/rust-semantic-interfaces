@@ -1,0 +1,71 @@
+name: A4 matched application cost pilot
+on:
+  push:
+    branches: ['review/a4-application-cost']
+    paths: ['application-cost/**', '.github/workflows/a4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {block: 1, order: "patched-original stock patched-migrated", mode: fixture}
+          - {block: 2, order: "stock patched-migrated patched-original", mode: fixture}
+          - {block: 3, order: "patched-migrated patched-original stock", mode: fixture}
+          - {block: 4, order: "stock patched-original patched-migrated", mode: fixture}
+          - {block: 5, order: "patched-original patched-migrated stock", mode: fixture}
+          - {block: 6, order: "patched-migrated stock patched-original", mode: fixture}
+          - {block: 0, order: "stock", mode: feasibility}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test evidence parser
+        run: python3 -m unittest discover -s stock-control -p 'test_*.py' -v
+      - name: Install exact compiler
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-11-23
+          EXPECTED_PIN: 137d1d49458b73b7b85d2c1599d8730886d65e47
+        run: |
+          mkdir -p evidence-a4
+          git rev-parse HEAD > evidence-a4/revision.txt
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-a4/install.log
+          compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
+          "$compiler" -vV | tee evidence-a4/compiler.txt
+          grep -Fx "commit-hash: $EXPECTED_PIN" evidence-a4/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "COMPILER_PIN=$EXPECTED_PIN" >> "$GITHUB_ENV"
+          echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Run pre-specified block
+        shell: bash
+        env:
+          BLOCK: ${{ matrix.block }}
+          ARM_ORDER: ${{ matrix.order }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          for f in application-cost/*.sh; do bash -n "$f"; done
+          python3 -m py_compile application-cost/check-block.py
+          bash application-cost/build.sh 2>&1 | tee evidence-a4/build.log
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a4-${{ matrix.mode }}-block-${{ matrix.block }}
+          path: |
+            evidence-a4/*.txt
+            evidence-a4/*.log
+            evidence-a4/*.tsv
+            evidence-a4/*.patch
+            evidence-a4/*.json
+            evidence-a4/*Cargo.lock
+          if-no-files-found: error
+          retention-days: 30
