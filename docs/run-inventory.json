@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "snapshot_count": 52,
   "runs": [
     {
@@ -400,8 +400,8 @@
       "name": "E7e native Rust bootstrap",
       "head_sha": "4bbe11241ba87b5c4636e2f34edd5cc837fce1d4",
       "head_branch": "review/e7e-native-bootstrap",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "failure"
     },
     {
       "id": 49524491207,

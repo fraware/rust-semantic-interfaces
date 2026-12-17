@@ -1,4 +1,4 @@
-# Status — 15 December 2026
+# Status — 17 December 2026
 
 At the checkpoint before consolidation, 17 PRs were open and draft, none merged; main was 4993317e979c2e633c5e0cca89cd611a62312e50. The consolidated snapshot preserves those branches and does not change main. See source-inventory.json and run-inventory.json.
 
@@ -10,7 +10,7 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 | E7b actual integration | Focused tests passed | #14; 12 selected native test executions, 8 targeted cases, 22 in-tree Kani differential comparisons |
 | E7c complete compiler unit suite | Passed | #15; 50 per arm (49 upstream plus one private), no ignored/filtered |
 | E7d selected full verification | Passed | #15; each 23 harnesses, 22 successes, one expected overflow failure, nine skip entries |
-| E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected run 49520289393 executing at snapshot |
+| E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected 49520289393 built stage 2 and passed 38 tests (0 failed, 0 ignored, 53 filtered); named-evidence checker failed on terse output. Reporting-only fix 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 |
 | E7f evidence preservation | 90 original ZIPs committed from all 51 completed runs; one pending | #17, #19; archive run 49528205799 passed; 52-run manifest, no expired/empty runs |
 | E8 abstraction | Ten named theorems checked on Lean 4.34.1 | #18; no sorryAx/nonstandard axioms in audited closure |
 | Stock unmodified control, real performance, independent review, upstream adoption | OPEN | Roadmap A/B |
@@ -32,7 +32,7 @@ Reference branch preserves all 122 non-README source blobs and original file mod
 
 ## Prioritized next decision
 
-Resolve corrected bootstrap outcome first. Then run the stock control and matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
+Corrected bootstrap produced a successful build and aggregate suite result; individual regression identities remain unestablished. Reporting-only rerun is requested by commit 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 on PR #16. Refresh archival evidence for terminal run 49520289393. Then run the stock control and matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
 
 ## Claim discipline
 
