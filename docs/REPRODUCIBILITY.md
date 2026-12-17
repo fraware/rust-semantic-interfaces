@@ -49,3 +49,7 @@ Claims must cite exact run, head, artifact, raw record and comparison unit. Neve
 ## Fresh-checkout audit
 
 The read-only workflow 49529100675 succeeded at revision fd8c7625288e8a90eb1a73f2639cd8bd8068d737. All three audit commands passed. Exact reports from its logs are committed in [evidence/audits/49529100675.json](../evidence/audits/49529100675.json). This is an offline consistency check on a new checkout, not independent human reproduction. Audit workflow artifacts are not recursively included in the historical archive inventory; report JSON and immutable run/artifact identifiers preserve their results.
+
+## 17 December refresh
+
+[50053699385](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053699385) passed: 91 archived ZIPs, 52 completed historical runs, zero pending/expired/empty. The corrected bootstrap artifact 16873181126 is preserved in Git at archive commit `89c91c99e9c3d8a319173762b300e5a0044923ab`. The fresh-checkout audit above predates this refresh. A1 rerun 50053602782 and A2 stock-control run 50054521933 are prospective; append terminal records and refresh archive when outcomes are available. See PR #20 for A2 source and exact execution recipe. No hermetic sysroot claim.

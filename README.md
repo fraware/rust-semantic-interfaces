@@ -28,7 +28,7 @@ The original [central research issue](https://github.com/fraware/rust-semantic-i
 - 998/998 root classifications matched on two exact compiler pins across three purposively selected libraries.
 - 100/100 compiler unit-test executions passed; one existing Kani end-to-end autoharness regression produced 22 successes, one expected arithmetic-overflow failure and nine reported skip entries in each arm.
 - Ten abstract Lean theorems checked; these do not verify Rust or Kani source.
-- Native stage-2 Rust bootstrap remains open (first run failed due to checkout history; corrected run pending at this checkpoint).
+- Native stage-2 Rust construction succeeded and 38 selected compiletests passed in the corrected run; named regression evidence remains open. Reporting-only rerun and three-arm stock control are in progress (see status).
 - Human review, stock-toolchain end-to-end control, application performance acceptance, upstream adoption and scientific novelty remain open.
 
 Read the detailed status before quoting any result. Counts are correlated and refer to different experimental units; never pool them as an overall success rate.
