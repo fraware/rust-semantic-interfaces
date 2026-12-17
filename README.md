@@ -47,3 +47,5 @@ Read the detailed status before quoting any result. Counts are correlated and re
 Exploration: `witnesses/`, `e2/` through `e6h/` (see experiment register for gaps in numbering). Standalone review and integration: `review/`, `integration/`, `verification/`, `bootstrap/`. Formal abstraction: `formal/`. CI recipes: `.github/workflows/` (original branch filters retained; read reproduction instructions). Project-level documentation and durable evidence: `docs/` and `evidence/`.
 
 All work is private AI-assisted research. No merge to main, public contribution, reviewer request or external publication without human review and policy compliance.
+
+See [Responsibility model](docs/RESPONSIBILITY_MODEL.md) for historical traversal, same-owner contextual decisions and bounded placement.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 76,
+  "snapshot_count": 80,
   "runs": [
     {
       "id": 49208095400,
@@ -608,6 +608,38 @@
       "name": "A4 external smallvec cost evidence analysis",
       "head_sha": "f8cb72e278c2fb42354beba67917495de4934ca2",
       "head_branch": "review/a4-smallvec-cost-analysis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50114723922,
+      "name": "C1 historical traversal and predicate evolution",
+      "head_sha": "df074148a10c36b960f738dd6d888f51890c9312",
+      "head_branch": "review/c1-traversal-evolution",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50114956128,
+      "name": "C1 historical traversal and predicate evolution",
+      "head_sha": "6ef2aace8fabcff9cf5bb762cb557af30d824cbe",
+      "head_branch": "review/c1-traversal-evolution",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50115451017,
+      "name": "C1 same-owner context authority",
+      "head_sha": "38da4b3041851ffa9177340e5887cf3a5194038a",
+      "head_branch": "review/c1-context-authority",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50116169267,
+      "name": "C1 bounded semantic responsibility placement model",
+      "head_sha": "fc089a8f72cd6a57dfcebdc76a31693dad25a738",
+      "head_branch": "review/c1-responsibility-model",
       "status": "completed",
       "conclusion": "success"
     }
