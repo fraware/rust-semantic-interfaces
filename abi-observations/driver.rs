@@ -1,6 +1,9 @@
 //! Query the existing stock rustc_public ABI, without internal conversion or debug parsing.
 #![feature(rustc_private)]
 extern crate rustc_driver;
+// Required by the upstream run! bootstrap macro; no direct queries in this consumer.
+extern crate rustc_middle;
+extern crate rustc_interface;
 extern crate rustc_public;
 use rustc_public::{CrateDef, ItemKind};
 use rustc_public::abi::{ArgAttributes, ArgExtension, PassMode};
