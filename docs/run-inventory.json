@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 80,
+  "snapshot_count": 82,
   "runs": [
     {
       "id": 49208095400,
@@ -640,6 +640,22 @@
       "name": "C1 bounded semantic responsibility placement model",
       "head_sha": "fc089a8f72cd6a57dfcebdc76a31693dad25a738",
       "head_branch": "review/c1-responsibility-model",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50108502887,
+      "name": "A4 representative smallvec cost pilot",
+      "head_sha": "08a977a05416cab430ca22384edd3d583bb012a6",
+      "head_branch": "review/a4-smallvec-cost",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50119205589,
+      "name": "A4 external smallvec cost evidence analysis",
+      "head_sha": "103ec60dc50db196b506a760ab0e725bcd60831a",
+      "head_branch": "review/a4-smallvec-cost-analysis",
       "status": "completed",
       "conclusion": "success"
     }
