@@ -35,7 +35,7 @@ def main(base,run,out):
     require(b["revision.txt"].decode().strip()==REV,"run revision")
     require(b"commit-hash: 137d1d49458b73b7b85d2c1599d8730886d65e47" in b["compiler.txt"],"compiler")
     require(b["kani-revision.txt"].strip()==b"5cc279ed661517b473331148347c7c8c72523c9e","Kani")
-    require(b["charon.txt"].startswith(b"01d8875fd599a2a38f56fb96fed6880b8492fb09 "),"Charon")
+    require(b["charon.txt"].strip().startswith(b"01d8875fd599a2a38f56fb96fed6880b8492fb09 "),"Charon")
     require(b["cbmc-version.txt"].startswith(b"6.11.0"),"CBMC")
     require(a["smallvec-exit.txt"].strip()==b"1" and a["smallvec-lock-exit.txt"].strip()==b"0","baseline exits")
     for name in ("smallvec-Cargo.lock","smallvec-source-hashes.txt","smallvec-feasibility.log"):
