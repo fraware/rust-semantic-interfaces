@@ -22,4 +22,6 @@ Eager projects n operands; lazy demands k<=n, with possible per-item query overh
 
 ## Trust boundary
 
-Internal compiler data and conversion are shared by both reference and projection. Differential equality supports forwarding fidelity, not independent correctness. Kani still uses internal traversal, substitution, classification, flags and availability. The migration removes one direct required-constant extraction. Both end-to-end arms share patched library; stock control required. Lean abstract theorems conditional on models; no verified Rust implementation or external ABI/stability promise.
+Internal compiler data and conversion are shared by both reference and projection. Differential equality supports forwarding fidelity, not independent correctness. Kani still uses internal traversal, substitution, classification, flags and availability. The migration removes one direct required-constant extraction. A2 stock, patched-original and patched-migrated arms matched the pinned selected workload on original artifact replay and a fresh execution; general correctness remains open. Lean abstract theorems conditional on models; no verified Rust implementation or external ABI/stability promise.
+
+See [A3 source audit](A3_BOUNDARIES.md) for pinned provider paths, constructor initialization, session validity and uncomputed-list reachability limits; direct tests and const-error control are in private PR #21. Contract is scoped to session-valid after-analysis item handles, not all internal InstanceKinds or arbitrary compiler phases.

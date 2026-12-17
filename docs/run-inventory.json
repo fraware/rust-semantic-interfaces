@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 54,
+  "snapshot_count": 55,
   "runs": [
     {
       "id": 49208095400,
@@ -430,6 +430,14 @@
     {
       "id": 50057126370,
       "name": "A2 original evidence replay",
+      "head_sha": "fe330df93cc20e9446a760fe2904aad39385efaa",
+      "head_branch": "review/a2-stock-control",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50057126175,
+      "name": "A2 stock toolchain control",
       "head_sha": "fe330df93cc20e9446a760fe2904aad39385efaa",
       "head_branch": "review/a2-stock-control",
       "status": "completed",
