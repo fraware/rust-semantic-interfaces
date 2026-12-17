@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50058316893",
-  "inventory_sha256": "84c0df65b4f492252e8f8ab061125d3aa5c131e612c5daeecc75c2f2196a3ce9",
+  "archive_workflow_run": "50060523832",
+  "inventory_sha256": "1abcbdc84efcb55a3cf6a41bca438e222070dea0ddcbaf8d5b654480d6c9b127",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1470,6 +1470,26 @@
       "head_sha": "fe330df93cc20e9446a760fe2904aad39385efaa",
       "id": 50057126370,
       "name": "A2 original evidence replay",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:c155d252e83a6323c096593a4367f60182e860d704b26bc2308aa39c5e0f9354",
+          "expired": false,
+          "id": 17118323907,
+          "name": "a2-stock-control",
+          "path": "archives/github-actions-artifact-17118323907.zip",
+          "sha256": "c155d252e83a6323c096593a4367f60182e860d704b26bc2308aa39c5e0f9354",
+          "size": 128245,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "fe330df93cc20e9446a760fe2904aad39385efaa",
+      "id": 50057126175,
+      "name": "A2 stock toolchain control",
       "state": "listed",
       "status": "completed"
     }
