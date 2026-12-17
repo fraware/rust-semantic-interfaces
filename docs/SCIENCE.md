@@ -19,3 +19,7 @@ Search and record date, exact terms, databases and inclusion criteria. Compare o
 ## Empirical external validity
 
 Current corpus purposive; synthetic early-match cases deliberately stress overhead; real cases share libraries and roots; compiler conversions shared; same patched library in original/migrated pipeline. Treat failed source predictions and extra skip decisions as informative counterexamples. Second-system choice must be driven by genuine downstream demand, reproducible tests and different semantic substrate. A negative result that rejects proposed generality is valuable. See Track C in ROADMAP.md.
+
+## First concrete provider-evolution anchor (17 December)
+
+[A3 audit](A3_BOUNDARIES.md) identifies Rust 7d1f0a94: must-override intrinsic bodies were removed from local MIR keys and exported metadata. Native placeholder coverage passed, December initial coverage prediction failed. This directly motivates version-relative task contracts with explicit availability: equal static observation type does not imply equal metadata availability. The correct comparison is reference fidelity at each version, not equality across versions after a deliberate semantic change. A3 corrected prediction is prospective; no maintenance benefit or novel theorem claimed. Investigate actual worklist visit reconciliation and adaptation burden under A4/C1; do not infer savings from one unchanged patch.
