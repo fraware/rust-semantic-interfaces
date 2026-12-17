@@ -36,3 +36,5 @@ C4 (P2 after C1–C3): paper with calibrated novelty claim, reproducibility pack
 ## Operating discipline
 
 At each checkpoint: update STATUS and experiment register, archive raw outputs (including failures) and SHA-256, record exact commit and compiler pin, compare with acceptance criteria, preserve reproducibility commands, list open gaps, avoid merge/upstream write without explicit approval. Separate private working branch from any public contribution. The project is complete only at the claimed outcome level; technical feasibility, accepted adoption and original science are different gates.
+
+17 December A2 follow-up: initial run 50054521933 completed three arms; raw log audit matches all identities, skip reasons, outcomes and overflow control. Overall failure due to table separators being interpreted as rows. Corrected checker, negative controls and immutable artifact replay in PR #20 at fe330df93cc20e9446a760fe2904aad39385efaa. Do not mark A2 closed before replay passes. No changes to candidate or acceptance criterion.

@@ -13,7 +13,7 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 | E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected 49520289393 built stage 2 and passed 38 tests (0 failed, 0 ignored, 53 filtered); named-evidence checker failed on terse output. Reporting-only fix 41d9ad60752d510ca2c69bb7ea5027495f3b39b9; [rerun 50053602782](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053602782) in progress |
 | E7f evidence preservation | Historical inventory complete | [50053699385](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053699385) passed; 91 ZIPs, 52 completed historical runs, zero pending/expired/empty in this inventory |
 | E8 abstraction | Ten named theorems checked on Lean 4.34.1 | #18; no sorryAx/nonstandard axioms in audited closure |
-| A2 stock unmodified control | OPEN — queued at checkpoint | [PR #20](https://github.com/fraware/rust-semantic-interfaces/pull/20), [run 50054521933](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50054521933) |
+| A2 stock unmodified control | OPEN — raw outcomes match; corrected replay pending | [PR #20](https://github.com/fraware/rust-semantic-interfaces/pull/20), run 50054521933 failed at table parser, all three raw arms match 23 selected, 9 skip reasons, 22 successes and buggy_add overflow; fix fe330df93cc20e9446a760fe2904aad39385efaa |
 | Real performance, independent review, upstream adoption | OPEN | Roadmap A/B |
 | Novel scientific theorem and second-system validation | OPEN | Roadmap C |
 
@@ -33,7 +33,7 @@ Reference branch preserves all 122 non-README source blobs and original file mod
 
 ## Prioritized next decision
 
-Corrected bootstrap produced a successful build and aggregate suite result; individual regression identities remain unestablished. Reporting-only rerun is requested by commit 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 on PR #16. Archive refresh passed. A1 rerun 50053602782 and A2 run 50054521933 are underway. Evaluate both against original gates, then address A3 and pre-register matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
+Corrected bootstrap produced a successful build and aggregate suite result; individual regression identities remain unestablished. Reporting-only rerun is requested by commit 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 on PR #16. Archive refresh passed. A1 rerun 50053602782 in progress; A2 run 50054521933 completed all arms, failed only at parser. Replay and fresh rerun requested; archive refresh requested. Evaluate both against original gates, then address A3 and pre-register matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
 
 ## Claim discipline
 
