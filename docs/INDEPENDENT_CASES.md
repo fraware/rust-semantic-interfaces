@@ -35,3 +35,25 @@ Charon independent verification framework: [project description](https://aeneasv
 Exact web queries this execution: Rust Charon required_consts MIR const generic compiler stable mir tool; Rust compiler rustc_public Stable MIR missing API required consts Charon Aeneas verification; MLIR downstream verification interface missing semantic information issue verification dialects compiler analysis; MLIR first class verification dialects semantics query interface independent verification tools upstream issues. Official MLIR [interfaces](https://mlir.llvm.org/docs/Interfaces/) and [PLDI 2025 verification dialects](https://pldi25.sigplan.org/details/pldi-2025-papers/60/First-Class-Verification-Dialects-for-MLIR) are existing competing approaches. Exact read-only issue searches: AeneasVerif/charon required_consts and const block, NVIDIA/cuda-rust rustc_public and required_consts, GaloisInc/crucible required_consts, llvm/llvm-project MemoryEffectOpInterface missing, buildDealloc buffer-deallocation-pipeline, AllocationOpInterface LowerDeallocations, LowerDeallocationOptions, deallocation allocator bufferization, buildDealloc deallocation. Rust ArgAttributes rustc_public issue search supplemented by exact pinned ABI path history. Search results incomplete and connector issue filters may return imperfect results; directly read relevant records and commits. No systematic literature claim.
 
 C3 decision: prioritize independently adopted CUDA typed ABI as comparative case, MLIR as separate-substrate historical benchmark. These are stronger corroboration than a speculative new problem. C3's originally gated *new* independent unmet requirement and end-to-end reproduction are still open. No new interface implementation until a real remaining need and baseline are established.
+
+### Terminal stock-host ABI replication
+
+Corrected [50110534255](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50110534255) at 81b793654405c304183e2bfaf2a4cf037ff98097 passed both exact stock host compilers. Native job 154505969817, December job 154505970696; opt levels 0/1/3, 14 signature components per configuration (11 arguments with two slice pairs, plus return), 42 per pin and 84 total. All 42 OBS rows compared exactly across pins from original job logs (all recorded attributes, not entire ABI or type representation); within each pin opt 1 and 3 attributes equal, opt 0 differs. The upstream opt=1 positive/negative controls passed. No compiler patch or direct internal semantic read; bootstrap macro imports internal crates, so this is not full linkage independence. No GPU backend or GPU execution.
+
+| Selected opt=1 component | no_alias | non_null | read_only | no_free | pointee size bytes | alignment bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| shared &u32 | 1 | 1 | 1 | 1 | 4 | 4 |
+| &Cell<u32> | 0 | 1 | 0 | 0 | 0 | 4 |
+| raw *const u32 | 0 | 0 | 0 | 0 | 0 | none |
+| unique &mut u32 | 1 | 1 | 0 | 1 | 4 | 4 |
+| &mut Pinned (PhantomPinned) | 0 | 1 | 0 | 0 | 0 | 4 |
+| Option<&u32> | 1 | 0 | 1 | 1 | 4 | 4 |
+| slice data | 1 | 1 | 1 | 1 | 0 | 4 |
+| slice length | 0 | 0 | 0 | 0 | 0 | none |
+| over-aligned ZST reference | 1 | 1 | 1 | 1 | 0 | 32 |
+| indirect [u64;32] | 1 | 1 | 0 | 1 | 256 | 8 |
+| return &u32 | 0 | 1 | 0 | 0 | 4 | 4 |
+
+Opt=0 shared/unique/slice/ZST no_alias/read_only/no_free flags all zero; sizes for these direct references zero, while non_null and alignment remain. Indirect has no_alias/no_free at all tested levels. No universal extrapolation: the host signature context, target and compiler policy determine attributes. These controls demonstrate typed, contextual producer decisions, not a proof of reference or GPU semantics. In particular, pointee size alone cannot establish call-duration dereferenceability, as documented in the typed API; nullable, return and zero-size cases matter.
+
+Original artifacts native 17143766957 (2631 bytes, SHA-256 c70225842f4c5d9b1a122a6c49a120bff51d79688cd831cabf6f72baa0e5403e), December 17141729701 (2632 bytes, SHA-256 bd7299bfefe25413b815df98be3fd4a645ba662ff1df609e1a1d11e78bc916be). Initial two compilation failures preserved; corrected macro imports only. C3 comparative adopted-interface case now has measured stock-host evidence, not an independent end-to-end CUDA replication or a second unmet requirement. No public action.

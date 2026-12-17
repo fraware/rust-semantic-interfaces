@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 74,
+  "snapshot_count": 76,
   "runs": [
     {
       "id": 49208095400,
@@ -594,6 +594,22 @@
       "head_branch": "review/c3-abi-observations",
       "status": "completed",
       "conclusion": "failure"
+    },
+    {
+      "id": 50110534255,
+      "name": "C3 independent stock ABI observation case",
+      "head_sha": "81b793654405c304183e2bfaf2a4cf037ff98097",
+      "head_branch": "review/c3-abi-observations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50110409806,
+      "name": "A4 external smallvec cost evidence analysis",
+      "head_sha": "f8cb72e278c2fb42354beba67917495de4934ca2",
+      "head_branch": "review/a4-smallvec-cost-analysis",
+      "status": "completed",
+      "conclusion": "success"
     }
   ]
 }
