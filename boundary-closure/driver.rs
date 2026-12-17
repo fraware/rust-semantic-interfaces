@@ -67,19 +67,37 @@ fn inspect(tcx: TyCtxt<'_>) -> ControlFlow<()> {
     let adt = dep.adts().into_iter().find(|a| a.trimmed_name().ends_with("DepTuple")).expect("ADT");
     assert_eq!(inspect_item(tcx, adt.def_id(), "non-body"), None);
     let core = rustc_public::external_crates().into_iter().find(|c| c.name == "core").expect("core");
-    let mut intrinsic = 0;
+    // Enumerate the entire exported core function catalog before choosing any
+    // cases. The upstream 7d1f0a94 change removes fake MIR from external metadata.
+    let pin = std::env::var("COMPILER_PIN").expect("pinned compiler");
+    let mut intrinsic_total = 0;
+    let mut intrinsic_available = 0;
+    let mut intrinsic_trivial = 0;
     for f in core.fn_defs() {
         let def = rustc_internal::internal(tcx, f.def_id());
-        if tcx.is_mir_available(def) && !tcx.is_trivial_const(def)
-            && tcx.intrinsic(def).is_some_and(|i| i.must_be_overridden) {
-            assert!(!f.has_body(), "executable-body policy changed");
-            inspect_item(tcx, f.def_id(), "intrinsic");
-            intrinsic += 1;
-            if intrinsic == 8 { break; }
-        }
+        if !tcx.intrinsic(def).is_some_and(|i| i.must_be_overridden) { continue; }
+        intrinsic_total += 1;
+        let available = tcx.is_mir_available(def);
+        let is_trivial = available && tcx.is_trivial_const(def);
+        intrinsic_available += usize::from(available);
+        intrinsic_trivial += usize::from(is_trivial);
+        assert!(!f.has_body(), "executable-body policy changed");
+        // Exercise the guard for unavailable items too; never query their internal body.
+        let result = inspect_item(tcx, f.def_id(), "intrinsic");
+        if !available || is_trivial { assert_eq!(result, None); }
     }
-    assert!(intrinsic > 0, "no intrinsic placeholders exercised");
-    println!("COMPLETE\t{local}\t{constructors}\t{trivial}\t{intrinsic}");
+    assert!(intrinsic_total > 0, "missing intrinsic catalog");
+    match pin.as_str() {
+        "137d1d49458b73b7b85d2c1599d8730886d65e47" => {
+            assert!(intrinsic_available >= 8, "expected historical placeholder metadata");
+        }
+        "a27f10be2667d9e20097e243fd5e9c25c6b5c7fe" => {
+            assert_eq!(intrinsic_available, 0, "upstream no-placeholder metadata rule");
+        }
+        _ => panic!("unregistered compiler pin {pin}"),
+    }
+    println!("INTRINSICS\t{intrinsic_total}\t{intrinsic_available}\t{intrinsic_trivial}");
+    println!("COMPLETE\t{local}\t{constructors}\t{trivial}\t{intrinsic_total}");
     ControlFlow::Continue(())
 }
 
