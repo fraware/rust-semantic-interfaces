@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 67,
+  "snapshot_count": 71,
   "runs": [
     {
       "id": 49208095400,
@@ -536,6 +536,38 @@
       "name": "C1 local task evolution witness",
       "head_sha": "d2b0b16cd138b7dfdb25e4454cb653cdffb7ea62",
       "head_branch": "review/c1-task-evolution",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50098107122,
+      "name": "A4 external smallvec matched control",
+      "head_sha": "39aab60a0566e238a749303dee945c86602c05fd",
+      "head_branch": "review/a4-smallvec",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50100477274,
+      "name": "A4 external smallvec evidence replay",
+      "head_sha": "e7238bfaa458d60e91f2384902dceb310667314f",
+      "head_branch": "review/a4-smallvec-replay",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50100662263,
+      "name": "A4 external smallvec evidence replay",
+      "head_sha": "28a9b60e489ce6a0822d8569784f01b9be943825",
+      "head_branch": "review/a4-smallvec-replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50100801313,
+      "name": "A4 external smallvec evidence replay",
+      "head_sha": "c303984a6fd8703193f9ac37b1150d9912db1dd8",
+      "head_branch": "review/a4-smallvec-replay",
       "status": "completed",
       "conclusion": "success"
     }

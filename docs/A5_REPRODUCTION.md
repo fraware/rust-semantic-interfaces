@@ -62,3 +62,5 @@ A1 17121076439; A2 fresh 17118323907; A3 direct 17119816928 / 17120942014; A3 di
 ## Automated packet validation (not human acceptance)
 
 [Fresh-checkout run 50066883417](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50066883417) passed at 668005ecb1d6b6b3589cd4c8a8597fcc6e5c0d86: 122 original source blobs/modes, 64 relative links, 31 prior local digests, selected historical E1–E8 observations, later A1–A3 raw recorded outcomes. Result artifact 17121309528 SHA-256 d05d495f07b21903edb15c788447b3e1a1e88dba20b4522935698fff8186c61b. Separate archive refresh 50066883455 verified committed archive bytes. A4 six-block fixture evidence now available in [A4_RESULTS.md](A4_RESULTS.md); external feasibility and budget unresolved. Human acceptance record intentionally blank.
+
+External workload update: actual three-arm smallvec control passed and corrected digest-pinned replay confirmed all identities/reasons/results, one targeted classifier skip. See A4_RESULTS.md. This strengthens selected workload fidelity, does not close performance acceptance or human reproduction. A5 record stays blank.
