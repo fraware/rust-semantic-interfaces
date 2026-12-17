@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50099635861",
-  "inventory_sha256": "b14cfe3e90a8a9329697413f46a64ef13e772c3696e73d1326460f701f00164b",
+  "archive_workflow_run": "50100069700",
+  "inventory_sha256": "d7ab4a29fe0c257b03be44037b4381113a1e2d349eaf29777e8926fa0ca55ff8",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1830,6 +1830,36 @@
       "head_sha": "68ea20bffd0c1a0692fa4ff72392470e60cd5460",
       "id": 50097585086,
       "name": "A4 independent evidence analysis",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:472fad75c4081e14f906d1d6f9a20fac795f7c01b0f0c19ef882e877bf60998b",
+          "expired": false,
+          "id": 17137141841,
+          "name": "task-evolution-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17137141841.zip",
+          "sha256": "472fad75c4081e14f906d1d6f9a20fac795f7c01b0f0c19ef882e877bf60998b",
+          "size": 36406,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:1ffc245cea86576500e9a885ab1289c16e33bb2fe5567d5d4caeb257f6873958",
+          "expired": false,
+          "id": 17137941317,
+          "name": "task-evolution-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17137941317.zip",
+          "sha256": "1ffc245cea86576500e9a885ab1289c16e33bb2fe5567d5d4caeb257f6873958",
+          "size": 36210,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "d2b0b16cd138b7dfdb25e4454cb653cdffb7ea62",
+      "id": 50098854596,
+      "name": "C1 local task evolution witness",
       "state": "listed",
       "status": "completed"
     }
