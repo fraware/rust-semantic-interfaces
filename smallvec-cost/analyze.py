@@ -134,6 +134,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     run = get_json(f"repos/{REPO}/actions/runs/{RUN}")
     require(run["head_sha"] == REV and run["id"] == RUN, "wrong run")
+    require(run["status"]=="completed" and run["run_attempt"]==1,"require original terminal first attempt")
     jobs = get_json(f"repos/{REPO}/actions/runs/{RUN}/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) == 6, "unexpected job inventory")
     metadata = get_json(f"repos/{REPO}/actions/runs/{RUN}/artifacts?per_page=100")
@@ -150,7 +151,7 @@ def main():
             pending.append(block)
             continue
         if j["conclusion"] != "success":
-            failures.append({"block": block, "conclusion": j["conclusion"]})
+            failures.append({"block": block, "conclusion": j["conclusion"], "job": j["id"], "artifacts": [a["id"] for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-block-{block}"]})
             continue
         found = [a for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-block-{block}"]
         require(len(found)==1 and not found[0]["expired"], "successful block missing unique artifact")
