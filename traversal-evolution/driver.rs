@@ -70,7 +70,7 @@ macro_rules! old_worklist {
     ($module:ident,$file:literal)=>{
         mod $module {
             use rustc_middle::ty::{self,TyCtxt};
-            use rustc_public::{rustc_internal,ty::FnDef};
+            use rustc_public::{CrateDef,rustc_internal,ty::FnDef};
             use rustc_data_structures::fx::FxHashSet;
             use rustc_hir::def_id::DefId;
             include!(concat!(env!("E6B_EXTRACT"),$file));

@@ -38,7 +38,7 @@ curl --fail --silent --show-error --location --retry 2 \
   https://raw.githubusercontent.com/model-checking/kani/4e2cdd9d95282681472f72dd884f6a174cd21f76/kani-compiler/src/kani_middle/codegen_units.rs -o "$out/kani-pre-change.rs"
 python3 traversal-evolution/extract.py "$out/kani-pre-change.rs" "$E6B_EXTRACT" "$COMPILER_PIN"
 diff -u "$out/extracted/original.rs" "$out/extracted/migrated.rs" > "$out/worklist.patch" || test "$?" -eq 1
-"$COMPILER" --edition=2021 -Copt-level=3 traversal-evolution/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \
+"$COMPILER" --edition=2024 -Copt-level=3 traversal-evolution/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \
     -L "native=$SYSROOT/lib" -L "dependency=$target_lib" -o "$out/driver"
 mkdir -p "$out/fixture-output"
 "$out/driver" rustc --crate-name=task_fixture --crate-type=lib --edition=2021 --emit=metadata --sysroot "$SYSROOT" -Zmir-opt-level=3 --out-dir "$out/fixture-output" "$root/task-evolution/fixture.rs" | tee "$out/fixture.tsv"
