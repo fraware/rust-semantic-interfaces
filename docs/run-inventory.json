@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 64,
+  "snapshot_count": 66,
   "runs": [
     {
       "id": 49208095400,
@@ -512,6 +512,22 @@
       "name": "Private A5 offline reproduction audit",
       "head_sha": "668005ecb1d6b6b3589cd4c8a8597fcc6e5c0d86",
       "head_branch": "review/project-reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50062774771,
+      "name": "A4 matched application cost pilot",
+      "head_sha": "2d442b591b8d7e928470da2f60707d9cf907e796",
+      "head_branch": "review/a4-application-cost",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50097585086,
+      "name": "A4 independent evidence analysis",
+      "head_sha": "68ea20bffd0c1a0692fa4ff72392470e60cd5460",
+      "head_branch": "review/a4-evidence-analysis",
       "status": "completed",
       "conclusion": "success"
     }

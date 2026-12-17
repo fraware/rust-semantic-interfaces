@@ -37,3 +37,5 @@ A4 exit needs actual measured representative workloads, raw matched evidence, pr
 Maintenance checkpoint: exact 91-run classification and 17 landed pin-file commit screen completed; no direct extraction repair identified in the landed set, missing logs and unresolved actions limit inference. See EVOLUTION_EVIDENCE.md. No maintenance benefit claim or external reviewer budget.
 
 Six fixture blocks passed and frozen raw analysis 50067040534 succeeded; see [A4_RESULTS.md](A4_RESULTS.md) for all 27 estimates, original artifact digests and interpretation. External feasibility still pending; no budget or performance equivalence claim. A4 gate remains open.
+
+Terminal stock feasibility selected smallvec 1.15.1 by 180s completion criterion; other two timed out. Frozen original log/lock/source three-arm eligibility control PR #24 run 50098107122 executing. No comparative timing claim from one fixed-order block. See A4_RESULTS.md.

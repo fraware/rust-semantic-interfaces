@@ -17,7 +17,8 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [Interface specification](docs/INTERFACE.md) | Candidate contract, availability, trust boundary and architecture decisions |
 | [A3 boundary source audit](docs/A3_BOUNDARIES.md) | Pinned provider paths and targeted regression plan |
 | [A4 prospective protocol](docs/A4_PROTOCOL.md) | Frozen six-block application-cost pilot and maintenance evaluation |
-| [A4 fixture results](docs/A4_RESULTS.md) | Verified six-block paired estimates, limitations and artifact digests |
+| [A4 fixture results](docs/A4_RESULTS.md) | Verified six-block paired estimates, terminal feasibility and external workload gate |
+| [Task evolution](docs/TASK_EVOLUTION.md) | Two-axis historical local-predicate diagnostic |
 | [Evolution evidence](docs/EVOLUTION_EVIDENCE.md) | 499-root reconciliation and bounded upstream upgrade inventory |
 | [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
 | [A5 independent reproduction packet](docs/A5_REPRODUCTION.md) | Private reviewer protocol, expected evidence and blank acceptance record |

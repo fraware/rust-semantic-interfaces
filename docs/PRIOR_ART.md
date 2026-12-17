@@ -66,7 +66,7 @@ These are purposively discovered examples, not a frequency estimate, labor measu
 
 ## Search ledger
 
-Queries actually issued, 17 December 2026 (web search, plus direct GitHub issue reads):
+Historical recorded query list, 17 December 2026 (exact issuance not independently reconciled; see follow-up):
 - Cousot Cousot systematic design program analysis frameworks abstract interpretation completeness Giacobazzi Ranzato Scozzari making abstract interpretations complete
 - task relative abstraction strong preservation minimal refinement abstract interpretation Ranzato Tapparo strong preservation
 - interface automata de Alfaro Henzinger interface theories component compatibility refinement
@@ -109,3 +109,29 @@ Queries actually issued, 17 December 2026 (web search, plus direct GitHub issue 
 - software architecture modularity design structure matrix Baldwin Clark design rules option value modularity empirical
 
 Further screening: primary full texts for P02–P09, P12–P14, P17–P22; citations forward/back from P04, P09, P10, P22 and P26; abstract non-interference, communication/query complexity, incremental and adaptive policy optimization, evolving schema mapping and API synthesis; exact source and comparison of Kani upgrade repairs. C1 exit is an explicit precise unresolved question supported by these comparisons or a decision that our proposed formalization is standard. This first-pass matrix is not the exit.
+
+## Follow-up verification and correction (17 December 2026, later execution)
+
+The first-pass 40-string ledger above is retained as a historical recorded list; its exact prior issuance has not been independently reconciled against a complete tool trace. Treat it as a search plan/record, not independently verified evidence that every string was issued. This follow-up explicitly issued the queries below and verified the cited metadata/abstracts or identified access limitations. No claim of a completed systematic review. Rechecked P04 Nash–Segoufin–Vianu, P05 Lee et al. (NTU repository), P06 publisher, P07 DOI-indexed record, P10 arXiv v1 HTML, P16 arXiv v4, P17 publisher, P18 arXiv, P19 author PDF search/technical report search (original report URL open failed), P20 publisher repository, P22 publisher abstract, P23 institutional repository, P24 Rust goal/current project docs, P26 conference abstract/DOI in author search. Unchecked entries remain first-pass screening; direct full texts not systematically reviewed. P26 DOI direct open failed; conference record and independent bibliographic record confirm DOI. No verified new theorem.
+
+Additional close prior art: Curino, Moon, Zaniolo, [Graceful database schema evolution: the PRISM workbench](https://dblp.uni-trier.de/rec/journals/pvldb/CurinoMZ08.html), PVLDB 2008; Curino, Moon, Deutsch, Zaniolo, [PRISM++ query and update rewriting under constraints](https://www.vldb.org/vldb_journal/index.php/component/article_manager/article/1251). Version-to-version mappings and automatic rewriting reduce manual adaptation work in this established domain. Kondylakis and Plexousakis, [Ontology evolution without tears](https://doi.org/10.1016/j.websem.2013.01.001), 2013, includes exact rewriting where possible, approximate rewriting and guidance for redefinition when information is lost. Acar, Ahmed, Blume, [Imperative Self-Adjusting Computation](https://www.ccs.neu.edu/home/amal/papers/impselfadj.pdf), POPL 2008, establishes consistency of change propagation relative to from-scratch evaluation. Gupta, Talwar, Wieder, [Changing Bases](https://www.microsoft.com/en-us/research/publication/changing-bases-multistage-optimization-for-matroids-and-matchings/), ICALP 2014, studies churn-aware multistage optimization. Zhang, Wang, Sheng [arXiv:2612.24721v1](https://arxiv.org/html/2612.24721v1), Appendix A.2 expressly restricts to fixed observation selection and distinguishes adaptive decision trees. These comparisons strengthen the negative novelty assessment: fixed-selection, versioned rewriting, consistency, and switching costs are established. The new [task-evolution diagnostic](TASK_EVOLUTION.md) is retrospective empirical evidence, not a novel theorem.
+
+Exact new web search strings (this execution):
+- query determinacy rewriting Nash Segoufin Vianu views queries determinacy schema evolution
+- schema evolution query rewriting bidirectional mapping PRISM Curino Moon Zaniolo
+- minimum cost observation selection reusable boundary summaries Zhang Wang Sheng arxiv 2612.24721
+- compiler API evolution semantic stability client analysis Rust rustc_public tool maintenance
+- program analysis API synthesis semantic interface independent evolution regression verification change impact
+- compiler API Stable MIR rustc_public required_consts rust Kani issue
+- schema evolution query rewriting Curino Moon Zaniolo PRISM 2008 automatic schema evolution
+- program analysis semantic interfaces proof carrying compiler API client evolution interface synthesis observational equivalence client change
+- Lee Jiang Huang Mishchenko scalable exploration functional dependency interpolation incremental SAT 2007 DOI
+- Moret Shapiro On minimizing a set of tests 1985 DOI
+- Yoo Lafortune NP completeness sensor selection problems arising partially observed discrete event systems DOI
+- First Class Verification Dialects for MLIR PLDI 2025 authors DOI
+- Baldwin Clark option value of modularity in design 2002 authors
+- ontology evolution without tears 2013 schema mapping query rewriting
+- Imperative self-adjusting computation Acar Ahmed Blume 2008 POPL DOI
+- First-Class Verification Dialects for MLIR doi 3729309 Fehr
+
+Direct opens: Rust goals/Forge policy, arXiv:2612.24721 HTML, arXiv:1907.05320, arXiv:1305.6915, DOI 10.1002/stvr.1472, Chicago TR-2007-18 (open failed), DOI 10.1145/3729309 (open failed), Microsoft Changing Bases. Finds on Forge experiment and arXiv Appendix A.2. No full-text PDF analysis claimed for search excerpts.
