@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50101172420",
-  "inventory_sha256": "817ee799be70e0d519a250442d98d576e05947dbde7f4abf3d6c0a086b941c31",
+  "archive_workflow_run": "50111366654",
+  "inventory_sha256": "66276376d34f374b5ccbc2bec6c821b6c2be9dab71b0ec9d0ec8bc9f123ac1d6",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1929,6 +1929,86 @@
       "head_sha": "c303984a6fd8703193f9ac37b1150d9912db1dd8",
       "id": 50100801313,
       "name": "A4 external smallvec evidence replay",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:b76424fb150b7d7655a4d335372ca9850dcb1475d867092297bbb73e3a50080f",
+          "expired": false,
+          "id": 17141119965,
+          "name": "projection-frontier-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17141119965.zip",
+          "sha256": "b76424fb150b7d7655a4d335372ca9850dcb1475d867092297bbb73e3a50080f",
+          "size": 40379,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:c257d2f1e8aabb6a61caca5ef24de350dede82de6c0d987c939caaf7394d45f5",
+          "expired": false,
+          "id": 17142855870,
+          "name": "projection-frontier-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17142855870.zip",
+          "sha256": "c257d2f1e8aabb6a61caca5ef24de350dede82de6c0d987c939caaf7394d45f5",
+          "size": 40564,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "317ba3512c173ee785a67bc23163196aa1464b6b",
+      "id": 50108793366,
+      "name": "C1 finite projection collision frontier",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:387eb641797db60ec159ee35cd309584918960c277b93e2f524f6ed3ce052d05",
+          "expired": false,
+          "id": 17140089699,
+          "name": "projection-joint-replay",
+          "path": "archives/github-actions-artifact-17140089699.zip",
+          "sha256": "387eb641797db60ec159ee35cd309584918960c277b93e2f524f6ed3ce052d05",
+          "size": 5797,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "629fc4a95f19955e26e081fcfbbc9bea8cd28078",
+      "id": 50109363210,
+      "name": "C1 projection evidence replay and joint-task diagnostic",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:6848cedab9404cf5032d3f49513c7314809498cf2decc4faa9998f50ebaf64df",
+          "expired": false,
+          "id": 17143277040,
+          "name": "stock-abi-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17143277040.zip",
+          "sha256": "6848cedab9404cf5032d3f49513c7314809498cf2decc4faa9998f50ebaf64df",
+          "size": 1149,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:d896ec810de30128ee75797464db725b634585f7e970b2cf383cc42b12aacc9f",
+          "expired": false,
+          "id": 17143530954,
+          "name": "stock-abi-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17143530954.zip",
+          "sha256": "d896ec810de30128ee75797464db725b634585f7e970b2cf383cc42b12aacc9f",
+          "size": 1148,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "27b358de6cc2fd22b3ddfe68fa93d4392004554b",
+      "id": 50110197862,
+      "name": "C3 independent stock ABI observation case",
       "state": "listed",
       "status": "completed"
     }
