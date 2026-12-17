@@ -20,6 +20,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "evidence-a4-analysis"
 RUN = 50062774771
+# Terminal original run: require no pending job status.
 REV = "2d442b591b8d7e928470da2f60707d9cf907e796"
 REPO = "fraware/rust-semantic-interfaces"
 A, B, C = ARMS = ("stock", "patched-original", "patched-migrated")
@@ -173,6 +174,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     run = get_json(f"repos/{REPO}/actions/runs/{RUN}")
     require(run["head_sha"] == REV and run["id"] == RUN, "wrong run")
+    require(run["status"] == "completed", "original run not terminal")
     jobs = get_json(f"repos/{REPO}/actions/runs/{RUN}/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) == 7, "unexpected job inventory")
     metadata = get_json(f"repos/{REPO}/actions/runs/{RUN}/artifacts?per_page=100")
