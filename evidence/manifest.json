@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50119953009",
-  "inventory_sha256": "a1437643b63e12b5f256f53a55fbbf3fb40d7bd7e7f0a329b69b93d39f89b83d",
+  "archive_workflow_run": "50121212680",
+  "inventory_sha256": "236c4a1026a85db6fed4f0abf09f43abd36210530b824d99a1c7f76879352478",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2249,6 +2249,86 @@
       "head_sha": "103ec60dc50db196b506a760ab0e725bcd60831a",
       "id": 50119205589,
       "name": "A4 external smallvec cost evidence analysis",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:04669db2f0e648792f609c04173eb9d0011d09c549e8bc47455fbb9faaf58bed",
+          "expired": false,
+          "id": 17146327504,
+          "name": "restricted-consumer-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17146327504.zip",
+          "sha256": "04669db2f0e648792f609c04173eb9d0011d09c549e8bc47455fbb9faaf58bed",
+          "size": 59584,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:5a28c8004df6648a62d80c729d5a5894e295c96329b101495c24324bd194177d",
+          "expired": false,
+          "id": 17147301155,
+          "name": "restricted-consumer-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17147301155.zip",
+          "sha256": "5a28c8004df6648a62d80c729d5a5894e295c96329b101495c24324bd194177d",
+          "size": 59865,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "53390d25599b46106c50e5ec2a2ddbd71277a7bc",
+      "id": 50119709243,
+      "name": "C1 restricted typed public consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:3cfeb965b3efd7b27d733f2fead5c8cfa131890b653f5d681d869d0dd0af6b84",
+          "expired": false,
+          "id": 17145734147,
+          "name": "contextual-consumer-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17145734147.zip",
+          "sha256": "3cfeb965b3efd7b27d733f2fead5c8cfa131890b653f5d681d869d0dd0af6b84",
+          "size": 62023,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:9a2a880d6a7ac4743450a27fb7efbd35bb022e7e6cac4c5e53837ba4fb5afd83",
+          "expired": false,
+          "id": 17147657890,
+          "name": "contextual-consumer-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17147657890.zip",
+          "sha256": "9a2a880d6a7ac4743450a27fb7efbd35bb022e7e6cac4c5e53837ba4fb5afd83",
+          "size": 61775,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "a58eaa42f34ecfd0b7043a14d03c3ce55f6cae58",
+      "id": 50120318285,
+      "name": "C1 contextual public consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:0cf5a843b195735f8d29bcb6d03aceb99a6cc31862097ad14cbf9208dcab874e",
+          "expired": false,
+          "id": 17148141199,
+          "name": "placement-sensitivity",
+          "path": "archives/github-actions-artifact-17148141199.zip",
+          "sha256": "0cf5a843b195735f8d29bcb6d03aceb99a6cc31862097ad14cbf9208dcab874e",
+          "size": 734,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "b6dbb14bff8985962ce9be1b58621359b6583b4a",
+      "id": 50120750412,
+      "name": "C1 public-algorithm placement sensitivity",
       "state": "listed",
       "status": "completed"
     }
