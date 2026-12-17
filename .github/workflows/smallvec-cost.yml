@@ -1,0 +1,72 @@
+name: A4 representative smallvec cost pilot
+on:
+  push:
+    branches: ['review/a4-smallvec-cost']
+    paths: ['smallvec-cost/**', '.github/workflows/smallvec-cost.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  control:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {block: 1, order: "patched-original stock patched-migrated"}
+          - {block: 2, order: "stock patched-migrated patched-original"}
+          - {block: 3, order: "patched-migrated patched-original stock"}
+          - {block: 4, order: "stock patched-original patched-migrated"}
+          - {block: 5, order: "patched-original patched-migrated stock"}
+          - {block: 6, order: "patched-migrated stock patched-original"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch frozen stock feasibility artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17123471116/zip > "$RUNNER_TEMP/feasibility.zip"
+      - name: Install pinned compiler
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-11-23
+          EXPECTED_PIN: 137d1d49458b73b7b85d2c1599d8730886d65e47
+        run: |
+          mkdir -p evidence-smallvec
+          git rev-parse HEAD > evidence-smallvec/revision.txt
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-smallvec/install.log
+          compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
+          "$compiler" -vV | tee evidence-smallvec/compiler.txt
+          grep -Fx "commit-hash: $EXPECTED_PIN" evidence-smallvec/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "COMPILER_PIN=$EXPECTED_PIN" >> "$GITHUB_ENV"
+          echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Run matched external outcome control
+        shell: bash
+        env:
+          BLOCK: ${{ matrix.block }}
+          ARM_ORDER: ${{ matrix.order }}
+          MODE: external-cost
+        run: |
+          for f in external-smallvec/*.sh smallvec-cost/*.sh; do bash -n "$f"; done
+          python3 -m py_compile external-smallvec/check.py smallvec-cost/check-block.py
+          bash smallvec-cost/build.sh 2>&1 | tee evidence-smallvec/build.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: smallvec-cost-block-${{ matrix.block }}
+          path: |
+            evidence-smallvec/*.txt
+            evidence-smallvec/*.log
+            evidence-smallvec/*.tsv
+            evidence-smallvec/*.patch
+            evidence-smallvec/*.json
+            evidence-smallvec/*Cargo.lock
+          if-no-files-found: error
+          retention-days: 30
