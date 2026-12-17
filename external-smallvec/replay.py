@@ -58,7 +58,8 @@ def main(base,run,out):
     require(json.loads(b["comparison.json"])==json.loads(json.dumps(observations)),"summary mismatch")
     skips=expected["tables"]["skipped"]
     require(len(skips)==108,"unexpected skip count")
-    targeted=[r for r in skips if r[2]==REASON]
+    targeted=[r for r in skips if r[2]=="Generic Function: "+REASON]
+    require(len(targeted)==1,"observed classifier skip record missing or duplicated")
     report={"scope":"offline exact three-arm comparison and root skip-reason evidence; no dynamic call-count or comparative timing inference",
             "source_artifacts":[17123471116,17136749006],"selected":len(expected["tables"]["selected"]),
             "skipped":len(skips),"skip_reason_counts":dict(Counter(r[2] for r in skips)),
