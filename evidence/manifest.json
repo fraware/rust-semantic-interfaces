@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50111782693",
-  "inventory_sha256": "d88ade74e44601864c28492fe40ff0260d9f464a2b812fb4e7b2db2c66157a76",
+  "archive_workflow_run": "50117206436",
+  "inventory_sha256": "1bb2673e7ccf46746370d12891315a8c3836c0d1ab9abd8d5ee28a50e90b67d0",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2059,6 +2059,116 @@
       "head_sha": "f8cb72e278c2fb42354beba67917495de4934ca2",
       "id": 50110409806,
       "name": "A4 external smallvec cost evidence analysis",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:742b8654483e9bd9da06051640ddca143cc1e39c1c6e57214b237896da7ca713",
+          "expired": false,
+          "id": 17143977927,
+          "name": "traversal-evolution-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17143977927.zip",
+          "sha256": "742b8654483e9bd9da06051640ddca143cc1e39c1c6e57214b237896da7ca713",
+          "size": 31378,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:6bdbef17bbf16f3da6ad3051d48caec760892c6067818ecb8ad9fca07d9e865d",
+          "expired": false,
+          "id": 17145165870,
+          "name": "traversal-evolution-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17145165870.zip",
+          "sha256": "6bdbef17bbf16f3da6ad3051d48caec760892c6067818ecb8ad9fca07d9e865d",
+          "size": 31402,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "df074148a10c36b960f738dd6d888f51890c9312",
+      "id": 50114723922,
+      "name": "C1 historical traversal and predicate evolution",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:d36aa5580b9687402f2cfdc5e2ed59b32a9d93fa7e7fe757ff520966aa45cfeb",
+          "expired": false,
+          "id": 17142644102,
+          "name": "traversal-evolution-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17142644102.zip",
+          "sha256": "d36aa5580b9687402f2cfdc5e2ed59b32a9d93fa7e7fe757ff520966aa45cfeb",
+          "size": 53733,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:f7b3cdaa72a844dcc8eda3b8133d4539ae44f46d954be83a5b1245d5602b18f4",
+          "expired": false,
+          "id": 17144926931,
+          "name": "traversal-evolution-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17144926931.zip",
+          "sha256": "f7b3cdaa72a844dcc8eda3b8133d4539ae44f46d954be83a5b1245d5602b18f4",
+          "size": 53529,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "6ef2aace8fabcff9cf5bb762cb557af30d824cbe",
+      "id": 50114956128,
+      "name": "C1 historical traversal and predicate evolution",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:0f1575ee25cd1e4c17e6a7d39d108b2baea4d7d30c3f1b97107c88dae2e3cbe2",
+          "expired": false,
+          "id": 17143374001,
+          "name": "context-authority-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17143374001.zip",
+          "sha256": "0f1575ee25cd1e4c17e6a7d39d108b2baea4d7d30c3f1b97107c88dae2e3cbe2",
+          "size": 54685,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:99a75dd590bff18b7efc3dd7bd51b1294bfea99564c7f6507d925769fb4c5159",
+          "expired": false,
+          "id": 17145017101,
+          "name": "context-authority-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17145017101.zip",
+          "sha256": "99a75dd590bff18b7efc3dd7bd51b1294bfea99564c7f6507d925769fb4c5159",
+          "size": 54889,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "38da4b3041851ffa9177340e5887cf3a5194038a",
+      "id": 50115451017,
+      "name": "C1 same-owner context authority",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:0da63661d20ed37e72ab9875069a78a47c0587a09aa6d439cf23108b752c6358",
+          "expired": false,
+          "id": 17145581725,
+          "name": "responsibility-placement",
+          "path": "archives/github-actions-artifact-17145581725.zip",
+          "sha256": "0da63661d20ed37e72ab9875069a78a47c0587a09aa6d439cf23108b752c6358",
+          "size": 1248,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "fc089a8f72cd6a57dfcebdc76a31693dad25a738",
+      "id": 50116169267,
+      "name": "C1 bounded semantic responsibility placement model",
       "state": "listed",
       "status": "completed"
     }
