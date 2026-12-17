@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 71,
+  "snapshot_count": 74,
   "runs": [
     {
       "id": 49208095400,
@@ -570,6 +570,30 @@
       "head_branch": "review/a4-smallvec-replay",
       "status": "completed",
       "conclusion": "success"
+    },
+    {
+      "id": 50108793366,
+      "name": "C1 finite projection collision frontier",
+      "head_sha": "317ba3512c173ee785a67bc23163196aa1464b6b",
+      "head_branch": "review/c1-projection-frontier",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50109363210,
+      "name": "C1 projection evidence replay and joint-task diagnostic",
+      "head_sha": "629fc4a95f19955e26e081fcfbbc9bea8cd28078",
+      "head_branch": "review/c1-projection-replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50110197862,
+      "name": "C3 independent stock ABI observation case",
+      "head_sha": "27b358de6cc2fd22b3ddfe68fa93d4392004554b",
+      "head_branch": "review/c3-abi-observations",
+      "status": "completed",
+      "conclusion": "failure"
     }
   ]
 }

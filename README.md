@@ -19,6 +19,8 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [A4 prospective protocol](docs/A4_PROTOCOL.md) | Frozen six-block application-cost pilot and maintenance evaluation |
 | [A4 fixture results](docs/A4_RESULTS.md) | Verified six-block paired estimates, terminal feasibility and external workload gate |
 | [Task evolution](docs/TASK_EVOLUTION.md) | Two-axis historical local-predicate diagnostic |
+| [Projection frontier](docs/PROJECTION_FRONTIER.md) | Nine observation families, joint-task and holdout diagnostics |
+| [Independent cases](docs/INDEPENDENT_CASES.md) | CUDA Oxide typed ABI adoption and MLIR extension history |
 | [Evolution evidence](docs/EVOLUTION_EVIDENCE.md) | 499-root reconciliation and bounded upstream upgrade inventory |
 | [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
 | [A5 independent reproduction packet](docs/A5_REPRODUCTION.md) | Private reviewer protocol, expected evidence and blank acceptance record |

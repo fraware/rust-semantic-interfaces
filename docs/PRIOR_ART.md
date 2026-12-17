@@ -135,3 +135,5 @@ Exact new web search strings (this execution):
 - First-Class Verification Dialects for MLIR doi 3729309 Fehr
 
 Direct opens: Rust goals/Forge policy, arXiv:2612.24721 HTML, arXiv:1907.05320, arXiv:1305.6915, DOI 10.1002/stvr.1472, Chicago TR-2007-18 (open failed), DOI 10.1145/3729309 (open failed), Microsoft Changing Bases. Finds on Forge experiment and arXiv Appendix A.2. No full-text PDF analysis claimed for search excerpts.
+
+Independent ecosystem screen documented in INDEPENDENT_CASES.md (four actual web search strings and direct issue/commit evidence). CUDA Oxide typed ArgAttributes has already been adopted, and MLIR's historical custom-deallocation gap has major implemented pieces as of Dec 2026. Treat both as comparative baselines, not novel feature opportunities. Projection frontier empirical comparisons and retrospective holdout diagnostics are in PROJECTION_FRONTIER.md; mathematical fiber criterion remains standard.
