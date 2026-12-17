@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50061429124",
-  "inventory_sha256": "2f2a1b4892beeb4bb41c5f573277c20c42bca27523d301618764efaab64782ae",
+  "archive_workflow_run": "50064163428",
+  "inventory_sha256": "e588b08db5e3fa8402d44f8ccac8168763c33012d26bfb6e2ef0f7592ac38341",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1510,6 +1510,116 @@
       "head_sha": "41d9ad60752d510ca2c69bb7ea5027495f3b39b9",
       "id": 50053602782,
       "name": "E7e native Rust bootstrap",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:c87c08573182002dd871ee6c3c1dedd97e90b729768b0d6f7ccb0787cd30a1e8",
+          "expired": false,
+          "id": 17119696641,
+          "name": "a3-nightly-2026-12-14-boundaries",
+          "path": "archives/github-actions-artifact-17119696641.zip",
+          "sha256": "c87c08573182002dd871ee6c3c1dedd97e90b729768b0d6f7ccb0787cd30a1e8",
+          "size": 3506,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:2ac3df3269d61067f61dddd667a3d5cd716edec5085110689ea1470d960352dd",
+          "expired": false,
+          "id": 17120955863,
+          "name": "a3-nightly-2026-11-23-const-error",
+          "path": "archives/github-actions-artifact-17120955863.zip",
+          "sha256": "2ac3df3269d61067f61dddd667a3d5cd716edec5085110689ea1470d960352dd",
+          "size": 57789,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:60e070bcca9c0c741165b9521ba8a908252b410ac9a5036ff8b0f6838ca17e25",
+          "expired": false,
+          "id": 17121055102,
+          "name": "a3-nightly-2026-11-23-boundaries",
+          "path": "archives/github-actions-artifact-17121055102.zip",
+          "sha256": "60e070bcca9c0c741165b9521ba8a908252b410ac9a5036ff8b0f6838ca17e25",
+          "size": 4345,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "340220a2cfd07569eba36f4d2902c2d0527c400c",
+      "id": 50059899333,
+      "name": "A3 targeted boundary closure",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:ee04e9be0fd3adf4751d12426d25dfce11a43103e1bd08f8847079d3219cc7bb",
+          "expired": false,
+          "id": 17119816928,
+          "name": "a3-nightly-2026-11-23-boundaries",
+          "path": "archives/github-actions-artifact-17119816928.zip",
+          "sha256": "ee04e9be0fd3adf4751d12426d25dfce11a43103e1bd08f8847079d3219cc7bb",
+          "size": 8416,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:3438ee2772f7e309eb23e4cdd16d3d1d64385e0f013e3c83c816d9c9c02ee48a",
+          "expired": false,
+          "id": 17120122246,
+          "name": "a3-nightly-2026-11-23-const-error",
+          "path": "archives/github-actions-artifact-17120122246.zip",
+          "sha256": "3438ee2772f7e309eb23e4cdd16d3d1d64385e0f013e3c83c816d9c9c02ee48a",
+          "size": 57769,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:49eeea9a1a994430f914f6b602940d034dca89bb38f377b47bc7473513462185",
+          "expired": false,
+          "id": 17120942014,
+          "name": "a3-nightly-2026-12-14-boundaries",
+          "path": "archives/github-actions-artifact-17120942014.zip",
+          "sha256": "49eeea9a1a994430f914f6b602940d034dca89bb38f377b47bc7473513462185",
+          "size": 8530,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "13a69698e744ec6f5a38866c6f6e1bc9d5d15038",
+      "id": 50060987131,
+      "name": "A3 targeted boundary closure",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:0126451ac1428b916b9de011890376cca8e79c22bd1cee0031796b87f1adfedc",
+          "expired": false,
+          "id": 17119713308,
+          "name": "evolution-upgrade-inventory",
+          "path": "archives/github-actions-artifact-17119713308.zip",
+          "sha256": "0126451ac1428b916b9de011890376cca8e79c22bd1cee0031796b87f1adfedc",
+          "size": 124539,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:e795a7e51b673c8666c0732d4da3cb848c42f7a98d0feb7dbaa8aee92d182d91",
+          "expired": false,
+          "id": 17121049730,
+          "name": "evolution-worklist",
+          "path": "archives/github-actions-artifact-17121049730.zip",
+          "sha256": "e795a7e51b673c8666c0732d4da3cb848c42f7a98d0feb7dbaa8aee92d182d91",
+          "size": 9674,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "d9a120761abf33226bf0c8f88540d4dfffab0e23",
+      "id": 50063066160,
+      "name": "A4 evolution evidence and upstream corpus",
       "state": "listed",
       "status": "completed"
     }
