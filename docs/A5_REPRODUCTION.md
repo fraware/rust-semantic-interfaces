@@ -58,3 +58,7 @@ Unknown uncomputed-list reachability, stale handles, conversion trust, scope of 
 ## Original artifact references
 
 A1 17121076439; A2 fresh 17118323907; A3 direct 17119816928 / 17120942014; A3 diagnostic 17120955863 / 17120122246. Full SHA-256, Git paths, run/head identities and all negative evidence appear in [evidence manifest](../evidence/manifest.json) and [run inventory](run-inventory.json). Verify against the original archived bytes, not a rewritten report.
+
+## Automated packet validation (not human acceptance)
+
+[Fresh-checkout run 50066883417](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50066883417) passed at 668005ecb1d6b6b3589cd4c8a8597fcc6e5c0d86: 122 original source blobs/modes, 64 relative links, 31 prior local digests, selected historical E1–E8 observations, later A1–A3 raw recorded outcomes. Result artifact 17121309528 SHA-256 d05d495f07b21903edb15c788447b3e1a1e88dba20b4522935698fff8186c61b. Separate archive refresh 50066883455 verified committed archive bytes. A4 six-block fixture evidence now available in [A4_RESULTS.md](A4_RESULTS.md); external feasibility and budget unresolved. Human acceptance record intentionally blank.

@@ -1,0 +1,58 @@
+# A4 fixture pilot — six matched blocks (17 December 2026)
+
+## Execution and replay
+
+Original [run 50062774771](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50062774771), revision 2d442b591b8d7e928470da2f60707d9cf907e796. Six fixture jobs passed; stock-only external feasibility job 154337617197 still executing at analysis checkpoint, so original workflow not terminal. No fixture block excluded. Each block contains three clean tool builds, three cold, three warmup and three warm application executions. 18 builds, 54 application observations, 36 primary application measurements, 18 warmups excluded from estimates.
+
+[Analysis run 50067040534](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50067040534), revision 5e717285581926ebb01ed947cf52ff597a7fa3dd, passed three statistical-gate tests and replayed all six original fixture ZIPs. Verified advertised SHA-256, CRC, exact revision and compiler/Kani/Charon/CBMC pins, treatment and wrapper records, stock hashes, matched fixture/lock bytes, environment, regenerated block JSON from raw verification logs and GNU time rows, compared all block observations and cross-block source/fixture/lock provenance. All 54 observations match selected/skipped identities and reasons, 22 successes, one expected buggy_add overflow. This reuses the frozen acceptance checker, not an independent semantic oracle. First partial analysis 50065906430 (four completed blocks at snapshot) retained; no premature aggregate estimate.
+
+| Block | Artifact | Advertised SHA-256 |
+|---|---:|---|
+| 1 | 17121522601 | ac7065aba759695d8cb31aa85a3895c0b10de305dce5247dd16eb1bbbaf0bff1 |
+| 2 | 17121907313 | dbe225574f20dc0cc09259a5a4897093675ed3f3fe9bf0b38a9e2aa0876d0ca6 |
+| 3 | 17122156806 | b48f8550fe42c322887556114fa887fe599162f12fb0a15589683854aedcaafe |
+| 4 | 17122168410 | fdccdd823664f6b55ba72c47c61794a9a7da1242eba0ca4d5c9a65bc99713f4f |
+| 5 | 17121263953 | 3e06b93e76085a591b53fb2deb0dad7643b76d013b7fc2a50e8b7e2bd9773b2e |
+| 6 | 17122361419 | 56f99a2a207b4de0e98dcacff4b37cd7b8dd14f1999fbecb104d38441e760ebe |
+
+Analysis artifact 17123420621 (15400 bytes, SHA-256 b7a4d73ed394dab45bafa016624cd7a633c654760d75b4ab598170c1c3da9ca7) contains original run/job metadata, artifact list and analysis.json with every paired measurement, full environment, semantic observations, descriptive intervals and ranges. Digest-verified analysis artifact to be archived on reference; original six blocks were downloaded and verified by analysis, full original workflow archive requires terminal status. [Analysis script](https://github.com/fraware/rust-semantic-interfaces/blob/5e717285581926ebb01ed947cf52ff597a7fa3dd/application-cost/analyze.py) preserves raw pairs and fixed-seed block-resampling. No new measurements from replay.
+
+## Results
+
+A=stock/original; B=patched/original; C=patched/migrated. Entries: exp(median paired log ratio), median absolute paired difference (numerator minus denominator, seconds or KiB), descriptive 95% block bootstrap percentile interval. Six matched blocks; no hypothesis test, equivalence/noninferiority margin or power claim. Rounded to six decimals as in log.
+
+| Phase | Metric | Contrast | Ratio | Difference | Interval |
+|---|---|---|---:|---:|---|
+| build | wall s | B/A | 1.032465 | 4.170 | [0.974917, 1.039678] |
+| build | wall s | C/B | 0.999557 | -0.020 | [0.984536, 1.069360] |
+| build | wall s | C/A | 1.030580 | 3.420 | [1.018872, 1.048828] |
+| build | CPU s | B/A | 1.037650 | 9.695 | [0.973627, 1.052460] |
+| build | CPU s | C/B | 0.996577 | -0.980 | [0.980549, 1.070015] |
+| build | CPU s | C/A | 1.034471 | 7.935 | [1.021806, 1.051799] |
+| build | max RSS KiB | B/A | 1.000827 | 1108 | [0.995716, 1.003619] |
+| build | max RSS KiB | C/B | 1.000099 | 132 | [0.999279, 1.003960] |
+| build | max RSS KiB | C/A | 1.001963 | 2632 | [0.995666, 1.005875] |
+| cold | wall s | B/A | 0.989432 | -0.055 | [0.742275, 1.282182] |
+| cold | wall s | C/B | 0.994510 | -0.030 | [0.789142, 1.209695] |
+| cold | wall s | C/A | 0.975374 | -0.095 | [0.854590, 1.072537] |
+| cold | CPU s | B/A | 1.001465 | 0.005 | [0.875822, 1.027134] |
+| cold | CPU s | C/B | 1.004147 | 0.015 | [0.976570, 1.088853] |
+| cold | CPU s | C/A | 0.994293 | -0.035 | [0.953042, 1.015131] |
+| cold | max RSS KiB | B/A | 1.001203 | 242 | [0.997564, 1.006289] |
+| cold | max RSS KiB | C/B | 0.997492 | -504 | [0.994893, 0.998964] |
+| cold | max RSS KiB | C/A | 0.998583 | -284 | [0.995596, 1.002199] |
+| warm | wall s | B/A | 1.007170 | 0.025 | [0.928111, 1.038944] |
+| warm | wall s | C/B | 0.992157 | -0.035 | [0.961071, 1.072336] |
+| warm | wall s | C/A | 0.989902 | -0.050 | [0.957713, 1.047451] |
+| warm | CPU s | B/A | 0.984754 | -0.040 | [0.893835, 1.033811] |
+| warm | CPU s | C/B | 1.000000 | 0.000 | [0.941210, 1.083669] |
+| warm | CPU s | C/A | 0.970905 | -0.100 | [0.960948, 0.994793] |
+| warm | max RSS KiB | B/A | 1.001962 | 206 | [0.997468, 1.003504] |
+| warm | max RSS KiB | C/B | 0.998323 | -176 | [0.993912, 1.002136] |
+| warm | max RSS KiB | C/A | 0.998878 | -118 | [0.995417, 1.002994] |
+
+## Interpretation and constraints
+
+Migration contrast C/B has central wall ratios close to one across phases; total intervention C/A has modest build increase (~3.06%, +3.42s paired median), cold and warm application central ratios close to one. The cold application intervals are wide (e.g. C/B 0.789–1.210). Do not claim no overhead, speedup, statistical significance, equivalence or noninferiority. The ratio estimand and paired absolute difference are distinct. Build excludes preparation of patched rlib; warm may reuse application artifacts; GNU time max RSS is not summed concurrent process memory. Runner differences (e.g. raw partial block 4 build ~100s vs 155–169s in blocks 1–3) justify matched comparisons, not cross-run absolute pooling. Six hosted-runner blocks, fixed order counterbalance, limited precision and no external reviewer budget. Scope is the pinned dependency-free generics fixture; no general workload performance conclusion. A4 gate stays open pending external feasibility, representative matched measurements and reviewer judgment, and utility assessment. No historical avoided repair identified in bounded screens; explicit upstream need is documented separately.
+
+Next: classify stock-only external library outcomes, freeze standalone locks and selection/coverage constraints before comparative timing; if infeasible, identify a bounded real downstream workload that actually exercises the classifier (e.g. list/codegen-only as distinct estimand) and document why full verification is impractical. Do not select on favorable timings or equate list-only and verification outcomes. Avoid more repetitive fixture measurements absent a decision-relevant precision/budget target.

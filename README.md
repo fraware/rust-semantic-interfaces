@@ -17,6 +17,7 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [Interface specification](docs/INTERFACE.md) | Candidate contract, availability, trust boundary and architecture decisions |
 | [A3 boundary source audit](docs/A3_BOUNDARIES.md) | Pinned provider paths and targeted regression plan |
 | [A4 prospective protocol](docs/A4_PROTOCOL.md) | Frozen six-block application-cost pilot and maintenance evaluation |
+| [A4 fixture results](docs/A4_RESULTS.md) | Verified six-block paired estimates, limitations and artifact digests |
 | [Evolution evidence](docs/EVOLUTION_EVIDENCE.md) | 499-root reconciliation and bounded upstream upgrade inventory |
 | [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
 | [A5 independent reproduction packet](docs/A5_REPRODUCTION.md) | Private reviewer protocol, expected evidence and blank acceptance record |
@@ -33,7 +34,7 @@ The original [central research issue](https://github.com/fraware/rust-semantic-i
 - 998/998 root classifications matched on two exact compiler pins across three purposively selected libraries.
 - 100/100 compiler unit-test executions passed; one existing Kani end-to-end autoharness regression produced 22 successes, one expected arithmetic-overflow failure and nine reported skip entries in each arm.
 - Ten abstract Lean theorems checked; these do not verify Rust or Kani source.
-- Native stage-2 Rust construction and selected compiletest passed with both private named regressions: 38 passed, zero failed/ignored, 53 filtered. A2 three-arm stock control passed via corrected replay and fresh CI; A3 targeted boundary closure passed (982 item rows and three-arm diagnostic control). A4 pilot executing.
+- Native stage-2 Rust construction and selected compiletest passed with both private named regressions: 38 passed, zero failed/ignored, 53 filtered. A2 three-arm stock control passed via corrected replay and fresh CI; A3 targeted boundary closure passed (982 item rows and three-arm diagnostic control). A4 six-block fixture pilot passed; external feasibility, performance acceptance and human review remain open.
 - Human review, application performance acceptance, upstream adoption and scientific novelty remain open.
 
 Read the detailed status before quoting any result. Counts are correlated and refer to different experimental units; never pool them as an overall success rate.
