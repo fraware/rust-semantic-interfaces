@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50064163428",
-  "inventory_sha256": "e588b08db5e3fa8402d44f8ccac8168763c33012d26bfb6e2ef0f7592ac38341",
+  "archive_workflow_run": "50064736071",
+  "inventory_sha256": "c2f9c041c5f2ac993df8ed623bb8e04fcbbcc85bd17c8863b56f839ae1011c46",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1619,6 +1619,56 @@
       "conclusion": "success",
       "head_sha": "d9a120761abf33226bf0c8f88540d4dfffab0e23",
       "id": 50063066160,
+      "name": "A4 evolution evidence and upstream corpus",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:13c5afd31ff31da732f8f7c5d0f54ae5dc89b1c4be4637cf1c3445298de7ec79",
+          "expired": false,
+          "id": 17121386769,
+          "name": "evolution-classification",
+          "path": "archives/github-actions-artifact-17121386769.zip",
+          "sha256": "13c5afd31ff31da732f8f7c5d0f54ae5dc89b1c4be4637cf1c3445298de7ec79",
+          "size": 82291,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
+      "id": 50063543066,
+      "name": "A4 classify frozen Kani upgrade inventory",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:177788ab1f19018b67f5fa2a6a017449fc7200b1fead723b403cf36abad20b21",
+          "expired": false,
+          "id": 17120418772,
+          "name": "evolution-upgrade-inventory",
+          "path": "archives/github-actions-artifact-17120418772.zip",
+          "sha256": "177788ab1f19018b67f5fa2a6a017449fc7200b1fead723b403cf36abad20b21",
+          "size": 124539,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:61b51304f3fec29065227ad3480b4c20d9181be99d20fdd03e4fc7273c0da6a8",
+          "expired": false,
+          "id": 17121791277,
+          "name": "evolution-worklist",
+          "path": "archives/github-actions-artifact-17121791277.zip",
+          "sha256": "61b51304f3fec29065227ad3480b4c20d9181be99d20fdd03e4fc7273c0da6a8",
+          "size": 9674,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
+      "id": 50063542916,
       "name": "A4 evolution evidence and upstream corpus",
       "state": "listed",
       "status": "completed"
