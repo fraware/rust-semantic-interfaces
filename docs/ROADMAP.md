@@ -4,7 +4,7 @@ As of 15 December 2026. Priorities below supersede open-ended expansion of exper
 
 ## Track A — finish one technical contribution
 
-**17 December checkpoint:** A0 historical inventory refresh passed (91 ZIPs, 52 completed runs, zero pending/expired/empty; 50053699385). Earlier source and observation audit passed (49529100675). A1 remains open: reporting-only rerun 50053602782. A2 original three-arm control (PR #20, 50054521933) meets the selected-workload outcome gate via verified replay 50057126370; fresh rerun 50057126175 passed. No additional API work is authorized by this roadmap. Append both new runs to the historical archive inventory after terminal provenance verification.
+**17 December checkpoint:** A0 historical inventory refresh passed (91 ZIPs, 52 completed runs, zero pending/expired/empty; 50053699385). Earlier source and observation audit passed (49529100675). A1 passed named-output rerun 50053602782 (38 passed, 0 failed/ignored, 53 filtered). A2 original three-arm control (PR #20, 50054521933) meets the selected-workload outcome gate via verified replay 50057126370; fresh rerun 50057126175 passed. No additional API work is authorized by this roadmap. Append both new runs to the historical archive inventory after terminal provenance verification.
 
 | Gate | Priority / dependency | Exact deliverable and acceptance | Failure/stop rule |
 |---|---|---|---|
@@ -44,3 +44,5 @@ C1 first-pass checkpoint: [PRIOR_ART.md](PRIOR_ART.md) screens 26 comparison ent
 17 December A3/A4 checkpoint: [A3 source audit](A3_BOUNDARIES.md) records both pinned provider paths, constructor initialization, uncomputed-list reachability limitations and session scope. PR #21 executes both pins at opt 0/3 and the original const-error regression in all three arms. [A4 protocol](A4_PROTOCOL.md) is a prospective draft; no performance measurement or reviewer budget agreed. Preserve failure/negative results and close A3 only on evidence.
 
 A3 inter-version finding: native boundaries passed (40 rows per level), December opt 0 passed 32 rows but failed intrinsic coverage prediction; Rust 7d1f0a94 explicitly removes fake MIR from local keys and metadata. Corrected whole-catalog coverage and pin-specific predictions in PR #21 at 13a69698; rerun 50060987131. No change to per-item equivalence, candidate or downstream negative-control expectations. A3 remains gated. This source-grounded evolution event is a concrete A4/C1 case; exact worklist and maintenance benefit still unestablished.
+
+A1 terminal success: 50053602782, both named private regressions and 38 selected test executions passed; 53 filtered. A1 closed within selected scope. A3 remains open pending corrected intrinsic coverage and const-error outcomes. A4 draft measurement protocol remains prospective.
