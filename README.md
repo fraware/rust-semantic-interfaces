@@ -17,6 +17,7 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [Interface specification](docs/INTERFACE.md) | Candidate contract, availability, trust boundary and architecture decisions |
 | [Reproduction and evidence](docs/REPRODUCIBILITY.md) | Exact pins, run procedures, integrity audit and archive limits |
 | [Scientific agenda](docs/SCIENCE.md) | Abstract results, novelty questions, literature plan and second-system test |
+| [Prior-art screening](docs/PRIOR_ART.md) | C1 comparison matrix, search ledger and negative novelty findings |
 | [Review and governance](docs/REVIEW.md) | Human review, policy gates, branch rules and release discipline |
 | [Source and run snapshot](docs/source-inventory.json) | Machine-readable source blob and PR provenance |
 | [Historical runs](docs/run-inventory.json) | Exact Actions run inventory at the consolidation checkpoint |
@@ -28,7 +29,7 @@ The original [central research issue](https://github.com/fraware/rust-semantic-i
 - 998/998 root classifications matched on two exact compiler pins across three purposively selected libraries.
 - 100/100 compiler unit-test executions passed; one existing Kani end-to-end autoharness regression produced 22 successes, one expected arithmetic-overflow failure and nine reported skip entries in each arm.
 - Ten abstract Lean theorems checked; these do not verify Rust or Kani source.
-- Native stage-2 Rust construction succeeded and 38 selected compiletests passed in the corrected run; named regression evidence remains open. Reporting-only rerun is in progress; three-arm stock control completed with matching raw outcomes but a failed table parser. Corrected replay pending (see status).
+- Native stage-2 Rust construction succeeded and 38 selected compiletests passed in the corrected run; named regression evidence remains open. Reporting-only rerun is in progress; three-arm stock control passed its selected-workload criterion via corrected artifact replay; fresh rerun pending (see status).
 - Human review, stock-toolchain end-to-end control, application performance acceptance, upstream adoption and scientific novelty remain open.
 
 Read the detailed status before quoting any result. Counts are correlated and refer to different experimental units; never pool them as an overall success rate.

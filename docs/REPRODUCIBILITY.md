@@ -53,3 +53,7 @@ The read-only workflow 49529100675 succeeded at revision fd8c7625288e8a90eb1a73f
 ## 17 December refresh
 
 [50053699385](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053699385) passed: 91 archived ZIPs, 52 completed historical runs, zero pending/expired/empty. The corrected bootstrap artifact 16873181126 is preserved in Git at archive commit `89c91c99e9c3d8a319173762b300e5a0044923ab`. The fresh-checkout audit above predates this refresh. A1 rerun 50053602782 and A2 stock-control run 50054521933 are prospective; append terminal records and refresh archive when outcomes are available. See PR #20 for A2 source and exact execution recipe. No hermetic sysroot claim.
+
+## A2 replay checkpoint
+
+Initial A2 50054521933 failed its table parser after all three arms; original ZIP 17118271077 archived by 50057220886. Replay 50057126370 passed at `fe330df93cc20e9446a760fe2904aad39385efaa` using the exact artifact digest. Reproduce in a checkout of that revision: `python3 -m unittest discover -s stock-control -p 'test_*.py' -v`, then `python3 stock-control/replay.py /path/to/original.zip /path/to/output`. The replay reads fixed archive members, verifies provenance and checks the raw outcome tables. Fresh A2 rerun 50057126175 still pending at checkpoint. No execution of archived contents. Replay output artifact is in the refreshed inventory; confirm archive workflow terminal success separately.

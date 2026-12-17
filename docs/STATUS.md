@@ -13,8 +13,9 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 | E7e native stage-2 bootstrap | OPEN | #16; run 49503501148 failed before compiler construction; corrected 49520289393 built stage 2 and passed 38 tests (0 failed, 0 ignored, 53 filtered); named-evidence checker failed on terse output. Reporting-only fix 41d9ad60752d510ca2c69bb7ea5027495f3b39b9; [rerun 50053602782](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053602782) in progress |
 | E7f evidence preservation | Historical inventory complete | [50053699385](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50053699385) passed; 91 ZIPs, 52 completed historical runs, zero pending/expired/empty in this inventory |
 | E8 abstraction | Ten named theorems checked on Lean 4.34.1 | #18; no sorryAx/nonstandard axioms in audited closure |
-| A2 stock unmodified control | OPEN — raw outcomes match; corrected replay pending | [PR #20](https://github.com/fraware/rust-semantic-interfaces/pull/20), run 50054521933 failed at table parser, all three raw arms match 23 selected, 9 skip reasons, 22 successes and buggy_add overflow; fix fe330df93cc20e9446a760fe2904aad39385efaa |
+| A2 stock unmodified control | PASSED for original selected workload via corrected artifact replay; fresh rerun pending | [PR #20](https://github.com/fraware/rust-semantic-interfaces/pull/20), run 50054521933 failed at table parser, all three raw arms match 23 selected, 9 skip reasons, 22 successes and buggy_add overflow; fix fe330df93cc20e9446a760fe2904aad39385efaa; replay [50057126370](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50057126370) passed, fresh rerun 50057126175 in progress |
 | Real performance, independent review, upstream adoption | OPEN | Roadmap A/B |
+| C1 prior-art screening | First pass documented; gate open | [26-entry comparison matrix](PRIOR_ART.md), 40 search terms, negative novelty findings and next research hypothesis |
 | Novel scientific theorem and second-system validation | OPEN | Roadmap C |
 
 ## Most consequential findings
@@ -24,7 +25,7 @@ At the checkpoint before consolidation, 17 PRs were open and draft, none merged;
 3. E6f real workload: 499 roots, 1015 original visits, 599 empty lists, 1380/1430 operands demanded, maximum list 12. Public executable-body policy caused 18 additional conservative skips. Original-only fallback restored 499/499; corrected metadata availability restored 499/499 without that extraction fallback. All 20 observed intrinsic exclusion visits had empty internal lists, not a universal rule.
 4. Trivial constants must remain excluded: pinned CTFE/promoted MIR providers have debug assertions. Narrowed availability preserves this, and both metadata accessors passed direct boundary checks. Eager is the minimal review baseline, not proven faster than lazy.
 5. Native and December E7a original/migrated classifications match, but native visited 1015 bodies vs 995 in December; both demanded 1380/1430 operands. Cause of inter-version visit change not isolated.
-6. Actual Kani compiler and CBMC regression passed, with both arms sharing the modified interface library. A stock unmodified control is still needed. The sysroot builder does not internally enforce locked resolution.
+6. Actual Kani compiler and CBMC regression passed, with both arms sharing the modified interface library. The stock unmodified control now matches the two patched arms on the selected workload by artifact replay; fresh rerun pending. The sysroot builder does not internally enforce locked resolution.
 7. Lean establishes abstract conditional results, not verified compiler semantics.
 
 ## Consolidation checkpoint
@@ -33,7 +34,7 @@ Reference branch preserves all 122 non-README source blobs and original file mod
 
 ## Prioritized next decision
 
-Corrected bootstrap produced a successful build and aggregate suite result; individual regression identities remain unestablished. Reporting-only rerun is requested by commit 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 on PR #16. Archive refresh passed. A1 rerun 50053602782 in progress; A2 run 50054521933 completed all arms, failed only at parser. Replay and fresh rerun requested; archive refresh requested. Evaluate both against original gates, then address A3 and pre-register matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
+Corrected bootstrap produced a successful build and aggregate suite result; individual regression identities remain unestablished. Reporting-only rerun is requested by commit 41d9ad60752d510ca2c69bb7ea5027495f3b39b9 on PR #16. Archive refresh passed. A1 rerun 50053602782 in progress; A2 initial experiment 50054521933 completed all arms, failed only at parser; corrected replay 50057126370 passed, fresh rerun 50057126175 in progress. Initial A2 ZIP archived by 50057220886 (53 completed runs, 92 ZIPs); replay artifact added to inventory for next refresh. C1 first-pass screening in PRIOR_ART.md. Evaluate both against original gates, then address A3 and pre-register matched application-level measurements; consolidate a human review packet and verify upstream policy/need before any publication. In parallel, literature comparison before expanding formal abstractions. Further synthetic tests are warranted only to address a named gate. See ROADMAP.md for precise acceptance criteria.
 
 ## Claim discipline
 

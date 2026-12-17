@@ -12,6 +12,8 @@ Assurance distinction: solver success, codegen acceptance, verification classifi
 
 ## Prior-art protocol (open)
 
+[17 December first-pass screening and comparison matrix](PRIOR_ART.md) records 26 comparison entries, 40 exact search queries, limitations and negative novelty findings. Static observation sufficiency is query determinacy; fixed minimum-cost selection and even compositional boundary summaries have close prior art. Restrict future investigation to a defensible evolving producer/consumer problem and explicitly compare established methods. No new theorem or second-system commitment yet.
+
 Search and record date, exact terms, databases and inclusion criteria. Compare observational equivalence, quotient/factorization, abstract interpretation and Galois connections, full abstraction, assume-guarantee reasoning, behavioral interfaces, modular verification, compositionality, information/communication complexity, evolving compiler APIs, StableMIR and formal compiler specifications. For every paper: result, assumptions, difference from our claim, candidate test or implication. Starting names are literature-search topics, not a verified bibliography. Do not assert novelty until checked. Seek a substantive theorem or empirically falsifiable principle under constrained interface design, rather than a collection of standard lemmas.
 
 ## Empirical external validity

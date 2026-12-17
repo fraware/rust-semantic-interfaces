@@ -4,7 +4,7 @@ As of 15 December 2026. Priorities below supersede open-ended expansion of exper
 
 ## Track A — finish one technical contribution
 
-**17 December checkpoint:** A0 historical inventory refresh passed (91 ZIPs, 52 completed runs, zero pending/expired/empty; 50053699385). Earlier source and observation audit passed (49529100675). A1 remains open: reporting-only rerun 50053602782. A2 prospective three-arm control is queued at checkpoint (PR #20, run 50054521933). No additional API work is authorized by this roadmap. Append both new runs to the historical archive inventory after terminal provenance verification.
+**17 December checkpoint:** A0 historical inventory refresh passed (91 ZIPs, 52 completed runs, zero pending/expired/empty; 50053699385). Earlier source and observation audit passed (49529100675). A1 remains open: reporting-only rerun 50053602782. A2 original three-arm control (PR #20, 50054521933) meets the selected-workload outcome gate via verified replay 50057126370; fresh rerun 50057126175 pending. No additional API work is authorized by this roadmap. Append both new runs to the historical archive inventory after terminal provenance verification.
 
 | Gate | Priority / dependency | Exact deliverable and acceptance | Failure/stop rule |
 |---|---|---|---|
@@ -37,4 +37,6 @@ C4 (P2 after C1–C3): paper with calibrated novelty claim, reproducibility pack
 
 At each checkpoint: update STATUS and experiment register, archive raw outputs (including failures) and SHA-256, record exact commit and compiler pin, compare with acceptance criteria, preserve reproducibility commands, list open gaps, avoid merge/upstream write without explicit approval. Separate private working branch from any public contribution. The project is complete only at the claimed outcome level; technical feasibility, accepted adoption and original science are different gates.
 
-17 December A2 follow-up: initial run 50054521933 completed three arms; raw log audit matches all identities, skip reasons, outcomes and overflow control. Overall failure due to table separators being interpreted as rows. Corrected checker, negative controls and immutable artifact replay in PR #20 at fe330df93cc20e9446a760fe2904aad39385efaa. Do not mark A2 closed before replay passes. No changes to candidate or acceptance criterion.
+17 December A2 follow-up: initial run 50054521933 completed three arms; raw log audit matches all identities, skip reasons, outcomes and overflow control. Overall failure due to table separators being interpreted as rows. Corrected checker, negative controls and immutable artifact replay in PR #20 at fe330df93cc20e9446a760fe2904aad39385efaa. Replay 50057126370 passed; the selected-workload gate is satisfied on archived evidence. Fresh rerun remains pending. No changes to candidate or acceptance criterion.
+
+C1 first-pass checkpoint: [PRIOR_ART.md](PRIOR_ART.md) screens 26 comparison entries; static determinacy/minimum observations/completeness are established, with a particularly close 15 December 2026 preprint. C1 remains open; investigate independent producer/consumer evolution and compare schema mappings, regression verification, multistage optimization, and actual toolchain upgrade repairs before C2. A3 targeted boundary audit is the next technical gate after A2; no expansion of candidate.
