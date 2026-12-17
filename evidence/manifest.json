@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50064736071",
-  "inventory_sha256": "c2f9c041c5f2ac993df8ed623bb8e04fcbbcc85bd17c8863b56f839ae1011c46",
+  "archive_workflow_run": "50066883455",
+  "inventory_sha256": "ef12fff89b3906aa125d993ea4ad162a650e4373e4741610a19433f86c90b550",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -1670,6 +1670,26 @@
       "head_sha": "b76ed821c0ecadaf7acc1bfb73d207e59757e1dd",
       "id": 50063542916,
       "name": "A4 evolution evidence and upstream corpus",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:39a1e8583331a0215c49a89859159a83201b320094bc65df5e931f8285b7b40b",
+          "expired": false,
+          "id": 17122630535,
+          "name": "a4-analysis",
+          "path": "archives/github-actions-artifact-17122630535.zip",
+          "sha256": "39a1e8583331a0215c49a89859159a83201b320094bc65df5e931f8285b7b40b",
+          "size": 10412,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "9c68e95236b7bce799b5eb12ad358f84f0f04226",
+      "id": 50065906430,
+      "name": "A4 independent evidence analysis",
       "state": "listed",
       "status": "completed"
     }
