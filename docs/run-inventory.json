@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 66,
+  "snapshot_count": 67,
   "runs": [
     {
       "id": 49208095400,
@@ -528,6 +528,14 @@
       "name": "A4 independent evidence analysis",
       "head_sha": "68ea20bffd0c1a0692fa4ff72392470e60cd5460",
       "head_branch": "review/a4-evidence-analysis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50098854596,
+      "name": "C1 local task evolution witness",
+      "head_sha": "d2b0b16cd138b7dfdb25e4454cb653cdffb7ea62",
+      "head_branch": "review/c1-task-evolution",
       "status": "completed",
       "conclusion": "success"
     }

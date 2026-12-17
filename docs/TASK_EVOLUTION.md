@@ -17,3 +17,22 @@ Limitations: retrospective transplant of *local* predicate into current traversa
 ## Scientific decision boundary
 
 This diagnostic can motivate a longitudinal empirical study of reusable observations vs task-specific answers. To establish a nontrivial scientific result, define a restricted family of admissible future client programs and allowed adaptations before evaluation; compare constrained rewriting, schema mapping, strong preservation and multistage selection; quantify coverage, provider adaptation burden, client repair and runtime separately. Require held-out real producer/consumer changes and an independently supported second case. If the proposed result reduces to determinacy or known refinement/optimization, classify as engineering evidence. Do not start a new Lean theorem solely to restate the collision lemma already checked in E8. C1 remains open, C2 gated.
+
+## Terminal outcome
+
+Both jobs of [50098854596](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50098854596) passed. Native job 154464753989, December job 154464753132. Each pin ran 499 library roots plus six fixture roots; current original/migrated root decisions and profiled/unprofiled current decisions matched. Each recorded visit asserts exact candidate operand-list projection and current local predicate equality with the internal reference. 1,015 + 995 real-library visits, plus 6 + 6 fixture visits: 2,022 correlated observations, not independent samples.
+
+| Pin | Corpus | Roots | Visits | Old false/new false | Old false/new true | Old true/new false | Old true/new true |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Nov 23 | fixture | 6 | 6 | 2 | 2 | 0 | 2 |
+| Nov 23 | arrayvec | 160 | 265 | 211 | 51 | 0 | 3 |
+| Nov 23 | smallvec | 113 | 428 | 427 | 1 | 0 | 0 |
+| Nov 23 | num_traits | 226 | 322 | 322 | 0 | 0 | 0 |
+| Dec 14 | fixture | 6 | 6 | 2 | 2 | 0 | 2 |
+| Dec 14 | arrayvec | 160 | 259 | 205 | 51 | 0 | 3 |
+| Dec 14 | smallvec | 113 | 414 | 413 | 1 | 0 | 0 |
+| Dec 14 | num_traits | 226 | 322 | 322 | 0 | 0 | 0 |
+
+Exact printed witness pairs on both pins: fixture clean [T/#0] (false,false,0 operands) and type_guard [T/#0] (false,true,1); arrayvec_impl::ArrayVecImpl::as_slice [Self/#0] (false,false,2) and arrayvec_impl::ArrayVecImpl::truncate [arrayvec::ArrayVec<T/#0, CAP/#1>] (false,true,2); smallvec <alloc::vec::Vec<T> as ExtendFromSlice<T>>::extend_from_slice [T/#0] (false,false,1) and SmallVec::<A>::into_inner [A/#0] (false,true,3). Num-traits has no observed old-bit collision. These are witnesses against the single-bit-only decoder, not a decoder receiving other context. No claim that all same printed paths are cross-version identities, or that all 52 visits are distinct owners. No reverse true-to-false observed; no universal implication follows. No changed actual historical verification outcomes inferred from transplanted local predicates.
+
+Artifacts: native 17137141841 (36406 bytes, SHA-256 472fad75c4081e14f906d1d6f9a20fac795f7c01b0f0c19ef882e877bf60998b); December 17137941317 (36210 bytes, SHA-256 1ffc245cea86576500e9a885ab1289c16e33bb2fe5567d5d4caeb257f6873958). Digests advertised in original job logs and artifact metadata; archive refresh requested. Each artifact includes per-visit TSV, summaries, extracted original and historical predicate and compiler metadata. Both jobs succeeded; C1 empirical local diagnostic satisfied, novelty gate remains open. Next compare other reasonable observation families, constrain consumer side inputs and adaptation model, and hold out real future client changes. No further Lean lemma restating standard determinacy needed.
