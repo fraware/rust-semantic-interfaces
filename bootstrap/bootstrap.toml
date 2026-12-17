@@ -8,6 +8,7 @@ submodules = true
 download-ci-llvm = true
 
 [rust]
+verbose-tests = true
 download-rustc = false
 debug = false
 debug-assertions = true
