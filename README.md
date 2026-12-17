@@ -49,3 +49,5 @@ Exploration: `witnesses/`, `e2/` through `e6h/` (see experiment register for gap
 All work is private AI-assisted research. No merge to main, public contribution, reviewer request or external publication without human review and policy compliance.
 
 See [Responsibility model](docs/RESPONSIBILITY_MODEL.md) for historical traversal, same-owner contextual decisions and bounded placement.
+
+See [Restricted consumers](docs/RESTRICTED_CONSUMERS.md) for executable public local algorithms, placement sensitivity and prospective protocol.

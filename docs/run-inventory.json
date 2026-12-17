@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-17",
-  "snapshot_count": 82,
+  "snapshot_count": 85,
   "runs": [
     {
       "id": 49208095400,
@@ -656,6 +656,30 @@
       "name": "A4 external smallvec cost evidence analysis",
       "head_sha": "103ec60dc50db196b506a760ab0e725bcd60831a",
       "head_branch": "review/a4-smallvec-cost-analysis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50119709243,
+      "name": "C1 restricted typed public consumer",
+      "head_sha": "53390d25599b46106c50e5ec2a2ddbd71277a7bc",
+      "head_branch": "review/c1-public-consumer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50120318285,
+      "name": "C1 contextual public consumer",
+      "head_sha": "a58eaa42f34ecfd0b7043a14d03c3ce55f6cae58",
+      "head_branch": "review/c1-contextual-public-consumer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50120750412,
+      "name": "C1 public-algorithm placement sensitivity",
+      "head_sha": "b6dbb14bff8985962ce9be1b58621359b6583b4a",
+      "head_branch": "review/c1-placement-sensitivity",
       "status": "completed",
       "conclusion": "success"
     }
