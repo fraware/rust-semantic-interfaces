@@ -76,3 +76,48 @@ jobs:
           path: compatkit-smoke-evidence/
           if-no-files-found: warn
           retention-days: 30
+
+
+  pinned-nightly-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    needs: runner-tests
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install both previously verified exact Rust nightly compiler revisions
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-11-23 --profile minimal --no-self-update
+          rustup toolchain install nightly-2026-12-18 --profile minimal --no-self-update
+      - name: Execute the same qualified trait methods on distinct pinned Rust compilers
+        run: |
+          set -euo pipefail
+          python3 -m compatkit check compatkit/examples/pinned-nightlies.json \
+            --out compatkit-pinned-evidence
+          cat compatkit-pinned-evidence/report.md
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("compatkit-pinned-evidence/report.json").read_text())
+          assert r["status"] == "pass"
+          assert r["counts"] == {"pass": 2}
+          assert r["warnings"] == []
+          commits = [v["probe"]["commit"] for v in r["variants"]]
+          assert commits == [
+              "137d1d49458b73b7b85d2c1599d8730886d65e47",
+              "78147363537551730187a46a130ed2bc2b08a8bd"
+          ]
+          assert len(set(commits)) == 2
+          assert r["comparisons"][0]["comparison"] == "same_observed"
+          print("PINNED_RUSTC_COMPARISON", r["status"], commits)
+          PY
+      - name: Preserve both original pinned Rust compiler and consumer logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compatibility-kit-pinned-nightlies
+          path: compatkit-pinned-evidence/
+          if-no-files-found: warn
+          retention-days: 30
