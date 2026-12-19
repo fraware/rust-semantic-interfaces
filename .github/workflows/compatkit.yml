@@ -50,6 +50,8 @@ jobs:
           python3 -m compatkit check compatkit/examples/smoke.json \
             --out compatkit-smoke-evidence
           cat compatkit-smoke-evidence/report.md
+          python3 -m compatkit verify compatkit-smoke-evidence \
+            | tee compatkit-smoke-evidence/verification.json
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -97,6 +99,8 @@ jobs:
           python3 -m compatkit check compatkit/examples/pinned-nightlies.json \
             --out compatkit-pinned-evidence
           cat compatkit-pinned-evidence/report.md
+          python3 -m compatkit verify compatkit-pinned-evidence \
+            | tee compatkit-pinned-evidence/verification.json
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -121,3 +125,24 @@ jobs:
           path: compatkit-pinned-evidence/
           if-no-files-found: warn
           retention-days: 30
+
+  private-package-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    needs: runner-tests
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install local package into isolated Python environment
+        run: |
+          set -euo pipefail
+          python3 -m venv .compatkit-venv
+          .compatkit-venv/bin/python -m pip install --no-cache-dir .
+          .compatkit-venv/bin/rust-semantic-compat --help
+          .compatkit-venv/bin/rust-semantic-compat verify --help
+          .compatkit-venv/bin/python - <<'PY'
+          import compatkit
+          assert compatkit.__version__ == "0.1.0"
+          print("INSTALLED_COMPATKIT_VERSION", compatkit.__version__)
+          PY
