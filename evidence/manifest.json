@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50495600922",
-  "inventory_sha256": "fd40ef44359e884d46cfb61536136f0807a9521b08e53bd7af605b6ff3cddb18",
+  "archive_workflow_run": "50501356529",
+  "inventory_sha256": "289d119556bb0e6cb9dce902b48cb2a367e9927309c0ef3ee029d5549d92a358",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3038,6 +3038,26 @@
       "head_sha": "90aa287f968135605f06e7ac5bc9f55fe0e07450",
       "id": 50495136671,
       "name": "Private proposed Kani end-to-end trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:b6fc8ccbce1d2545c50a0f0e44c4fb156049a0685529dab0a5200abe64a0348a",
+          "expired": false,
+          "id": 17315087146,
+          "name": "p5-resolver-causal",
+          "path": "archives/github-actions-artifact-17315087146.zip",
+          "sha256": "b6fc8ccbce1d2545c50a0f0e44c4fb156049a0685529dab0a5200abe64a0348a",
+          "size": 29530,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "bc9aa83e0847ce97f7db1afb96699e2a46b23d4a",
+      "id": 50500916508,
+      "name": "Private P5 Kani trait lookup causal exposure",
       "state": "listed",
       "status": "completed"
     }
