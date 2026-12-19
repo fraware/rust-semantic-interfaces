@@ -80,3 +80,6 @@ See [Inline-constant information](docs/INLINE_CONST_SEMANTICS.md) for the full c
 ### P5 causal verification (19 December 2026)
 
 [Runtime-causal Kani helper verification](docs/P5_CAUSAL_EXPOSURE.md) passed [CI 50500916508](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50500916508). Six real Kani proof harnesses passed while the instrumented Kani compiler recorded 37 legacy and 37 stable trait lookup helper invocations. Two independently poisoned helper variants each triggered the expected source-targeted failure in two selected trait-method harnesses. These are execution and fault sensitivity observations, not an all-program correctness proof. The internal project owns technical acceptance under [the internal acceptance protocol](docs/INTERNAL_ACCEPTANCE.md).
+
+
+P5 independent original-archive replay [passed](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501522075); 195 artifact ZIPs from 111 terminal runs [preserved and integrity-verified](evidence/verification-report.json). No new compiler API method or public upstream submission.
