@@ -1,0 +1,32 @@
+name: Private pinned Kani evolution audit
+on:
+  push:
+    branches: ['review/evolution-upgrade-5344']
+    paths: ['evolution/**', '.github/workflows/evolution-upgrade-5344.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source-audit negative controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s evolution -p 'test_*.py' -v
+      - name: Audit immutable proposed upgrade source
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evolution/upgrade_audit.py evidence-evolution-upgrade
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: evolution-upgrade-5344
+          path: evidence-evolution-upgrade/
+          if-no-files-found: warn
