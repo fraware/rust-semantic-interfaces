@@ -1,0 +1,53 @@
+name: Private independent direct P9 real-verifier artifact audit
+on:
+  push:
+    branches: ['review/p9-independent-replay']
+    paths:
+      - 'evidence/p9_typed_replay.py'
+      - 'evidence/test_p9_typed_replay.py'
+      - '.github/workflows/p9-independent-direct.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independently-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate independent verifier and negative parser controls
+        run: python3 -m unittest discover -s evidence -p 'test_p9_typed_replay.py' -v
+      - name: Fetch two original completed P9 GitHub Actions artifact ZIPs by immutable ID
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = fraware/rust-semantic-interfaces
+          mkdir -p p9-original-audit
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17315877784/zip" > p9-original-audit/november.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17316211968/zip" > p9-original-audit/december.zip
+          sha256sum p9-original-audit/november.zip p9-original-audit/december.zip \
+            > p9-original-audit/original-zip-digests.txt
+      - name: Independently reparse 68 actual Kani and CBMC outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/p9_typed_replay.py \
+            p9-original-audit/november.zip p9-original-audit/december.zip \
+            | tee p9-original-audit/replay.json
+          git rev-parse HEAD > p9-original-audit/revision.txt
+      - name: Preserve audit evidence, omitting duplicate original ZIP bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-p9-direct-archive-check
+          path: |
+            p9-original-audit/original-zip-digests.txt
+            p9-original-audit/replay.json
+            p9-original-audit/revision.txt
+          if-no-files-found: warn
+          retention-days: 30
