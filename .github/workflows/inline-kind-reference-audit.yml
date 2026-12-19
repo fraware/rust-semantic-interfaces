@@ -1,0 +1,54 @@
+name: Private C1 inline kind reference audit
+on:
+  push:
+    branches: ['review/c1-inline-kind-reference-audit']
+    paths: ['.github/workflows/inline-kind-reference-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify entire preserved archive and original source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit-inline-kind
+          git rev-parse HEAD | tee audit-inline-kind/audit-commit.txt
+          python3 evidence/verify.py | tee audit-inline-kind/archive.json
+          python3 evidence/audit_sources.py | tee audit-inline-kind/source.json
+          python3 evidence/audit_observations.py | tee audit-inline-kind/observations.json
+          python3 evidence/audit_gates.py | tee audit-inline-kind/gates.json
+          python3 - <<'PY' | tee audit-inline-kind/new-evidence.json
+          import json,subprocess
+          from pathlib import Path
+          manifest=json.loads(Path("evidence/manifest.json").read_text())
+          report=json.loads(Path("evidence/verification-report.json").read_text())
+          inventory=json.loads(Path("docs/run-inventory.json").read_text())
+          assert len(inventory["runs"])==inventory["snapshot_count"]==91
+          assert report["integrity"]=="passed" and report["archived"]==159 and report["runs"]==91
+          assert report["pending"]==report["expired_not_preserved"]==0 and report["empty_runs"]==1
+          assert len(manifest["runs"])==91
+          artifacts={a["id"]:a for r in manifest["runs"] for a in r["artifacts"]}
+          needed={17300065790,17299532912,17299769398,17300405422,17299559734,
+                  17299812061,17299728409,17300047114,17298929491,17300071864,17299946963}
+          assert needed <= artifacts.keys() and all(artifacts[k]["state"]=="archived" for k in needed)
+          ids={r["id"]:r["conclusion"] for r in manifest["runs"]}
+          assert all(ids[k]=="success" for k in [50463454036,50463842847,50464011554])
+          assert all(ids[k]=="failure" for k in [50463301448,50463671137,50463808692])
+          blob=subprocess.check_output(["git","hash-object","review/candidate.patch"],text=True).strip()
+          assert blob=="cf968ad01c8026eab4bdb6d8e7b82b251cb42f99"
+          print(json.dumps({"archived":report["archived"],"terminal_runs":report["runs"],
+                "new_experiment_artifacts":sorted(needed),"candidate_blob":blob},sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: inline-kind-fresh-checkout-audit
+          path: audit-inline-kind/
+          if-no-files-found: warn
