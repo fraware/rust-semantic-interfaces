@@ -1,0 +1,45 @@
+name: Private proposed Kani end-to-end trait lookup
+on:
+  push:
+    branches: ['review/kani-e2e-proposed-upgrade']
+    paths:
+      - 'trait-lookup/proposed_e2e*'
+      - '.github/workflows/kani-e2e-upgrade.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proposed-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate unchanged result oracle and negative mutation tests
+        run: python3 -m unittest discover -s trait-lookup -p 'test_e2e_compare.py' -v
+      - name: Install exact proposed compiler toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-12-18 --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Build and verify stock and public lookup Kani against CBMC
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-12-18
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/proposed_e2e_build.sh 2>&1 | tee kani-proposed-e2e-run.log
+      - name: Preserve source, real verifier outcomes, and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kani-proposed-e2e
+          path: |
+            kani-proposed-e2e-run.log
+            evidence-kani-e2e-proposal/**
+          if-no-files-found: warn
+          retention-days: 30
