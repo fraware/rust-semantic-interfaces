@@ -1,7 +1,7 @@
-name: A4 representative smallvec cost pilot
+name: A4 representative smallvec cost complete campaign
 on:
   push:
-    branches: ['review/a4-smallvec-cost']
+    branches: ['review/a4-smallvec-cost-complete']
     paths: ['smallvec-cost/**', '.github/workflows/smallvec-cost.yml']
   workflow_dispatch:
 permissions:
@@ -21,11 +21,40 @@ jobs:
           - {block: 5, order: "patched-original patched-migrated stock"}
           - {block: 6, order: "patched-migrated stock patched-original"}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify frozen experimental source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-smallvec
+          printf '%s\n' \
+            '28d33fc606540463014679b2025a72363ee5cfed smallvec-cost/run.sh' \
+            'b03178aa104ea1835a0fea9b31b3750946df9a8e smallvec-cost/build.sh' \
+            '482adb51d9e420fcb47d29548155e7771744d7ab smallvec-cost/check-block.py' \
+            'bb136345cce3d3ea30446a99c32d45982a07a691 external-smallvec/prepare.sh' \
+            '4177557e45f8d75b36a61fafe78f585e2de9c545 external-smallvec/check.py' \
+            'a879bfb23d0e418c9df22dfdac690d1ef72b2617 integration/migrate.py' \
+            '137db2cdef94947854416c1484da64e3d6f9e4f2 integration/rustc_wrapper.py' \
+            'cf968ad01c8026eab4bdb6d8e7b82b251cb42f99 review/candidate.patch' \
+            > evidence-smallvec/frozen-blobs.expected
+          : > evidence-smallvec/frozen-blobs.actual
+          while read -r expected path; do
+            actual="$(git hash-object "$path")"
+            printf '%s %s\n' "$actual" "$path" >> evidence-smallvec/frozen-blobs.actual
+            test "$actual" = "$expected"
+          done < evidence-smallvec/frozen-blobs.expected
+          printf '%s\n' \
+            'protocol_base=08a977a05416cab430ca22384edd3d583bb012a6' \
+            "campaign_revision=$(git rev-parse HEAD)" \
+            'job_timeout_minutes=90' \
+            'experiment_step_timeout_minutes=82' \
+            'application_timeout_seconds=180' \
+            'old_and_new_blocks_must_not_be_pooled=true' \
+            > evidence-smallvec/campaign.txt
       - name: Fetch frozen stock feasibility artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,7 +65,6 @@ jobs:
           TOOLCHAIN: nightly-2026-11-23
           EXPECTED_PIN: 137d1d49458b73b7b85d2c1599d8730886d65e47
         run: |
-          mkdir -p evidence-smallvec
           git rev-parse HEAD > evidence-smallvec/revision.txt
           rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-smallvec/install.log
           compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
@@ -48,6 +76,7 @@ jobs:
           echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
       - name: Run matched external outcome control
+        timeout-minutes: 82
         shell: bash
         env:
           BLOCK: ${{ matrix.block }}
@@ -60,7 +89,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: smallvec-cost-block-${{ matrix.block }}
+          name: smallvec-cost-complete-block-${{ matrix.block }}
           path: |
             evidence-smallvec/*.txt
             evidence-smallvec/*.log
