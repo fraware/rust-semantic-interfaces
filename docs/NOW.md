@@ -1,0 +1,99 @@
+# Rust semantic interfaces — current project state
+
+**19 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
+
+## North Star
+
+Make it practical to develop, validate and evolve independent Rust analysis
+and verification tools while relying on the smallest soundly specified public
+compiler observations and the least additional compiler-maintenance burden.
+
+The immediate product is a local, Python 3.11+ task-relative semantic
+compatibility kit. A developer supplies compiler channels, exact expected
+semantic decisions, optional source and compiler SHA pins and real tool
+commands. The kit runs the commands, preserves original outputs and classifies
+semantic regressions, missing capabilities and infrastructure failures. A
+separate verifier checks the archived report, and native-tool pilots also
+independently reparse their original compiler/verifier diagnostics.
+
+## Start here
+
+Read [Compatibility Kit installation and report format](../compatkit/README.md)
+and [real consumer adapters](../integrations/README.md). For the lowest-cost
+existing-tool demonstration, install two pinned Rust nightlies with Clippy,
+then run from the project root:
+
+    rustup toolchain install nightly-2026-11-23 --profile minimal -c clippy
+    rustup toolchain install nightly-2026-12-18 --profile minimal -c clippy
+    python3 -m compatkit check integrations/clippy/compatibility.json --out /tmp/compat-clippy-result
+    python3 -m compatkit verify /tmp/compat-clippy-result
+    python3 integrations/native_audit.py clippy /tmp/compat-clippy-result
+
+The [Clippy adapter](../integrations/clippy/README.md) also accepts an arbitrary
+existing Cargo.toml path and a Clippy lint identifier. It runs actual Cargo
+Clippy, counts distinct source findings across target compilations and records
+the native Cargo JSON evidence. It is not a replacement for Clippy.
+
+The more substantial [Kani adapter](../integrations/kani/README.md) builds
+stock Kani from pinned upstream source and runs actual CBMC proof harnesses
+through the same kit protocol. It needs Rust compiler-development components
+and Kani's own CBMC installer. Use an authorized isolated environment.
+
+## Verified technical evidence
+
+| Gate | Exact result | Source |
+|---|---|---|
+| Compatibility Kit core | 46 adversarial/unit tests; stable and two-pinned-nightly Rust smoke; installable CLI | [canonical CI 50528098859](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098859) |
+| Clippy native adapter | 19 parser and selector controls; 4/4 real lint case/arm decisions | [canonical CI 50528098855](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098855) |
+| Clippy native mutation | 2 real semantic_regression classifications; 2 unchanged controls correctly passing | [same Clippy CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098855) |
+| Stock Kani + CBMC | 12 native parser controls; 14/14 registered proof outcomes, 12 successful and 2 intentionally refuted | [canonical CI 50528098865](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098865) |
+| Independent native evidence | 16 source/proof/diagnostic parser controls; native Clippy and Kani logs independently reinterpreted in their respective runs | [canonical CI 50528098862](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098862) |
+
+All selected native outcomes used **two distinct pinned Rust compiler
+revisions**. The December Kani source is an already examined **unmerged**
+proposal, not the prospectively selected first landed toolchain transition.
+All checks and private acceptance are performed inside this project.
+
+The prior P0–P9 research established a task-scoped typed public
+associated-item observation, identified a raw-identifier mismatch in stock
+Kani, and validated a bounded Kani-side correction. It did **not** prove
+all Rust name resolution or a compiler soundness theorem. Historical
+decisions, original failed attempts and original CI artifacts stay
+versioned in the [research record](STATUS.md).
+
+## Measured limits and costs
+
+- Zero new Rust provider API methods.
+- Clippy consumer adapter: 168 physical Python source lines.
+- Kani build plus verifier adapters: 269 physical Python source lines.
+- Kani has substantial source-build and CBMC installation requirements.
+- No external maintainer adoption or independent organization endorsement
+  has occurred. No net developer-time or maintenance-cost savings have been
+  measured. The task oracles, selected cases and internal acceptance are ours.
+- An original artifact SHA-256 and independently parsed tool output establish
+  a bounded observation record, not source authenticity under deliberate
+  whole-bundle rewriting or global semantic correctness.
+
+## Next decisive user-value test
+
+Use the Clippy adapter on a **different, already maintained Cargo codebase
+selected for a genuine user problem**, with a fixed source Git commit and
+explicit lint oracle. Record toolchain setup, configuration and adapter work,
+native CI baseline behavior, compatibility-kit output, real or deliberately
+introduced regressions, false alarms, unknown decisions, and the effort to
+diagnose the same problem using the native tool alone.
+
+**Stop if the kit adds more maintenance burden than useful diagnostic value.**
+Only expand shared compiler APIs after demonstrating an otherwise unsolvable
+consumer-side semantic distinction. Retain the [first landed transition
+protocol](NEXT_TRANSITION.md) for a genuinely observed, sequential upstream
+version change; never manufacture a positive maintenance-saving claim from
+the known Kani proposal.
+
+## Project rules
+
+No outside reviewer or maintainer is needed to accept our private technical
+tests. Upstream Rust/Kani adoption and publishing/distribution permissions
+are separate decisions. The private main branch and frozen 23-line compiler
+accessor remain untouched. No public submissions or maintainer outreach have
+been made by this work.

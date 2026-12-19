@@ -1,5 +1,20 @@
 # Status — strategic checkpoint 19 December 2026
 
+
+
+### Final canonical acceptance — 19 December 2026
+
+The five automatically triggered checks on the canonical private research reference **all passed**, after source promotion:
+[kit 50528098859](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098859) (46 unit controls plus compiler and installation jobs);
+[Clippy 50528098855](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098855) (19 adapter controls, four native cases, correct detection of two introduced regressions with two unaffected controls, both original-output auditors passed);
+[Kani 50528098865](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098865) (12 parser controls and 14 native Kani/CBMC proof results with two deliberately FAILED obligations, both auditors passed);
+[native audit 50528098862](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098862) (16 independent mutation controls);
+and [archive 50528098949](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50528098949), completed with all then-listed original artifacts SHA-256 verified.
+
+Canonical Kani source artifact 17326440174 has the provider-advertised ZIP SHA-256 b93ec9067f2417b5322619b7e48a37527d6645de7bd31f7b8c6f85e8c39fbbb4, and canonical Clippy artifact 17325911443 has SHA-256 674deea1fa9655cd08b34daeac736e23aa8ae433ca67952d2658066638696bb8. The kit's original pinned-nightly and stable smoke artifacts are 17325966991 and 17325059401, with previously recorded identities. The final archival transfer and integrity report including these new canonical runs is a separate subsequent gate.
+
+This is working **native-tool interoperability**, not a third-party adoption study or economic impact evaluation. The independent Kani/Clippy native parser verifies the recorded native result, not a proof of Rust compiler or verifier soundness. A one-page current project entry point is [NOW](NOW.md).
+
 ## P10 closure — native-output verification and permanent CI (19 December 2026)
 
 **Two different existing Rust tools share one compatibility contract.** Clippy's reusable adapter now runs any selected Clippy lint on a caller-supplied Cargo manifest, with per-package source-location de-duplication, actual two-version compiler identity verification and a deliberate native-source regression. Kani builds stock, pinned upstream verifier sources and runs seven actual proof harnesses per compiler, including one deliberately refuted proof.
