@@ -197,22 +197,46 @@ def audit_zip(data: bytes, *, profile: str, checksum: str, kani: str, rust: str)
     }
 
 
-def main() -> None:
+def original_archives_from_manifest() -> list[bytes]:
+    """Resolve and verify canonical Git-backed source provenance."""
     manifest = json.loads((ROOT / "evidence/manifest.json").read_text())
     known = {
         a["id"]: a for record in manifest["runs"] for a in record.get("artifacts", [])
         if a["state"] == "archived"
     }
-    outcomes = []
-    for profile, artifact_id, checksum, kani, rust in ARTIFACTS:
+    sources = []
+    for profile, artifact_id, checksum, _, _ in ARTIFACTS:
         record = known.get(artifact_id)
         if record is None or record.get("sha256") != checksum:
             raise ValueError(f"{profile}: missing archive provenance")
         path = ROOT / "evidence" / record["path"]
         if path.name != f"github-actions-artifact-{artifact_id}.zip":
             raise ValueError(f"{profile}: unexpected original artifact name")
-        outcomes.append(audit_zip(path.read_bytes(), profile=profile,
-                                  checksum=checksum, kani=kani, rust=rust))
+        sources.append(path.read_bytes())
+    return sources
+
+
+def main() -> None:
+    """Accept archived originals or two direct, unmodified GitHub artifact ZIPs.
+
+    In direct mode, source-provenance checks rely on the fixed artifact IDs
+    retrieved by the CI workflow, and cryptographic original ZIP hashes.
+    In archive mode they also require the committed Git inventory manifest.
+    """
+    if len(sys.argv) == 1:
+        sources = original_archives_from_manifest()
+        provenance = "git-backed original archive"
+    elif len(sys.argv) == 3:
+        sources = [Path(p).read_bytes() for p in sys.argv[1:]]
+        provenance = "direct pinned GitHub Actions artifact download"
+    else:
+        raise SystemExit("usage: p9_typed_replay.py [NOV_ORIGINAL_ZIP DEC_ORIGINAL_ZIP]")
+    outcomes = [
+        audit_zip(source, profile=profile, checksum=checksum, kani=kani, rust=rust)
+        for source, (profile, _, checksum, kani, rust) in zip(
+            sources, ARTIFACTS, strict=True
+        )
+    ]
     bins = [row["compiler_binary_sha256"] for entry in outcomes for row in entry["arms"]]
     if len(set(bins)) != 4:
         raise ValueError("all four source/compiler executable identities must differ")
@@ -221,6 +245,7 @@ def main() -> None:
         "reverified_harness_outcomes": sum(v["checked_harness_outcomes"] for v in outcomes),
         "successfully_verified_proofs": sum(v["positive_proofs"] for v in outcomes),
         "expected_failed_proofs": sum(v["intentionally_refuted_proofs"] for v in outcomes),
+        "provenance_mode": provenance,
         "profile_evidence": outcomes,
         "scope": "independent original-ZIP replay, no fresh Kani execution or soundness proof",
     }
