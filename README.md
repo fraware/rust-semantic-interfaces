@@ -75,3 +75,8 @@ See [Responsibility model](docs/RESPONSIBILITY_MODEL.md) for historical traversa
 See [Restricted consumers](docs/RESTRICTED_CONSUMERS.md) for executable public local algorithms, placement sensitivity and prospective protocol.
 
 See [Inline-constant information](docs/INLINE_CONST_SEMANTICS.md) for the full classifier and independent typed API prototype.
+
+
+### P5 causal verification (19 December 2026)
+
+[Runtime-causal Kani helper verification](docs/P5_CAUSAL_EXPOSURE.md) passed [CI 50500916508](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50500916508). Six real Kani proof harnesses passed while the instrumented Kani compiler recorded 37 legacy and 37 stable trait lookup helper invocations. Two independently poisoned helper variants each triggered the expected source-targeted failure in two selected trait-method harnesses. These are execution and fault sensitivity observations, not an all-program correctness proof. The internal project owns technical acceptance under [the internal acceptance protocol](docs/INTERNAL_ACCEPTANCE.md).

@@ -24,7 +24,7 @@ The same investigator or AI model producing a system and its tests is **not inde
 - P1: exact two-site in-tree Kani source refactor; 18 existing resolver unit tests per original/modified arm passed.
 - P2/P4: ten actual positive Kani/CBMC harnesses and one deliberately failing control per source arm under November and proposed December compilers. Verification outcomes reproduced, but **execution of both modified helper functions is an additional P5 causal gate**.
 - P3: four-arm 18-unit-test comparison across historic and proposed compiler pins, not proof of avoided developer maintenance work.
-- P5: dynamic per-helper call logging and distinct fault injection are the next causal endpoint. No result or acceptance implied before its CI run finishes.
+- P5: dynamic per-helper call logs and distinct injected faults passed the predeclared CI execution on pinned Kani, including 37 calls per helper and two separate fault arms across two fixed bar-method tests. The original ZIP must still be independently rechecked before accepting artifact-level fidelity. External peer review is not claimed.
 - An independent raw-ZIP verifier, separate from the original P2/P4 checker, is maintained under evidence/trait_e2e_audit.py, with mutation controls.
 
 **Private internal acceptance is a project decision and not an upstream Rust/Kani acceptance.** Rust contribution rules and reviewer agreements apply when deciding to make a public contribution; no generated public messages or patches will be submitted automatically. Our internal validation can finish while upstream submission is deliberately deferred.

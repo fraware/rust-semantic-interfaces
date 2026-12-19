@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 110,
+  "snapshot_count": 111,
   "runs": [
     {
       "id": 49208095400,
@@ -880,6 +880,14 @@
       "name": "Private proposed Kani end-to-end trait lookup",
       "head_sha": "90aa287f968135605f06e7ac5bc9f55fe0e07450",
       "head_branch": "review/kani-e2e-proposed-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50500916508,
+      "name": "Private P5 Kani trait lookup causal exposure",
+      "head_sha": "bc9aa83e0847ce97f7db1afb96699e2a46b23d4a",
+      "head_branch": "review/p5-resolver-causal-coverage",
       "status": "completed",
       "conclusion": "success"
     }
