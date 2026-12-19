@@ -1,0 +1,39 @@
+# P2 — real Kani verifier semantics across an existing public trait lookup
+
+**Private preregistration, 19 December 2026.** This is an independently motivated regression family from the pinned Kani source. The chosen individual cases and assertions were frozen before first execution. Research scope: retain task correctness during the two-site trait member lookup refactor with no compiler provider change. This is not a prospective compiler upgrade experiment, proof of general equivalence or human adoption.
+
+## Exact inputs and matched arms
+
+Kani upstream commit: 9bf41c80c4f6aa222b437f0bcf80d15c632b2867. Original resolver Git blob: f596a18456566af93a404c4fd57d439c5d759a06. Modified resolver produced by pinned trait-lookup/patch_kani.py (P1): 0595450771393c20568f541505342c825f58dd98. Rust nightly-2026-11-23 commit 137d1d49458b73b7b85d2c1599d8730886d65e47. CBMC 6.11.0 from pinned Kani kani-dependencies. Install all original Kani rust-toolchain.toml components. Other Kani compiler and library code, lockfile, standard library and proof tests are not modified.
+
+Arms:
+- A: unmodified compiler built by Kani's own build-dev command, original pinned source.
+- B: same checkout, isolated exact resolver source refactor (two helper functions), rebuilt by Kani's own build-dev; compare compiler executable digest and preserve build logs. Both use the same test and toolchain input.
+- No new Rust compiler accessor or contract. The original 23-line experimental retained-const patch is absent from both arms.
+
+This same-checkout sequential design controls most toolchain variation, but build-cache interactions and nondeterminism remain possible. A third fresh reversed-order replication or a human independent reproduction would strengthen the conclusion. Same compiler build success alone is not accepted.
+
+## Frozen primary tests
+
+The full manifest and original source SHA objects are in trait-lookup/e2e_cases.py. Every test is a real pre-existing regression in the pinned Kani repository:
+
+- tests/kani/Stubbing/stub_trait_method.rs (source blob 83f4f74c...): three individual proof harnesses, disambiguating identical method names from different traits.
+- tests/kani/Stubbing/stub_trait_supertrait.rs (3793e0ad...): two individual harnesses, verifying supertrait and subtrait stubs.
+- tests/kani/Stubbing/stub_generic_trait_function.rs (1a817f3d...): one individual generic trait method stub harness.
+- tests/kani/FunctionContracts/generic_trait_method.rs (7d5bc322...): four harnesses covering trait contracts, unqualified/qualified default generic arguments and verified stubs.
+
+**Ten pre-selected positive harnesses per arm**. Each is invoked individually through the actual Kani driver with flags from its original test comments, with the CBMC backend active. To accept a positive result, demand exit code 0, the exact selected harness, an actual individual proof check with SUCCESS status, and a final SUCCESSFUL verification verdict.
+
+**One disclosed negative control per arm:** an exact single-string mutation of the first pinned upstream stub regression, changing the expected stub return from 1 to 999 in its first proof harness. The original test file is preserved. Require a nonzero exit, an individual property FAILURE, and an overall FAILED verdict. This tests that the harness result checker detects an actual refutation. It is not a pre-existing upstream regression and should never be labeled as one.
+
+## Failure and reporting rules
+
+Pin-check all input Git objects before compiling and before running; reject source drift and duplicates. Preserve binary digests, exact commands, per-harness stdout/exit codes, all failed attempts, and artifact digests. Cross-arm equality means matching selected harness names, input hashes, statuses and nontrivial final verdicts for all eleven cases. Never compare logs byte-for-byte as a substitute for semantic outcomes. Do not equate an expected-failure exit code with a correctly detected counterexample; demand explicit property evidence.
+
+Compile/link failure, missing CBMC, unsupported Kani flag, source mismatch, unverifiable selected harness, vacuous verification, timeout or unknown outcome fails the corresponding gate and is reported as an error. No silent corpus change or success-only subset.
+
+## Exit and limits
+
+A passing run establishes selected real Kani+CBMC end-to-end equivalence across two source arms in a single pinned toolchain for ten upstream positive harnesses and one deliberate negative control. It does not establish Kani verifier soundness, complete Rust path-resolution semantics, adoption, compatibility across future Rust revisions, or maintenance savings. A failing run must be diagnosed against its own source and stage; it does not automatically implicate the public name interface.
+
+Independent human review and the real Kani/rustc_public owner acceptance gates remain open. No upstream or public action from this AI-assisted private research branch.
