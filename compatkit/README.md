@@ -64,6 +64,11 @@ Create a manifest in the consumer's working directory:
     }
   ],
   "build": ["cargo", "build", "--locked"],
+  "inputs": [
+    {"path": "Cargo.toml"},
+    {"path": "Cargo.lock"},
+    {"path": "src/main.rs"}
+  ],
   "timeout_seconds": 180,
   "cases": [
     {
@@ -90,8 +95,16 @@ from the manifest's directory; they are argument arrays, **never shell strings**
 python3 -m compatkit check ./compatibility.json --out ./compat-results-001
 ```
 
+Declare every source file whose bytes influence the analysis under `inputs`.
+The runner records their exact SHA-256 values and rejects changes during
+execution. An input may additionally specify `"sha256": "<64 lowercase hex
+characters>"` to enforce a prior content pin. All paths are relative to the
+manifest directory, must exist before execution, and cannot escape it. This
+inventory is only as complete as the files the user declares; toolchain
+dependencies and external build inputs still need separate control.
+
 Files written: `report.json`, `report.md`, and raw stdout/stderr logs for
-each compiler probe, build, and case. Reports retain the exact plan SHA-256,
+each compiler probe, build, and case. Reports retain the exact plan SHA-256, declared source SHA-256 digests,
 compiler commit fingerprints, command arrays, exit codes, stdout/stderr hashes,
 semantic decisions and explicit unsupported keys. Use a **fresh output path**
 for every run. Do not execute untrusted manifests or publish raw logs containing
@@ -126,7 +139,8 @@ upstream Rust compatibility guarantee.
 - Compiler version fingerprint and optional exact SHA pin, build and test
   execution under selected `RUSTUP_TOOLCHAIN` values.
 - Bounded child execution with process-group termination on POSIX, original
-  disk-backed output retention and SHA-256 evidence.
+  disk-backed output retention, compiler identity checks and declared-input
+  SHA-256 provenance, including explicit source-drift rejection.
 - One named decision case is independently asserted against the same expected
   result across selected toolchains. Decision value types are compared as
   canonical JSON, so `true` is never mistaken for `1`. Floats are
