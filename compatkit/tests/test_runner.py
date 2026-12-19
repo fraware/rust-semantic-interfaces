@@ -49,6 +49,10 @@ elif mode == "booleq":
 elif mode == "noisy":
     print("X" * (1024 * 1024 + 10))
     sys.exit(0)
+elif mode == "mutate":
+    from pathlib import Path
+    Path("pinned-source.txt").write_text("different", encoding="utf-8")
+    value = 1
 print(json.dumps({"schema_version": 1, "decisions": {"value": value},
                   "unsupported": []}))
 '''
@@ -88,6 +92,7 @@ class RunnerTests(unittest.TestCase):
                 {"id": "after", "toolchain": "tc-b"},
             ],
             "timeout_seconds": timeout,
+            "inputs": [{"path": "consumer.py"}],
             "cases": [{
                 "id": "decision",
                 "argv": [sys.executable, "consumer.py", mode],
@@ -182,6 +187,30 @@ class RunnerTests(unittest.TestCase):
     def test_unbounded_stdout_rejected_instead_of_truncated_to_success(self):
         report, _ = self.execute("noisy")
         self.assertEqual(report["counts"], {"protocol_error": 2})
+
+    def test_unexpected_mutation_of_declared_source_invalidates_run(self):
+        pinned = self.folder / "pinned-source.txt"
+        pinned.write_text("original", encoding="utf-8")
+        plan = self.plan("mutate")
+        body = json.loads(plan.manifest.read_text())
+        body["inputs"].append({"path": "pinned-source.txt"})
+        plan.manifest.write_text(json.dumps(body), encoding="utf-8")
+        report = run(read_plan(plan.manifest), self.folder / "changed-inputs")
+        self.assertEqual(report["status"], "fail")
+        self.assertEqual(report["variants"][0]["status"], "input_changed")
+        self.assertEqual(report["variants"][0]["changed_inputs"], ["pinned-source.txt"])
+        self.assertEqual(report["variants"][1]["cases"][0]["blocked_by"], "input_changed")
+
+    def test_wrong_pinned_input_digest_fails_before_execution(self):
+        plan = self.plan()
+        body = json.loads(plan.manifest.read_text())
+        body["inputs"][0]["sha256"] = "0" * 64
+        plan.manifest.write_text(json.dumps(body), encoding="utf-8")
+        output = self.folder / "invalid-input-hash"
+        from compatkit.schema import ContractError
+        with self.assertRaises(ContractError):
+            run(read_plan(plan.manifest), output)
+        self.assertFalse(output.exists())
 
     def test_output_path_must_be_fresh(self):
         plan = self.plan()
