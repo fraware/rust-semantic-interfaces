@@ -10,3 +10,26 @@ From the repository root:
     python3 -m compatkit verify /tmp/compat-clippy-pilot
 
 The adapter records the original Cargo JSON diagnostic output on stderr, then emits one versioned compatibility decision record. Malformed JSON, missing build completion and unexpected compiler errors are rejected. This is a genuine external-tool executable integration, yet the fixtures are designed by our project and are NOT evidence of external maintainer adoption or savings. Clippy code and the compiler are unchanged.
+
+## Reuse against your own Cargo project
+
+The adapter now accepts any existing Cargo manifest path and selected Clippy
+lint code (for example clippy::len_zero). To use it as an actual downstream
+consumer in a Compatibility Kit manifest, supply an argv entry such as:
+
+    ["python3", "probe.py", "/absolute/path/to/your/Cargo.toml", "clippy::len_zero"]
+
+Its resulting semantic keys are clippy::len_zero.present and
+clippy::len_zero.count. Specify the expected values in the kit manifest.
+Declare every relevant Cargo source and configuration file in the kit's
+inputs inventory; unlisted source dependencies are not automatically pinned.
+
+The adapter counts **distinct original source locations per Cargo package**.
+Cargo --all-targets may emit the same lint several times as separate library
+and test compilations; those duplicate events do not represent multiple
+source findings. Distinct locations and distinct packages remain distinct.
+Every native diagnostic is still preserved in the process evidence log.
+
+The adapter uses Cargo's offline mode and a fresh build directory per run,
+so dependencies must already be locally available. It does not supply an
+independent semantic oracle or establish lint suitability for your codebase.
