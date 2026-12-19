@@ -43,7 +43,7 @@ fn analyze(tcx: TyCtxt<'_>) -> ControlFlow<()> {
             locals_found[2] = true; "local"
         } else if path.ends_with("::Parametric") && path.contains("trait_fixture") {
             locals_found[3] = true; "local"
-        } else if path.ends_with("::Iterator") && path.starts_with("core::") {
+        } else if path.ends_with("::Iterator") && trait_def.krate().name == "core" {
             external += 1; "external"
         } else {
             continue;
@@ -98,6 +98,7 @@ fn analyze(tcx: TyCtxt<'_>) -> ControlFlow<()> {
         );
     }
 
+    println!("CORE_CRATES\t{}", rustc_public::find_crates("core").len());
     println!(
         "SUMMARY\t{traits}\t{external}\t{comparisons}\t{divergent}\t{ambiguities}\t{found}\t{missing}\t{synthetic}"
     );
