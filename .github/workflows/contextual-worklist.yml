@@ -1,0 +1,65 @@
+name: C1 contextual current worklist equivalence and conservative fallback
+on:
+  push:
+    branches: ['review/c1-contextual-worklist']
+    paths: ['contextual-worklist/**', '.github/workflows/contextual-worklist.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  owner-coverage:
+    strategy:
+      fail-fast: false
+      matrix:
+        nightly: [nightly-2026-11-23, nightly-2026-12-14]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve and record compiler
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+        run: |
+          mkdir -p evidence-contextual-worklist
+          git rev-parse HEAD > evidence-contextual-worklist/revision.txt
+          rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-contextual-worklist/install.log
+          compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
+          "$compiler" -vV | tee evidence-contextual-worklist/compiler.txt
+          pin="$(sed -n 's/^commit-hash: //p' evidence-contextual-worklist/compiler.txt)"
+          [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+          if [ "$TOOLCHAIN" = nightly-2026-12-14 ]; then
+            test "$pin" = a27f10be2667d9e20097e243fd5e9c25c6b5c7fe
+          else
+            test "$pin" = 137d1d49458b73b7b85d2c1599d8730886d65e47
+          fi
+          sysroot="$("$compiler" --print sysroot)"
+          echo "COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "COMPILER_PIN=$pin" >> "$GITHUB_ENV"
+          echo "SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Build standalone candidate and replay locked workloads
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+        run: python3 -m unittest discover -s contextual-worklist -p 'test_*.py' -v
+          bash contextual-worklist/build.sh 2>&1 | tee evidence-contextual-worklist/build.log
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: contextual-worklist-${{ matrix.nightly }}
+          path: |
+            evidence-contextual-worklist/*.txt
+            evidence-contextual-worklist/*.log
+            evidence-contextual-worklist/*.tsv
+            evidence-contextual-worklist/*.patch
+            evidence-contextual-worklist/*.json
+            evidence-contextual-worklist/*.stderr
+            evidence-contextual-worklist/Cargo.lock
+            evidence-contextual-worklist/Cargo.toml
+            evidence-contextual-worklist/extracted/*.rs
+          if-no-files-found: error
+          retention-days: 30
