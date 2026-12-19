@@ -36,3 +36,6 @@ Stop/revise criteria: wrong selected item, failed expected negative control, abs
 
 
 **P6 gate:** Not accepted as a verifier-parity result. The preregistered challenge failed in stock Kani before any modified arm, on both pinned toolchains. Accept the negative baseline *observation*, with the original diagnostics and source identity, as evidence motivating a separate root-cause study; do not claim a positive P6 compiler equivalence result. Internal acceptance is a test-specific decision, not a requirement for positive outcomes or outside sign-off.
+
+
+**P7 internal diagnosis:** Accepted as narrowly explanatory of P6 on two pinned compiler revisions: direct original Kani source trace shows requested raw spelling r#async and actual associated-item path/symbol async, followed by the expected missing-item error. The source probe is diagnostic only; its CI pass does not imply a functioning raw-identifier stub. **P8 is a new, nonblind repair evaluation and must pass its own real proof and negative controls.** All source and outcome judgments remain project-owned and explicitly distinguish unknown semantic coverage and public upstream contribution policy.
