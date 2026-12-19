@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
+from .audit import EvidenceError, verify_evidence
 from .runner import run
 from .schema import ContractError, read_plan
 
@@ -20,7 +22,19 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("manifest", type=Path)
     check.add_argument("--out", type=Path, required=True,
                        help="new directory for machine/human reports and original raw logs")
+    verify = commands.add_parser(
+        "verify", help="independently reparse an existing report's original logs"
+    )
+    verify.add_argument("report_dir", type=Path)
     args = parser.parse_args(argv)
+    if args.action == "verify":
+        try:
+            result = verify_evidence(args.report_dir)
+        except (ContractError, EvidenceError, OSError, ValueError, KeyError) as exc:
+            print(f"compatibility kit: evidence rejected: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
     try:
         plan = read_plan(args.manifest)
         report = run(plan, args.out)
