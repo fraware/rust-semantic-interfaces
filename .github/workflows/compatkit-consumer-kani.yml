@@ -8,6 +8,8 @@ on:
       - 'integrations/kani/**'
       - '.github/workflows/compatkit-consumer-kani.yml'
       - 'compatkit/**'
+      - 'integrations/native_audit.py'
+      - 'integrations/tests/**'
   workflow_dispatch:
 
 permissions:
@@ -46,6 +48,8 @@ jobs:
           fi
           python3 -m compatkit verify kani-compat-evidence \
             | tee kani-compat-evidence/independent-replay.json
+          python3 integrations/native_audit.py kani kani-compat-evidence \
+            | tee kani-compat-evidence/native-replay.json
           python3 - <<'PY'
           import json
           from pathlib import Path
