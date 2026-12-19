@@ -13,18 +13,18 @@ manifests and consumer programs.
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python3 -m compatkit check compatkit/examples/smoke.json --out /tmp/compat-smoke-001
 cat /tmp/compat-smoke-001/report.md
-\`\`\`
+```
 
 The example compiles and executes a real Rust program. It uses two deliberately
 identical *stable* toolchain selections to validate the runner only. The report
 calls out both that the channel is mutable and that this is **not** evidence
 of evolution across compiler revisions.
 
-Optionally, \`python3 -m pip install .\` installs
-\`rust-semantic-compat\` as a command. No runtime Python dependencies beyond
+Optionally, `python3 -m pip install .` installs
+`rust-semantic-compat` as a command. No runtime Python dependencies beyond
 the standard library. The package does not install Rust.
 
 ## Integrate an existing Rust analysis
@@ -33,21 +33,21 @@ The external consumer stays in control of its compiler API use and semantics.
 Implement one executable command per test. Commands must write **exactly one**
 UTF-8 JSON object to stdout:
 
-\`\`\`json
+```json
 {
   "schema_version": 1,
   "decisions": {"trait-impl-target": "my_crate::Alpha::call"},
   "unsupported": []
 }
-\`\`\`
+```
 
 Write diagnostics to stderr. If a necessary semantic fact is unavailable, emit
-its key in \`unsupported\` and omit that key from \`decisions\`. The kit reports
+its key in `unsupported` and omit that key from `decisions`. The kit reports
 a **coverage_gap** and exits nonzero; it never invents a fallback decision.
 
 Create a manifest in the consumer's working directory:
 
-\`\`\`json
+```json
 {
   "schema_version": 1,
   "project": "my-rust-analysis",
@@ -75,22 +75,22 @@ Create a manifest in the consumer's working directory:
     }
   ]
 }
-\`\`\`
+```
 
 The commands above are *illustrative*, not a claim that a supplied third-party
 consumer exists or runs on those two nightlies. Each variant sets
-\`RUSTUP_TOOLCHAIN\` for rustup-dispatched \`rustc\` and \`cargo\`.
+`RUSTUP_TOOLCHAIN` for rustup-dispatched `rustc` and `cargo`.
 Install the appropriate Rust toolchains and components using rustup first.
-An exact \`rustc_commit\` enforces compiler identity. Omitting it is allowed
-for exploration and is explicitly reported as **unpinned**. A \`build\` command
+An exact `rustc_commit` enforces compiler identity. Omitting it is allowed
+for exploration and is explicitly reported as **unpinned**. A `build` command
 is optional and runs once per variant before cases execute. All commands run
 from the manifest's directory; they are argument arrays, **never shell strings**.
 
-\`\`\`bash
+```bash
 python3 -m compatkit check ./compatibility.json --out ./compat-results-001
-\`\`\`
+```
 
-Files written: \`report.json\`, \`report.md\`, and raw stdout/stderr logs for
+Files written: `report.json`, `report.md`, and raw stdout/stderr logs for
 each compiler probe, build, and case. Reports retain the exact plan SHA-256,
 compiler commit fingerprints, command arrays, exit codes, stdout/stderr hashes,
 semantic decisions and explicit unsupported keys. Use a **fresh output path**
@@ -101,14 +101,14 @@ private source, file paths, tokens, or proprietary data.
 
 | Result | Meaning |
 |---|---|
-| \`pass\` | Exact typed JSON decision keys and values match the declared oracle |
-| \`semantic_regression\` | Successful consumer execution produced incorrect/missing/extra decisions |
-| \`coverage_gap\` | Consumer explicitly reported unsupported semantic decisions |
-| \`protocol_error\` | Consumer did not emit one valid, exact v1 JSON object |
-| \`execution_failure\` / \`timeout\` | Consumer failed or exceeded its time budget |
-| \`build_failure\` | Build failed; cases are marked blocked, not counted as passed/failed proofs |
-| \`toolchain_unavailable\` / \`toolchain_mismatch\` | Compiler probe failed or had a different pinned commit |
-| \`same_observed\`, \`different_observed\`, \`inconclusive\` | Cross-variant observation only; **never** a proof of correctness |
+| `pass` | Exact typed JSON decision keys and values match the declared oracle |
+| `semantic_regression` | Successful consumer execution produced incorrect/missing/extra decisions |
+| `coverage_gap` | Consumer explicitly reported unsupported semantic decisions |
+| `protocol_error` | Consumer did not emit one valid, exact v1 JSON object |
+| `execution_failure` / `timeout` | Consumer failed or exceeded its time budget |
+| `build_failure` | Build failed; cases are marked blocked, not counted as passed/failed proofs |
+| `toolchain_unavailable` / `toolchain_mismatch` | Compiler probe failed or had a different pinned commit |
+| `same_observed`, `different_observed`, `inconclusive` | Cross-variant observation only; **never** a proof of correctness |
 
 Exit 0: every registered case passed its oracle on every variant. Exit 1:
 some case or variant failed/was blocked. Exit 2: invalid manifest,
@@ -124,12 +124,12 @@ upstream Rust compatibility guarantee.
 - Fully local Python 3.11+ CLI with strict versioned manifest and consumer
   contract; no hosted server, database, or external service.
 - Compiler version fingerprint and optional exact SHA pin, build and test
-  execution under selected \`RUSTUP_TOOLCHAIN\` values.
+  execution under selected `RUSTUP_TOOLCHAIN` values.
 - Bounded child execution with process-group termination on POSIX, original
   disk-backed output retention and SHA-256 evidence.
 - One named decision case is independently asserted against the same expected
   result across selected toolchains. Decision value types are compared as
-  canonical JSON, so \`true\` is never mistaken for \`1\`. Floats are
+  canonical JSON, so `true` is never mistaken for `1`. Floats are
   intentionally unsupported to avoid unwarranted numerical equality claims.
 - The smoke example validates the mechanism, **not independent downstream
   adoption**. The next research milestone is integration against a real
