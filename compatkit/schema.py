@@ -177,7 +177,7 @@ def read_plan(path: Path) -> Plan:
     for entry in raw_inputs:
         obj = _object(entry, {"path", "sha256"}, {"path"}, "input")
         name = obj["path"]
-        if (not isinstance(name, str) or not name or "\\x00" in name
+        if (not isinstance(name, str) or not name or "\x00" in name
                 or "\\\\" in name or len(name) > 1024):
             raise ContractError("input.path must be a nonempty relative POSIX file path")
         item_path = Path(name)
