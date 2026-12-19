@@ -1,7 +1,9 @@
 """Adversarial controls for the real Cargo Clippy JSON diagnostic adapter."""
 import json
+from pathlib import Path
+import tempfile
 import unittest
-from integrations.clippy.probe import extract_diagnostics, LINT
+from integrations.clippy.probe import extract_diagnostics, LINT, _arguments
 
 
 def event(reason, **extra):
@@ -32,6 +34,22 @@ def stream(*codes, columns=None, packages=None):
 
 
 class ClippyAdapterTests(unittest.TestCase):
+    def test_reusable_selector_accepts_existing_cargo_manifest(self):
+        with tempfile.TemporaryDirectory() as working:
+            root = Path(working)
+            file = root / "Cargo.toml"
+            file.write_text("[package]\\nname = \\"example\\"\\nversion = \\"0.1.0\\"\\n")
+            resolved, lint = _arguments(["Cargo.toml", "clippy::len_zero"], root)
+            self.assertEqual(resolved, file.resolve())
+            self.assertEqual(lint, LINT)
+
+    def test_reusable_selector_rejects_non_cargo_file(self):
+        with tempfile.TemporaryDirectory() as working:
+            root = Path(working)
+            (root / "fake.txt").write_text("wrong")
+            with self.assertRaises(ValueError):
+                _arguments(["fake.txt", "clippy::len_zero"], root)
+
     def test_real_native_positive_shape(self):
         hit, count, count_all = extract_diagnostics(stream(LINT))
         self.assertEqual((hit, count, count_all), (True, 1, 1))
