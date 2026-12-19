@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 97,
+  "snapshot_count": 105,
   "runs": [
     {
       "id": 49208095400,
@@ -778,6 +778,70 @@
       "head_branch": "review/evolution-upgrade-5344",
       "status": "completed",
       "conclusion": "success"
+    },
+    {
+      "id": 50478842945,
+      "name": "Private stock public trait lookup",
+      "head_sha": "9f2a24a1478f22a4bc86093e7a186348ce4c1a11",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50478910160,
+      "name": "Private stock public trait lookup",
+      "head_sha": "14610dde6a3d4720eb3de8d4dddd154ed624b8d3",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50479010178,
+      "name": "Private stock public trait lookup",
+      "head_sha": "7cd0c14343098c97c99ed9d597a90d9d854306c4",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50479021431,
+      "name": "Private stock public trait lookup",
+      "head_sha": "8fe0cd57ba2f96296eaede1f7eaeaf84e517fb68",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50479024740,
+      "name": "Private stock public trait lookup",
+      "head_sha": "c1d0eb21670dbb3313e6ba6922a97d7f877e5089",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50479145505,
+      "name": "Private stock public trait lookup",
+      "head_sha": "c79b70ae37b397ae21389a40221fda4d537d1e3e",
+      "head_branch": "review/public-trait-lookup",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50479710304,
+      "name": "Private pinned Kani trait resolver migration",
+      "head_sha": "437b935e037704e541ade992f2ec36e7f25b64c9",
+      "head_branch": "review/kani-trait-lookup-integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50479856976,
+      "name": "Private pinned Kani trait resolver migration",
+      "head_sha": "2192c20953cb2d068630e67744793c4ed82dae50",
+      "head_branch": "review/kani-trait-lookup-integration",
+      "status": "in_progress",
+      "conclusion": null
     }
   ]
 }
