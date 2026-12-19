@@ -14,7 +14,10 @@ import subprocess
 import sys
 import tempfile
 
-from build import KANI, build_env, text
+if __package__:
+    from .build import KANI, build_env, text
+else:
+    from build import KANI, build_env, text
 
 CASES = {
     "same_trait_foo": ("tests/kani/Stubbing/stub_trait_method.rs",
