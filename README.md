@@ -51,3 +51,5 @@ All work is private AI-assisted research. No merge to main, public contribution,
 See [Responsibility model](docs/RESPONSIBILITY_MODEL.md) for historical traversal, same-owner contextual decisions and bounded placement.
 
 See [Restricted consumers](docs/RESTRICTED_CONSUMERS.md) for executable public local algorithms, placement sensitivity and prospective protocol.
+
+See [Inline-constant information](docs/INLINE_CONST_SEMANTICS.md) for the full classifier and independent typed API prototype.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "as_of": "2026-12-17",
-  "snapshot_count": 85,
+  "as_of": "2026-12-19",
+  "snapshot_count": 91,
   "runs": [
     {
       "id": 49208095400,
@@ -680,6 +680,54 @@
       "name": "C1 public-algorithm placement sensitivity",
       "head_sha": "b6dbb14bff8985962ce9be1b58621359b6583b4a",
       "head_branch": "review/c1-placement-sensitivity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50463301448,
+      "name": "C1 contextual current worklist equivalence and conservative fallback",
+      "head_sha": "b77c26fd6976ca4f3de5b2b6380d4716a236505f",
+      "head_branch": "review/c1-contextual-worklist",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50463454036,
+      "name": "C1 contextual current worklist equivalence and conservative fallback",
+      "head_sha": "191d671628ad8f7fb4acc82a067844c2adde7b6c",
+      "head_branch": "review/c1-contextual-worklist",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50463671137,
+      "name": "C1 experimental typed inline kind public boundary",
+      "head_sha": "4b67631b30e6c87b8d17a8a10de01294b705dae5",
+      "head_branch": "review/c1-inline-kind-prototype",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50463808692,
+      "name": "C1 experimental typed inline kind public boundary",
+      "head_sha": "bd9fb1c7f63ef714e33de2f4c2b55b7d01ec6c3f",
+      "head_branch": "review/c1-inline-kind-prototype",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50463842847,
+      "name": "C1 experimental typed inline kind public boundary",
+      "head_sha": "6e905e401d30ca1044e2f98aa8d1a31ebe8db5a1",
+      "head_branch": "review/c1-inline-kind-prototype",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50464011554,
+      "name": "C1 inline kind immutable evidence replay",
+      "head_sha": "dcaaf2420f80aff52d7e7ebbd2aabdc17bf8ab97",
+      "head_branch": "review/c1-inline-kind-replay",
       "status": "completed",
       "conclusion": "success"
     }
