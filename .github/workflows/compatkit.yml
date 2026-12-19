@@ -1,0 +1,78 @@
+name: Private semantic compatibility kit acceptance
+
+on:
+  push:
+    branches:
+      - review/compatibility-kit-mvp
+    paths:
+      - 'compatkit/**'
+      - 'pyproject.toml'
+      - '.github/workflows/compatkit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate Python implementation syntax
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m compileall -q compatkit
+      - name: Execute strict contract, semantic outcome and fault-path tests
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s compatkit/tests -p 'test_*.py' -v
+
+  real-rustc-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: runner-tests
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare real stable Rust compiler
+        run: |
+          set -euo pipefail
+          rustup toolchain install stable --profile minimal --no-self-update
+          RUSTUP_TOOLCHAIN=stable rustc -vV
+      - name: Execute real trait dispatch smoke fixture through kit
+        run: |
+          set -euo pipefail
+          python3 -m compatkit check compatkit/examples/smoke.json \
+            --out compatkit-smoke-evidence
+          cat compatkit-smoke-evidence/report.md
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("compatkit-smoke-evidence/report.json").read_text())
+          assert r["status"] == "pass"
+          assert r["counts"] == {"pass": 2}
+          assert len(r["variants"]) == 2
+          assert r["comparisons"][0]["comparison"] == "same_observed"
+          assert any("not cross-version evidence" in w for w in r["warnings"])
+          assert all(
+              v["cases"][0]["observed"] == {
+                  "Alpha::r#async": 11,
+                  "Beta::r#async": 23,
+                  "Alpha::café": 31,
+              } for v in r["variants"]
+          )
+          print("REAL_RUSTC_SMOKE", r["status"], r["counts"])
+          PY
+      - name: Preserve original compiler and consumer output evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compatibility-kit-v0-smoke
+          path: compatkit-smoke-evidence/
+          if-no-files-found: warn
+          retention-days: 30
