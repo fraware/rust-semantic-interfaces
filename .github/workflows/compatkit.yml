@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - review/compatibility-kit-mvp
+      - review/compatibility-kit-consumer-pilots
+      - review/project-reference
     paths:
       - 'compatkit/**'
       - 'pyproject.toml'

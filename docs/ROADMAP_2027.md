@@ -1,5 +1,20 @@
 # The Rust semantic interfaces program — execution strategy v2
 
+## P10 closure — native-output verification and permanent CI (19 December 2026)
+
+**Two different existing Rust tools share one compatibility contract.** Clippy's reusable adapter now runs any selected Clippy lint on a caller-supplied Cargo manifest, with per-package source-location de-duplication, actual two-version compiler identity verification and a deliberate native-source regression. Kani builds stock, pinned upstream verifier sources and runs seven actual proof harnesses per compiler, including one deliberately refuted proof.
+
+There are now two separate project-owned audit gates:
+- The compatibility-kit core verify command independently checks report consistency, source declaration, compiler identity and original consumer logs.
+- The [independent native replay module](../integrations/native_audit.py) separately reparses the original Cargo Clippy JSON or Kani+CBMC proof messages **instead of trusting either consumer adapter's JSON output**.
+
+[Clippy final native audit CI 50527487051](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527487051) passed four real semantic decisions, plus a controlled source mutation causing two correctly classified semantic regressions and two unchanged controls; both result bundles passed both auditors. [Kani final native audit CI 50527492746](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527492746) passed all 14 native Kani/CBMC decisions (12 genuine successful proofs, 2 intentionally refuted false assertions), with both auditors passing. [Independent native parser controls 50527522054](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527522054) passed 16 adversarial unit tests. Original artifacts: Clippy 17325552246 (ZIP SHA-256 76da7680964b831d2ce58a9e889f144fc7bd285ea2dc4266f7cb5c3dbc3fbb04) and Kani 17325563704 (SHA-256 a8724318fcf58b705b198e6376b0d534e931848b4e53b2c58a08947cb1584681). Git-backed archive transfer and integrity verification are separate gates.
+
+**Usability and research claim boundary:** This is the first evidence that the same kit supports native diagnostics and formal proof results across two Rust tooling projects. The work remains project-owned and source-case selected; neither upstream maintainer has adopted the kit. The adapters are 168 Clippy and 269 Kani physical lines, reflecting a meaningful integration cost. Actual human savings, false alarms on previously unseen source changes, reduced real-world maintenance coordination and general software correctness remain unproven.
+
+**New acceptance criterion for future work:** Do not call an adapter integration complete on report-JSON replay alone; where the native tool supplies its own result, register and independently check the original native result. [P10 complete evidence](COMPATIBILITY_KIT_P10_CONSUMERS.md). No public submission or main branch modification is authorized.
+
+
 ## P10: first two native analysis consumers (19 December 2026)
 
 The Compatibility Kit now has end-to-end integrations with **two real existing Rust tools**, not only a purpose-built runtime fixture. [Clippy](../integrations/clippy/README.md) runs its native Cargo JSON lints on two compiler pins and a deliberate source-change control; [stock Kani](../integrations/kani/README.md) builds its pinned upstream source and runs actual CBMC proofs, including a deliberately refuted assertion. The same kit manifest and evidence auditor support both.

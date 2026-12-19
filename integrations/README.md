@@ -22,3 +22,15 @@ See [P10 experimental scope and evidence](../docs/COMPATIBILITY_KIT_P10_CONSUMER
 - Kani final [CI 50525964334](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50525964334): 12 fail-closed native Kani parser tests and fourteen native proof decisions (twelve verified and two deliberately refuted) across two source/compiler pins; original evidence independently replayed. A separate earlier Kani run also passed.
 
 Both pilot adapters were written by us. Clippy's generic adapter is 168 physical lines, and the Kani-specific build and native verifier adapter scripts total 269 physical lines. These are source-size proxies, not measured integration time or net labor savings. Clippy's existing tooling already reports its native warnings; the additional demonstrated capability here is registered cross-toolchain semantic comparison and independently auditable decision evidence.
+
+
+## Independent native output checks
+
+Every completed native pilot report is checked by two separate procedures:
+first the core kit's verify command, then integrations/native_audit.py, which
+reconstructs actual Cargo lint source-site decisions or Kani property verdicts
+from native tool text. It never trusts the adapter's JSON outcome alone.
+The [native auditor controls](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527522054)
+passed 16 adversarial cases. Final [Clippy](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527487051)
+and [Kani](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527492746)
+native replay jobs both passed.

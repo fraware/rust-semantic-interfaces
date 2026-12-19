@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - review/compatibility-kit-consumer-pilots
+      - review/project-reference
     paths:
       - 'integrations/clippy/**'
       - '.github/workflows/compatkit-consumer-clippy.yml'
       - 'compatkit/**'
+      - 'integrations/native_audit.py'
+      - 'integrations/tests/**'
   workflow_dispatch:
 
 permissions:
@@ -46,6 +49,8 @@ jobs:
           fi
           python3 -m compatkit verify clippy-compat-evidence \
             | tee clippy-compat-evidence/independent-replay.json
+          python3 integrations/native_audit.py clippy clippy-compat-evidence \
+            | tee clippy-compat-evidence/native-replay.json
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -93,6 +98,8 @@ jobs:
           fi
           python3 -m compatkit verify clippy-mutant-evidence \
             | tee clippy-mutant-evidence/independent-replay.json
+          python3 integrations/native_audit.py clippy clippy-mutant-evidence \
+            | tee clippy-mutant-evidence/native-replay.json
           python3 - <<'PY'
           import json
           from pathlib import Path

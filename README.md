@@ -124,3 +124,8 @@ After the P6 stock compiler failures and P7 original source diagnosis, [P8](docs
 ### Final P9 evidence acceptance, 19 December
 
 The project-owned independent original-artifact verifier passed [direct raw audit 50505922712](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50505922712) and [Git-backed replay 50506073877](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50506073877) with all 68 real Kani proof outcomes and ten negative parser controls each. [Detailed acceptance record](docs/STATUS.md#p9-internal-evidence-acceptance--19-december-2026). The preferred typed-public trait-member observation adds **zero** Rust provider APIs. Earlier P6 baseline failure, P7 source diagnosis and post hoc P8 repair remain distinct archival evidence; no public Rust/Kani submission has been authorized.
+
+
+### Native-result cross-checks and reusable consumer workflows
+
+[Real Clippy CI 50527487051](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527487051) and [stock Kani CI 50527492746](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527492746) independently reparse both native analyzer/verifier output and the kit's output decisions. The separate [16-test native auditor 50527522054](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50527522054) passed. This is verified in-project interoperability, not external adoption or maintenance cost reduction. The private canonical reference now includes CI triggers for the kit, the native consumers and the native checker when their source changes. [P10 record](docs/COMPATIBILITY_KIT_P10_CONSUMERS.md).

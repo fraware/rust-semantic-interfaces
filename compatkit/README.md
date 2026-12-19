@@ -199,3 +199,16 @@ alone installs the core kit, not the integration fixtures or pinned Kani
 source. The Clippy adapter has a generic manifest+lint invocation; Kani's
 heavy example has a predefined pinned upstream harness corpus. Neither tool
 project has independently adopted this kit. See [P10 acceptance](../docs/COMPATIBILITY_KIT_P10_CONSUMERS.md).
+
+
+**Native-tool verification:** To independently inspect actual Clippy or Kani
+messages embedded in a completed native pilot bundle, run the second auditor
+from this repository's root:
+
+    python3 integrations/native_audit.py clippy OUT_CLIPPY
+    python3 integrations/native_audit.py kani OUT_KANI
+
+These commands supplement the core package's independently implemented
+report/log consistency check. They accept only the two registered P10 native
+tool formats and verify the source-case results; they are not general-purpose
+third-party tool plugins installed with the core Python wheel.
