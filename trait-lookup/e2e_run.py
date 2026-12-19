@@ -80,7 +80,7 @@ def execute(
     flags: tuple[str, ...], expect_success: bool, out: Path, source_hash: str,
 ) -> dict:
     argv = [
-        str(cli), str(fixture), "--harness", harness,
+        str(cli), str(fixture), "--harness", harness, "--exact",
         *flags, "--output-format=regular"
     ]
     try:
