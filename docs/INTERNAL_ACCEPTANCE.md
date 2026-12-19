@@ -1,0 +1,32 @@
+# Internal verification ownership and acceptance protocol
+
+**19 December 2026 — Active operating rule.** All independent technical checks and project-level acceptance decisions are conducted by us, the project research team. There is **no obligatory external reviewer gate to finish a private research experiment**. The project still distinguishes actual engineering reproducibility from independent organizational validation, external Rust/Kani adoption and upstream policy eligibility. Never use our own approval as evidence of third-party agreement.
+
+The research objective is the smallest semantically trustworthy public interface that supports independent tool innovation under compiler evolution, for the lowest additional common-system burden.
+
+## Acceptance types and evidence hierarchy
+
+A. **Source/provenance acceptance:** all upstream revisions, Git blobs, compiler toolchain identities, fixture source hashes, original CI artifacts and archive byte digests independently checked. The verifier must fail if expected inputs are missing or changed.
+
+B. **Behavioral acceptance:** a separately implemented, pinned oracle checks actual task behavior, including target identity and both positive and deliberately failing controls. No untested reachability inferred from a passing downstream verification result.
+
+C. **Causal acceptance:** where the claim is that changing a particular helper affects a proof task, the task must execute that helper (runtime evidence) and an explicitly targeted mutation must alter the behavior in the anticipated way. A source diff, rebuild, or successful proof does not by itself establish this.
+
+D. **Evolution acceptance:** matched stock and modified consumers across an actual version transition, with loss of coverage, new provider maintenance, required repair edits and testing costs recorded. Observed compatibility on a proposed upgrade does not equal savings on a landed upgrade.
+
+E. **Formal/research acceptance:** stated quantifiers, assumptions, TCB, counterexamples and exactly what Lean checked. Existing abstract theorems do not prove Rust implementation soundness or novelty.
+
+The same investigator or AI model producing a system and its tests is **not independent human review**. We use distinct implementations, deliberately separate parser/runner code, pinned original evidence, mutation testing, round-trip replay and reproducibility on a fresh machine to achieve *methodological independence*. The project owner determines whether those checks meet our internal standards. An independent third party has not endorsed the results.
+
+## Recorded acceptance statuses
+
+- P0: independent rlib with only public Rust API, narrow source-oracle matching; initial typed-name raw-identifier counterexample recorded.
+- P1: exact two-site in-tree Kani source refactor; 18 existing resolver unit tests per original/modified arm passed.
+- P2/P4: ten actual positive Kani/CBMC harnesses and one deliberately failing control per source arm under November and proposed December compilers. Verification outcomes reproduced, but **execution of both modified helper functions is an additional P5 causal gate**.
+- P3: four-arm 18-unit-test comparison across historic and proposed compiler pins, not proof of avoided developer maintenance work.
+- P5: dynamic per-helper call logging and distinct fault injection are the next causal endpoint. No result or acceptance implied before its CI run finishes.
+- An independent raw-ZIP verifier, separate from the original P2/P4 checker, is maintained under evidence/trait_e2e_audit.py, with mutation controls.
+
+**Private internal acceptance is a project decision and not an upstream Rust/Kani acceptance.** Rust contribution rules and reviewer agreements apply when deciding to make a public contribution; no generated public messages or patches will be submitted automatically. Our internal validation can finish while upstream submission is deliberately deferred.
+
+Stop/revise criteria: wrong selected item, failed expected negative control, absent causal traces, incorrect version provenance, unreproducible archive, hidden privileged operation, materially changed source, actual provider burden exceeding demonstrated benefit, or scientific claims that outrun their evidence. Failed or negative experiments must be inventoried and retained, not rewritten as passes.
