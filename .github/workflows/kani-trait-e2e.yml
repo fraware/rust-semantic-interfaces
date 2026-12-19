@@ -1,0 +1,46 @@
+name: Private pinned Kani trait resolution end-to-end
+on:
+  push:
+    branches: ['review/kani-trait-end-to-end']
+    paths:
+      - 'trait-lookup/e2e*'
+      - 'trait-lookup/test_e2e_compare.py'
+      - '.github/workflows/kani-trait-e2e.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  end-to-end:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate end-to-end result mutation controls
+        run: python3 -m unittest discover -s trait-lookup -p 'test_e2e_compare.py' -v
+      - name: Install original pinned Kani toolchain components
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-11-23 --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Run stock versus public lookup with real Kani and CBMC
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-11-23
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/e2e_build.sh 2>&1 | tee kani-trait-e2e-run.log
+      - name: Archive raw positive and negative outcomes, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kani-trait-e2e
+          path: |
+            kani-trait-e2e-run.log
+            evidence-kani-e2e/**
+          if-no-files-found: warn
+          retention-days: 30
