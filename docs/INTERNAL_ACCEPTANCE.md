@@ -42,3 +42,8 @@ Stop/revise criteria: wrong selected item, failed expected negative control, abs
 
 
 **P8 project acceptance status:** The executable repair passed its predeclared six-case Kani/CBMC matrix across corrected original and corrected public source variants, under both pinned compilers, with required false assertions refuted. The original P6 stock baseline failures are unchanged. This establishes a bounded known-case correction and checked cross-variant task behavior. Independent original ZIP reparse and a separate typed-identifier alternative remain open. No external acceptance is necessary for our internal technical decision or claimed.
+
+
+**P8 archive-level acceptance:** [Independent CI 50504283187](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50504283187) successfully reverified original P8 ZIP bytes and each of the 24 real verifier outcomes, including eight deliberately false assertions, with seven negative parser mutation tests. The project internally accepts P8's narrow known-case raw-name correction evidence.
+
+**P9 candidate acceptance:** [CI 50504149062](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50504149062) passed complete four-arm selected Kani+CBMC execution: 68 correlated outcomes from the P6/P2 registered cases, 56 successful and 12 deliberate false controls. Its typed-member-name source eliminates the selected lookup's formatted DefId name dependence without new public Rust API surface. Internally designate typed-public as preferred **pending independent reparse of its two original ZIPs**. Full Kani independence, all language semantics, external adoption, actual net repair savings and scientific novelty are not established.
