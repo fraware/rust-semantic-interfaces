@@ -1,0 +1,57 @@
+name: Private P7 original Kani raw identifier diagnosis
+on:
+  push:
+    branches: ['review/p7-raw-identifier-diagnosis']
+    paths:
+      - 'trait-lookup/p7_*'
+      - 'trait-lookup/test_p7_*'
+      - '.github/workflows/p7-identifier-diagnosis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-name-diagnosis:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: november
+            nightly: nightly-2026-11-23
+          - mode: december_proposal
+            nightly: nightly-2026-12-18
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate exact diagnostic-only code transformation
+        run: python3 -m unittest discover -s trait-lookup -p 'test_p7_diagnose.py' -v
+      - name: Install source-pinned original Kani Rust toolchain components
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$TOOLCHAIN" --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Record actual requested name and candidate paths
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+          MODE: ${{ matrix.mode }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/p7_build.sh 2>&1 | tee p7-diagnostic-run.log
+      - name: Preserve original compiler diagnostics and source identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p7-original-diagnostic-${{ matrix.mode }}
+          path: |
+            p7-diagnostic-run.log
+            evidence-p7-${{ matrix.mode }}/**
+          if-no-files-found: warn
+          retention-days: 30
