@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50464525705",
-  "inventory_sha256": "2f8138434192fe80c1e5ee410129ec6f7795643abed2324a175d6ca192ad01b0",
+  "archive_workflow_run": "50469560190",
+  "inventory_sha256": "37397912800826f5ff96cfe94d0bbf53c1aa0fea0c42d910f4b1176c7fca8d35",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2519,6 +2519,176 @@
       "head_sha": "8bfd6ff855a41c1ee972698962232d686690befe",
       "id": 50464411010,
       "name": "Private C1 inline kind reference audit",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:7c5de7594917aebfc715a6a841023e9dc7a858e0a741815a6ada0d85a705f38c",
+          "expired": false,
+          "id": 17300639616,
+          "name": "smallvec-cost-complete-block-1",
+          "path": "archives/github-actions-artifact-17300639616.zip",
+          "sha256": "7c5de7594917aebfc715a6a841023e9dc7a858e0a741815a6ada0d85a705f38c",
+          "size": 971867,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:072219a89f364e298b4fbcee308900fbb9b17abf997053f2eb38692cbc5834e6",
+          "expired": false,
+          "id": 17300939125,
+          "name": "smallvec-cost-complete-block-3",
+          "path": "archives/github-actions-artifact-17300939125.zip",
+          "sha256": "072219a89f364e298b4fbcee308900fbb9b17abf997053f2eb38692cbc5834e6",
+          "size": 972301,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:75e4d4bcad79fe661f4360723777186752b09e18fbac7c83e2bdab2487a4e57d",
+          "expired": false,
+          "id": 17301610073,
+          "name": "smallvec-cost-complete-block-2",
+          "path": "archives/github-actions-artifact-17301610073.zip",
+          "sha256": "75e4d4bcad79fe661f4360723777186752b09e18fbac7c83e2bdab2487a4e57d",
+          "size": 970558,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:0c2aea67a31959821b92007838aeb4fdc627a891ca6ba9fd39eebf9c60cfb915",
+          "expired": false,
+          "id": 17301707652,
+          "name": "smallvec-cost-complete-block-5",
+          "path": "archives/github-actions-artifact-17301707652.zip",
+          "sha256": "0c2aea67a31959821b92007838aeb4fdc627a891ca6ba9fd39eebf9c60cfb915",
+          "size": 970639,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:42102ababe4ac5dc6d6b3209b83aad5b31fd0579997ef111f33f3c479b0e0495",
+          "expired": false,
+          "id": 17301891630,
+          "name": "smallvec-cost-complete-block-6",
+          "path": "archives/github-actions-artifact-17301891630.zip",
+          "sha256": "42102ababe4ac5dc6d6b3209b83aad5b31fd0579997ef111f33f3c479b0e0495",
+          "size": 972143,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:6aaa4a4b67fccf76df1eff270f7f60ea070ad869c8d9e71195244464f29c2a87",
+          "expired": false,
+          "id": 17301926143,
+          "name": "smallvec-cost-complete-block-4",
+          "path": "archives/github-actions-artifact-17301926143.zip",
+          "sha256": "6aaa4a4b67fccf76df1eff270f7f60ea070ad869c8d9e71195244464f29c2a87",
+          "size": 971292,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "b5e3f4ca473670f8eb1b20e10707eed3bd315b28",
+      "id": 50465403993,
+      "name": "A4 representative smallvec cost complete campaign",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:a48e147598704c88f3c59c3d8c38cdf3851d1309d7ada349953a7f8a1d94de67",
+          "expired": false,
+          "id": 17300938939,
+          "name": "smallvec-cost-complete-block-2",
+          "path": "archives/github-actions-artifact-17300938939.zip",
+          "sha256": "a48e147598704c88f3c59c3d8c38cdf3851d1309d7ada349953a7f8a1d94de67",
+          "size": 970663,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:ecd694eb4913c8076c45cc73b3288d117447752cc31f07948896a8dfbd7f9fbd",
+          "expired": false,
+          "id": 17301306455,
+          "name": "smallvec-cost-complete-block-3",
+          "path": "archives/github-actions-artifact-17301306455.zip",
+          "sha256": "ecd694eb4913c8076c45cc73b3288d117447752cc31f07948896a8dfbd7f9fbd",
+          "size": 970681,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:4ae0911bf632ad4de1025545d0349b1c35ae952e5891b4daf59d54667cea7f55",
+          "expired": false,
+          "id": 17301477785,
+          "name": "smallvec-cost-complete-block-4",
+          "path": "archives/github-actions-artifact-17301477785.zip",
+          "sha256": "4ae0911bf632ad4de1025545d0349b1c35ae952e5891b4daf59d54667cea7f55",
+          "size": 969882,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:c5c58fe2ffaf9e3b8172541a528c60c253a9ecf134306bade964abecfabcd5ba",
+          "expired": false,
+          "id": 17301535789,
+          "name": "smallvec-cost-complete-block-1",
+          "path": "archives/github-actions-artifact-17301535789.zip",
+          "sha256": "c5c58fe2ffaf9e3b8172541a528c60c253a9ecf134306bade964abecfabcd5ba",
+          "size": 970347,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:104b8432daeb9673c9cab1273c2496ba0934daff24cd1cf58ca3c8564d6bb07d",
+          "expired": false,
+          "id": 17301549269,
+          "name": "smallvec-cost-complete-block-6",
+          "path": "archives/github-actions-artifact-17301549269.zip",
+          "sha256": "104b8432daeb9673c9cab1273c2496ba0934daff24cd1cf58ca3c8564d6bb07d",
+          "size": 970658,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:af9f523632628d8f2d7822bab70150fb6ef0ec435f956761b14a8b5a95a5aa02",
+          "expired": false,
+          "id": 17301841884,
+          "name": "smallvec-cost-complete-block-5",
+          "path": "archives/github-actions-artifact-17301841884.zip",
+          "sha256": "af9f523632628d8f2d7822bab70150fb6ef0ec435f956761b14a8b5a95a5aa02",
+          "size": 971121,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "50d48eae66f4732d9ef15910494aecabf14d01b2",
+      "id": 50465453642,
+      "name": "A4 representative smallvec cost complete campaign",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:bc3d4f05be88ddf5164d05e210d071218a3a05530d80f1c2922e178fa43e9e39",
+          "expired": false,
+          "id": 17301284730,
+          "name": "smallvec-cost-complete-analysis-duplicate",
+          "path": "archives/github-actions-artifact-17301284730.zip",
+          "sha256": "bc3d4f05be88ddf5164d05e210d071218a3a05530d80f1c2922e178fa43e9e39",
+          "size": 35237,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:c633ce59485de3e040e531c5ebe4f7634f8135ff500382a635e917345b64b4f7",
+          "expired": false,
+          "id": 17301997336,
+          "name": "smallvec-cost-complete-analysis-primary",
+          "path": "archives/github-actions-artifact-17301997336.zip",
+          "sha256": "c633ce59485de3e040e531c5ebe4f7634f8135ff500382a635e917345b64b4f7",
+          "size": 35456,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "d3eea04a21acbcdcf3180db1bcb1d3869313aa7b",
+      "id": 50469240411,
+      "name": "A4 complete-campaign evidence replay",
       "state": "listed",
       "status": "completed"
     }
