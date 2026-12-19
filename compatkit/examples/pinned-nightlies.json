@@ -17,7 +17,11 @@
   "cases": [
     {
       "id": "qualified-trait-methods",
-      "argv": ["python3", "probe.py", "fixtures/trait_dispatch.rs"],
+      "argv": [
+        "python3",
+        "probe.py",
+        "fixtures/trait_dispatch.rs"
+      ],
       "expected": {
         "decisions": {
           "Alpha::r#async": 11,
@@ -25,6 +29,14 @@
           "Alpha::café": 31
         }
       }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "probe.py"
+    },
+    {
+      "path": "fixtures/trait_dispatch.rs"
     }
   ]
 }
