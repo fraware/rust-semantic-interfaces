@@ -1,0 +1,80 @@
+name: Private P10 real Kani and CBMC compatibility consumer
+
+on:
+  push:
+    branches:
+      - review/compatibility-kit-consumer-pilots
+    paths:
+      - 'integrations/kani/**'
+      - '.github/workflows/compatkit-consumer-kani.yml'
+      - 'compatkit/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kani-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate Kani property and verifier output parser negative controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s integrations/kani/tests -p 'test_*.py' -v
+      - name: Install exact toolchain development components for both stock Kani revisions
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-11-23 --profile minimal \
+            -c llvm-tools -c rustc-dev -c rust-src -c rustfmt --no-self-update
+          rustup toolchain install nightly-2026-12-18 --profile minimal \
+            -c llvm-tools -c rustc-dev -c rust-src -c rustfmt --no-self-update
+      - name: Build both stock Kani versions and run native Kani CBMC proofs through kit
+        run: |
+          set -euo pipefail
+          if ! python3 -m compatkit check integrations/kani/compatibility.json \
+            --out kani-compat-evidence; then
+            cat kani-compat-evidence/report.md
+            for log in kani-compat-evidence/logs/*/*.stderr.txt; do
+              echo "===== ORIGINAL KANI OUTPUT $log ====="
+              tail -n 140 "$log"
+            done
+            exit 1
+          fi
+          python3 -m compatkit verify kani-compat-evidence \
+            | tee kani-compat-evidence/independent-replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("kani-compat-evidence/report.json").read_text())
+          assert r["status"] == "pass", r["counts"]
+          assert r["counts"] == {"pass": 14}, r["counts"]
+          assert [v["probe"]["commit"] for v in r["variants"]] == [
+              "137d1d49458b73b7b85d2c1599d8730886d65e47",
+              "78147363537551730187a46a130ed2bc2b08a8bd",
+          ]
+          for variant in r["variants"]:
+              assert len(variant["cases"]) == 7
+              assert all(
+                  c["observed"] == {
+                      "kani.verification": "SUCCESSFUL",
+                      "kani.failed_property_present": False
+                  } for c in variant["cases"][:-1]
+              )
+              assert variant["cases"][-1]["observed"] == {
+                  "kani.verification": "FAILED",
+                  "kani.failed_property_present": True
+              }
+          print("REAL_KANI_CBMC_COMPATIBILITY", r["counts"])
+          PY
+      - name: Preserve original Kani and CBMC output and independent replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compatibility-kit-kani-native
+          path: kani-compat-evidence/
+          if-no-files-found: warn
+          retention-days: 30
