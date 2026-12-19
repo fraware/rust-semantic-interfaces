@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50528098949",
-  "inventory_sha256": "cfaf4ea116e0e8a91945e9420c07fb94b7c15799d0cfabc1bcacd00a527fd9d2",
+  "archive_workflow_run": "50528757496",
+  "inventory_sha256": "d1214584192560c687110b98e8dde630756111007248920aaf96641a702fd16d",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3655,6 +3655,85 @@
       "id": 50527522054,
       "name": "Private independent native Kani and Clippy output parser controls",
       "state": "no_artifacts",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:674deea1fa9655cd08b34daeac736e23aa8ae433ca67952d2658066638696bb8",
+          "expired": false,
+          "id": 17325911443,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325911443.zip",
+          "sha256": "674deea1fa9655cd08b34daeac736e23aa8ae433ca67952d2658066638696bb8",
+          "size": 23156,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "8e24499fd831c03310cba1b5802151109e4b8935",
+      "id": 50528098855,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:f90254c74f81ab1e5328cf626c1efcfa69d318e380cede7450a24eb73175905b",
+          "expired": false,
+          "id": 17325059401,
+          "name": "compatibility-kit-v0-smoke",
+          "path": "archives/github-actions-artifact-17325059401.zip",
+          "sha256": "f90254c74f81ab1e5328cf626c1efcfa69d318e380cede7450a24eb73175905b",
+          "size": 5148,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:fd740c1a28158b0669196dadce6869ec1ebf8aa66a7fb8af5c56c536c0cdcefb",
+          "expired": false,
+          "id": 17325966991,
+          "name": "compatibility-kit-pinned-nightlies",
+          "path": "archives/github-actions-artifact-17325966991.zip",
+          "sha256": "fd740c1a28158b0669196dadce6869ec1ebf8aa66a7fb8af5c56c536c0cdcefb",
+          "size": 5251,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "8e24499fd831c03310cba1b5802151109e4b8935",
+      "id": 50528098859,
+      "name": "Private semantic compatibility kit acceptance",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [],
+      "conclusion": "success",
+      "head_sha": "8e24499fd831c03310cba1b5802151109e4b8935",
+      "id": 50528098862,
+      "name": "Private independent native Kani and Clippy output parser controls",
+      "state": "no_artifacts",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:b93ec9067f2417b5322619b7e48a37527d6645de7bd31f7b8c6f85e8c39fbbb4",
+          "expired": false,
+          "id": 17326440174,
+          "name": "compatibility-kit-kani-native",
+          "path": "archives/github-actions-artifact-17326440174.zip",
+          "sha256": "b93ec9067f2417b5322619b7e48a37527d6645de7bd31f7b8c6f85e8c39fbbb4",
+          "size": 45330,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "8e24499fd831c03310cba1b5802151109e4b8935",
+      "id": 50528098865,
+      "name": "Private P10 real Kani and CBMC compatibility consumer",
+      "state": "listed",
       "status": "completed"
     }
   ],
