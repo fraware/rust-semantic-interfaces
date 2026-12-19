@@ -4,6 +4,7 @@
 //! responsibility for path parsing, implementation selection and diagnostics.
 #![feature(rustc_private)]
 extern crate rustc_public;
+use rustc_public::CrateDef;
 use rustc_public::ty::{AssocConstData, AssocItem, AssocKind, AssocTypeData, TraitDef};
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -24,11 +25,16 @@ pub fn declared_name(item: &AssocItem) -> Option<&str> {
     }
 }
 
-/// Preserve exact spelling and report duplicate matches explicitly.
+/// Preserve Kani-compatible path spelling, including raw identifiers, and report ambiguity.
 /// The returned handles are meaningful only in the current compiler session.
 pub fn lookup(trait_def: TraitDef, spelling: &str) -> Lookup {
     let mut matched = trait_def.associated_items().into_iter()
-        .filter(|item| declared_name(item) == Some(spelling));
+        .filter(|item| {
+            // Typed names erase raw-identifier syntax (r#keyword).
+            // Use the existing public definition name for Kani-compatible spelling.
+            declared_name(item).is_some()
+                && item.def_id.name().rsplit("::").next() == Some(spelling)
+        });
     match matched.next() {
         None => Lookup::Missing,
         Some(first) => match matched.next() {
