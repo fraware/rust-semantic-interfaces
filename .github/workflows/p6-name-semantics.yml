@@ -1,0 +1,57 @@
+name: Private P6 adversarial trait identifier semantics
+on:
+  push:
+    branches: ['review/p6-name-semantics']
+    paths:
+      - 'trait-lookup/p6*'
+      - 'trait-lookup/test_p6*'
+      - '.github/workflows/p6-name-semantics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic-challenge:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: november
+            nightly: nightly-2026-11-23
+          - mode: december_proposal
+            nightly: nightly-2026-12-18
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate semantic outcome and error-control checker
+        run: python3 -m unittest discover -s trait-lookup -p 'test_p6_compare.py' -v
+      - name: Install exact matched Kani compiler toolchain
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$TOOLCHAIN" --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Run stock and refactored real Kani proof harnesses
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+          MODE: ${{ matrix.mode }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/p6_build.sh 2>&1 | tee p6-name-semantics-run.log
+      - name: Preserve all successful, failed, and negative-control evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p6-name-semantics-${{ matrix.mode }}
+          path: |
+            p6-name-semantics-run.log
+            evidence-p6-${{ matrix.mode }}/**
+          if-no-files-found: warn
+          retention-days: 30
