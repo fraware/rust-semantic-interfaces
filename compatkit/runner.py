@@ -170,12 +170,43 @@ def _probe_toolchain(plan: Plan, variant: Variant, env: dict[str, str], root: Pa
             "reason": None, "execution": execution}
 
 
-def run(plan: Plan, root: Path) -> dict[str, Any]:
-    """Execute frozen case order under every selected toolchain.
+def _snapshot_inputs(plan: Plan) -> list[dict[str, Any]]:
+    """Compute actual source hashes before the first compiler command.
 
-    The output root must not exist to prevent stale result mixing. Each case
-    records raw stdout/stderr and the source manifest's SHA-256.
+    The declared inventory is not interpreted as a complete dependency graph.
+    A wrong user-specified SHA is a setup failure, never an accepted proof.
     """
+    items = []
+    for item in plan.inputs:
+        file = (plan.manifest.parent / item.path).resolve(strict=True)
+        digest = _sha(file)
+        if item.sha256 is not None and digest != item.sha256:
+            raise ContractError(
+                f"source input {item.path}: declared sha256 {item.sha256} "
+                f"does not match actual {digest}"
+            )
+        items.append({"path": item.path, "sha256": digest,
+                      "expected_sha256": item.sha256})
+    return items
+
+
+def _changed_inputs(plan: Plan, snapshot: list[dict[str, Any]]) -> list[str]:
+    """Flag declared inputs modified or deleted by either consumer variant."""
+    changed = []
+    for entry in snapshot:
+        try:
+            file = (plan.manifest.parent / entry["path"]).resolve(strict=True)
+            actual = _sha(file)
+            if actual != entry["sha256"]:
+                changed.append(entry["path"])
+        except (OSError, ValueError):
+            changed.append(entry["path"])
+    return changed
+
+
+def run(plan: Plan, root: Path) -> dict[str, Any]:
+    """Execute frozen cases and verify declared sources did not drift."""
+    inputs = _snapshot_inputs(plan)
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=False)
     records: list[dict[str, Any]] = []
@@ -191,7 +222,9 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
             "build": None,
             "cases": [],
         }
-        blockage = None if probe["status"] == "pass" else probe["status"]
+        drift_before = _changed_inputs(plan, inputs)
+        blockage = ("input_changed" if drift_before else
+                    None if probe["status"] == "pass" else probe["status"])
         if blockage is None and plan.build is not None:
             build = _execute(plan.build, cwd=plan.manifest.parent, env=env,
                              output=_out_path(root, variant.id, "build"),
@@ -211,9 +244,12 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
                 })
             else:
                 record["cases"].append(_run_case(plan, variant, case, env, root))
-        record["status"] = blockage if blockage is not None else (
-            "pass" if all(c["status"] == "pass" for c in record["cases"])
-            else "fail"
+        drift_after = _changed_inputs(plan, inputs)
+        record["changed_inputs"] = sorted(set(drift_before) | set(drift_after))
+        record["status"] = (
+            "input_changed" if record["changed_inputs"] else
+            blockage if blockage is not None else
+            "pass" if all(c["status"] == "pass" for c in record["cases"]) else "fail"
         )
         records.append(record)
     by_case: list[dict[str, Any]] = []
@@ -233,6 +269,8 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
     ).items()))
     success = all(r["status"] == "pass" for r in records)
     warnings = []
+    if not inputs:
+        warnings.append("No source inputs were declared; the manifest alone does not pin consumer code.")
     if any(v.rustc_commit is None for v in plan.variants):
         warnings.append("At least one Rust compiler commit is unpinned; a label such as stable is mutable.")
     if len({r["probe"]["commit"] for r in records}) < len(records):
@@ -243,6 +281,7 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
         "project": plan.project,
         "manifest_sha256": plan.digest,
         "manifest_path": str(plan.manifest),
+        "declared_inputs": inputs,
         "status": "pass" if success else "fail",
         "counts": counts,
         "warnings": warnings,
@@ -278,6 +317,11 @@ def write_report(root: Path, report: dict[str, Any]) -> None:
             f"| {v['id']} | {v['toolchain']} | {v['probe']['commit'] or 'unavailable'} "
             f"| {v['status']} |"
         )
+    if report["declared_inputs"]:
+        lines += ["", "## Declared source inputs", "",
+                  "| Source | SHA-256 |", "|---|---|"]
+        for item in report["declared_inputs"]:
+            lines.append(f"| {item['path']} | `{item['sha256']}` |")
     lines += ["", "| Case | " + " | ".join(v["id"] for v in report["variants"])
               + " | Cross-variant observation |",
               "|---|" + "---|" * (len(report["variants"]) + 1)]
@@ -294,6 +338,14 @@ def write_report(root: Path, report: dict[str, Any]) -> None:
         (v["id"], c) for v in report["variants"]
         for c in v["cases"] if c["status"] != "pass"
     ]
+    if any(v.get("changed_inputs") for v in report["variants"]):
+        lines += ["", "## Input integrity failures", ""]
+        for variant in report["variants"]:
+            if variant.get("changed_inputs"):
+                lines.append(
+                    f"- **{variant['id']}:** declared input changed: "
+                    + ", ".join(variant["changed_inputs"])
+                )
     if failures:
         lines += ["", "## Failures and gaps", ""]
         for variant, case in failures:
