@@ -1,0 +1,41 @@
+name: Private independent typed-public Kani proof artifact replay
+on:
+  push:
+    branches: ['review/project-reference']
+    paths:
+      - 'evidence/p9_typed_replay.py'
+      - 'evidence/test_p9_typed_replay.py'
+      - '.github/workflows/p9-independent-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independently-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify preserved original ZIP bytes and inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p p9-independent-output
+          python3 evidence/verify.py | tee p9-independent-output/archive.json
+      - name: Independent mutation tests for source and proof record checks
+        run: python3 -m unittest discover -s evidence -p 'test_p9_typed_replay.py' -v
+      - name: Independently reparse 68 original typed/path Kani and CBMC outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/p9_typed_replay.py | tee p9-independent-output/replay.json
+          git rev-parse HEAD > p9-independent-output/revision.txt
+      - name: Preserve project-owned evidence and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-p9-typed-item-replay
+          path: p9-independent-output/
+          if-no-files-found: warn
+          retention-days: 30
