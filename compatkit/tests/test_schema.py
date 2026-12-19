@@ -104,6 +104,30 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             self.check(value)
 
+    def test_declared_input_sha256_and_path_safety(self):
+        fixture = self.path.parent / "fixture.rs"
+        fixture.write_text("fn main() {}\n", encoding="utf-8")
+        import hashlib
+        digest = hashlib.sha256(fixture.read_bytes()).hexdigest()
+        value = valid()
+        value["inputs"] = [{"path": "fixture.rs", "sha256": digest}]
+        plan = self.check(value)
+        self.assertEqual(plan.inputs[0].sha256, digest)
+        for unsafe in ("../outside.rs", "/etc/passwd", "./fixture.rs", "foo\\bar", "nope.rs"):
+            value["inputs"] = [{"path": unsafe}]
+            with self.subTest(path=unsafe), self.assertRaises(ContractError):
+                self.check(value)
+        value["inputs"] = [{"path": "fixture.rs"}, {"path": "fixture.rs"}]
+        with self.assertRaises(ContractError):
+            self.check(value)
+
+    def test_invalid_input_digest(self):
+        (self.path.parent / "fixture.rs").write_text("fn main() {}")
+        value = valid()
+        value["inputs"] = [{"path": "fixture.rs", "sha256": "BAD"}]
+        with self.assertRaises(ContractError):
+            self.check(value)
+
     def test_valid_consumer_response(self):
         decisions, unsupported = read_consumer_output(
             b'{"schema_version":1,"decisions":{"value":true},"unsupported":[]}')
