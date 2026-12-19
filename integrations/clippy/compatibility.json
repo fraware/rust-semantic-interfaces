@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project": "clippy-real-diagnostics",
+  "variants": [
+    {
+      "id": "rust-2026-11-23",
+      "toolchain": "nightly-2026-11-23",
+      "rustc_commit": "137d1d49458b73b7b85d2c1599d8730886d65e47"
+    },
+    {
+      "id": "rust-2026-12-18",
+      "toolchain": "nightly-2026-12-18",
+      "rustc_commit": "78147363537551730187a46a130ed2bc2b08a8bd"
+    }
+  ],
+  "timeout_seconds": 240,
+  "inputs": [
+    {
+      "path": "probe.py"
+    },
+    {
+      "path": "fixtures/len_zero_bad/Cargo.toml"
+    },
+    {
+      "path": "fixtures/len_zero_bad/src/lib.rs"
+    },
+    {
+      "path": "fixtures/len_zero_good/Cargo.toml"
+    },
+    {
+      "path": "fixtures/len_zero_good/src/lib.rs"
+    }
+  ],
+  "cases": [
+    {
+      "id": "should-diagnose-len-zero",
+      "argv": [
+        "python3",
+        "probe.py",
+        "bad"
+      ],
+      "expected": {
+        "decisions": {
+          "clippy::len_zero.present": true,
+          "clippy::len_zero.count": 1
+        }
+      }
+    },
+    {
+      "id": "should-not-diagnose-is-empty",
+      "argv": [
+        "python3",
+        "probe.py",
+        "good"
+      ],
+      "expected": {
+        "decisions": {
+          "clippy::len_zero.present": false,
+          "clippy::len_zero.count": 0
+        }
+      }
+    }
+  ]
+}
