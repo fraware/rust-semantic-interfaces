@@ -35,8 +35,15 @@ jobs:
       - name: Run existing Clippy against both compilers through compatibility kit
         run: |
           set -euo pipefail
-          python3 -m compatkit check integrations/clippy/compatibility.json \
-            --out clippy-compat-evidence
+          if ! python3 -m compatkit check integrations/clippy/compatibility.json \
+            --out clippy-compat-evidence; then
+            cat clippy-compat-evidence/report.md
+            for log in clippy-compat-evidence/logs/*/*.stderr.txt; do
+              echo "===== ORIGINAL CONSUMER ERROR $log ====="
+              tail -n 120 "$log"
+            done
+            exit 1
+          fi
           python3 -m compatkit verify clippy-compat-evidence \
             | tee clippy-compat-evidence/independent-replay.json
           python3 - <<'PY'
