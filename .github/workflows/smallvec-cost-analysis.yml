@@ -1,28 +1,33 @@
-name: A4 external smallvec cost evidence analysis
+name: A4 complete-campaign evidence replay
 on:
   push:
-    branches: ['review/a4-smallvec-cost-analysis']
-    paths: ['smallvec-cost/analyze.py', 'smallvec-cost/test_analyze.py', '.github/workflows/smallvec-cost-analysis.yml']
+    branches: ['review/a4-smallvec-cost-complete-analysis']
+    paths: ['smallvec-cost/analyze.py', 'smallvec-cost/test_analyze.py', 'smallvec-cost/COMPLETE_ANALYSIS.md', '.github/workflows/smallvec-cost-analysis.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   analysis:
+    strategy:
+      fail-fast: false
+      matrix:
+        campaign: [primary, duplicate]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s smallvec-cost -p test_analyze.py -v
-      - name: Replay completed external blocks and apply frozen statistical gate
+      - name: Replay one terminal campaign independently
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 smallvec-cost/analyze.py
+          CAMPAIGN: ${{ matrix.campaign }}
+        run: python3 smallvec-cost/analyze.py "$CAMPAIGN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: smallvec-cost-analysis
-          path: evidence-smallvec-analysis/*.json
+          name: smallvec-cost-complete-analysis-${{ matrix.campaign }}
+          path: evidence-smallvec-analysis/${{ matrix.campaign }}/*.json
           if-no-files-found: warn

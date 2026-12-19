@@ -1,4 +1,4 @@
-"""Recheck archived A4 fixture evidence and report pre-specified matched statistics.
+"""Recheck fresh A4 Smallvec campaign evidence and report frozen matched statistics.
 
 Read-only original-run API access. Preserve absent/failed blocks; never infer
 an upgrade/measurement success from artifact presence alone.
@@ -18,10 +18,21 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evidence-smallvec-analysis"
-RUN = 50108502887
-# Terminal original run: require no pending job status.
-REV = "08a977a05416cab430ca22384edd3d583bb012a6"
+CAMPAIGNS = {
+    "primary": (50465403993, "b5e3f4ca473670f8eb1b20e10707eed3bd315b28"),
+    "duplicate": (50465453642, "50d48eae66f4732d9ef15910494aecabf14d01b2"),
+}
+# The earliest launch is primary. Do not select or pool by observed results.
+FROZEN_BLOBS = {
+    "smallvec-cost/run.sh": "28d33fc606540463014679b2025a72363ee5cfed",
+    "smallvec-cost/build.sh": "b03178aa104ea1835a0fea9b31b3750946df9a8e",
+    "smallvec-cost/check-block.py": "482adb51d9e420fcb47d29548155e7771744d7ab",
+    "external-smallvec/prepare.sh": "bb136345cce3d3ea30446a99c32d45982a07a691",
+    "external-smallvec/check.py": "4177557e45f8d75b36a61fafe78f585e2de9c545",
+    "integration/migrate.py": "a879bfb23d0e418c9df22dfdac690d1ef72b2617",
+    "integration/rustc_wrapper.py": "137db2cdef94947854416c1484da64e3d6f9e4f2",
+    "review/candidate.patch": "cf968ad01c8026eab4bdb6d8e7b82b251cb42f99",
+}
 REPO = "fraware/rust-semantic-interfaces"
 A, B, C = ARMS = ("stock", "patched-original", "patched-migrated")
 ORDERS = {1: [B, A, C], 2: [A, C, B], 3: [C, B, A],
@@ -50,7 +61,7 @@ def fetch_zip(meta):
     return data
 
 
-def load_block(data, block):
+def load_block(data, block, revision):
     with tempfile.TemporaryDirectory() as td:
         path = Path(td)
         archive = path / "original.zip"
@@ -71,7 +82,15 @@ def load_block(data, block):
             return (path / name).read_bytes()
         def equal(left, right):
             require(read(left) == read(right), f"block {block}: {left} != {right}")
-        require(read("revision.txt").decode().strip() == REV, "wrong revision")
+        require(read("revision.txt").decode().strip() == revision, "wrong revision")
+        require(read("campaign.txt").decode().splitlines() == [
+            "protocol_base=08a977a05416cab430ca22384edd3d583bb012a6",
+            f"campaign_revision={revision}",
+            "job_timeout_minutes=90",
+            "experiment_step_timeout_minutes=82",
+            "application_timeout_seconds=180",
+            "old_and_new_blocks_must_not_be_pooled=true",
+        ], "wrong frozen campaign manifest")
         require(b"commit-hash: 137d1d49458b73b7b85d2c1599d8730886d65e47" in read("compiler.txt"), "wrong Rust")
         require(read("kani-revision.txt").decode().strip() == "5cc279ed661517b473331148347c7c8c72523c9e", "wrong Kani")
         require(read("charon.txt").decode().strip().startswith("01d8875fd599a2a38f56fb96fed6880b8492fb09 "), "wrong Charon")
@@ -130,18 +149,32 @@ def estimates(blocks):
     return report
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    run = get_json(f"repos/{REPO}/actions/runs/{RUN}")
-    require(run["head_sha"] == REV and run["id"] == RUN, "wrong run")
+def main(campaign):
+    run_id, revision = CAMPAIGNS[campaign]
+    out = ROOT / "evidence-smallvec-analysis" / campaign
+    out.mkdir(parents=True, exist_ok=True)
+    run = get_json(f"repos/{REPO}/actions/runs/{run_id}")
+    require(run["head_sha"] == revision and run["id"] == run_id, "wrong run")
+    require(run["head_branch"] == "review/a4-smallvec-cost-complete" and
+            run["event"] == "push" and run["path"] == ".github/workflows/smallvec-cost.yml",
+            "wrong workflow provenance")
+    tree = get_json(f"repos/{REPO}/git/trees/{revision}?recursive=1")
+    require(tree.get("truncated") is False, "truncated source tree")
+    entries = {entry["path"]: entry for entry in tree["tree"]}
+    require(all(entries.get(path, {}).get("type") == "blob" and
+                entries[path]["sha"] == digest for path, digest in FROZEN_BLOBS.items()),
+            "experimental source blob mismatch")
+    (out / "frozen-source.json").write_text(json.dumps({
+        path: entries[path]["sha"] for path in FROZEN_BLOBS
+    }, indent=2) + "\n")
     require(run["status"]=="completed" and run["run_attempt"]==1,"require original terminal first attempt")
-    jobs = get_json(f"repos/{REPO}/actions/runs/{RUN}/jobs?per_page=100")
+    jobs = get_json(f"repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100")
     require(jobs["total_count"] == len(jobs["jobs"]) == 6, "unexpected job inventory")
-    metadata = get_json(f"repos/{REPO}/actions/runs/{RUN}/artifacts?per_page=100")
+    metadata = get_json(f"repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100")
     require(metadata["total_count"] == len(metadata["artifacts"]), "incomplete artifact list")
-    (OUT / "run.json").write_text(json.dumps(run, indent=2)+"\n")
-    (OUT / "jobs.json").write_text(json.dumps(jobs, indent=2)+"\n")
-    (OUT / "artifacts.json").write_text(json.dumps(metadata, indent=2)+"\n")
+    (out / "run.json").write_text(json.dumps(run, indent=2)+"\n")
+    (out / "jobs.json").write_text(json.dumps(jobs, indent=2)+"\n")
+    (out / "artifacts.json").write_text(json.dumps(metadata, indent=2)+"\n")
     blocks, pending, failures, sources = {}, [], [], {}
     for block in ORDERS:
         selected = [j for j in jobs["jobs"] if j["name"].startswith(f"control ({block},")]
@@ -151,22 +184,28 @@ def main():
             pending.append(block)
             continue
         if j["conclusion"] != "success":
-            failures.append({"block": block, "conclusion": j["conclusion"], "job": j["id"], "artifacts": [a["id"] for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-block-{block}"]})
+            failures.append({"block": block, "conclusion": j["conclusion"], "job": j["id"], "artifacts": [a["id"] for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-complete-block-{block}"]})
             continue
-        found = [a for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-block-{block}"]
+        steps = j.get("steps", [])
+        require(sum(s["name"] == "Verify frozen experimental source" and
+                    s["status"] == "completed" and s["conclusion"] == "success"
+                    for s in steps) == 1, "missing successful source preflight")
+        found = [a for a in metadata["artifacts"] if a["name"]==f"smallvec-cost-complete-block-{block}"]
         require(len(found)==1 and not found[0]["expired"], "successful block missing unique artifact")
         sources[block] = {"id": found[0]["id"], "digest": found[0]["digest"], "job": j["id"]}
-        blocks[block] = load_block(fetch_zip(found[0]), block)
+        blocks[block] = load_block(fetch_zip(found[0]), block, revision)
     if blocks:
         first = next(iter(blocks.values()))
         require(all(b["observation"]==first["observation"] and b["provenance"]==first["provenance"] for b in blocks.values()),
                 "cross-block observation or provenance mismatch")
-    report = {"original_run": RUN, "original_revision": REV, "run_status": run["status"],
+    complete = len(blocks) == 6 and not pending and not failures
+    require(not complete or run["conclusion"] == "success", "six successful jobs but campaign did not succeed")
+    report = {"campaign_role": campaign, "original_run": run_id, "original_revision": revision, "run_status": run["status"],
               "run_conclusion": run["conclusion"], "complete_blocks": sorted(blocks),
               "pending_blocks": pending, "failed_blocks": failures, "sources": sources,
-              "blocks": blocks, "estimates": estimates(blocks) if len(blocks)==6 else None,
+              "blocks": blocks, "estimates": estimates(blocks) if complete else None,
               "scope": "matched selected external Smallvec pilot; no independent human reproduction or accepted overhead budget"}
-    (OUT / "analysis.json").write_text(json.dumps(report,indent=2)+"\n")
+    (out / "analysis.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k not in ("blocks", "estimates")},indent=2))
     if report["estimates"]:
         for phase in PHASES:
@@ -184,4 +223,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    require(len(sys.argv) == 2 and sys.argv[1] in CAMPAIGNS, "select primary or duplicate")
+    main(sys.argv[1])

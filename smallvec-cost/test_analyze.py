@@ -15,6 +15,11 @@ class AnalysisTests(unittest.TestCase):
                  for phase in a.PHASES} for arm,v in zip(a.ARMS,(2,3,4))}}
                 for i,order in a.ORDERS.items()}
 
+    def test_frozen_campaign_identity(self):
+        self.assertEqual(a.CAMPAIGNS["primary"][0], 50465403993)
+        self.assertEqual(a.CAMPAIGNS["duplicate"][0], 50465453642)
+        self.assertNotEqual(a.CAMPAIGNS["primary"][1], a.CAMPAIGNS["duplicate"][1])
+
     def test_exact_ratio(self):
         x=a.estimates(self.blocks())["cold"]["wall_s"]
         self.assertAlmostEqual(x["C/B"]["median_paired_ratio"],4/3)
