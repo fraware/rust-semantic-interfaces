@@ -1,0 +1,50 @@
+name: Private proposed Kani compiler upgrade trait lookup
+on:
+  push:
+    branches: ['review/kani-trait-proposed-upgrade']
+    paths:
+      - 'trait-lookup/proposed*'
+      - 'trait-lookup/test_proposed*'
+      - '.github/workflows/kani-trait-upgrade.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proposed-upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source, unit-test and archive mutation controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s trait-lookup -p 'test_patch_kani.py' -v
+          python3 -m unittest discover -s trait-lookup -p 'test_compare_kani.py' -v
+          python3 -m unittest discover -s trait-lookup -p 'test_proposed_compare.py' -v
+      - name: Install original pinned proposed Rust toolchain components
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-12-18 --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Build both proposed Kani arms and check archived base identities
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-12-18
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/proposed_build.sh 2>&1 | tee kani-trait-proposed-run.log
+      - name: Preserve new source, tests, and all failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kani-trait-proposed-upgrade
+          path: |
+            kani-trait-proposed-run.log
+            evidence-kani-proposed/*
+          if-no-files-found: warn
+          retention-days: 30
