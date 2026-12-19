@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50501356529",
-  "inventory_sha256": "289d119556bb0e6cb9dce902b48cb2a367e9927309c0ef3ee029d5549d92a358",
+  "archive_workflow_run": "50502587708",
+  "inventory_sha256": "32889850936afa88277daf1be050b73230ed2ab293e232f8606cbea107023d27",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3058,6 +3058,66 @@
       "head_sha": "bc9aa83e0847ce97f7db1afb96699e2a46b23d4a",
       "id": 50500916508,
       "name": "Private P5 Kani trait lookup causal exposure",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:780934c590e2a52b69d47d972ce6a8641a32dc0c5d6ab6f48184765a8db564e2",
+          "expired": false,
+          "id": 17314683844,
+          "name": "p6-name-semantics-november",
+          "path": "archives/github-actions-artifact-17314683844.zip",
+          "sha256": "780934c590e2a52b69d47d972ce6a8641a32dc0c5d6ab6f48184765a8db564e2",
+          "size": 7573,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:91fc692d271b151f93c1951449271ee2d1c0a9a96dae1d7117d9a45431fc6a5e",
+          "expired": false,
+          "id": 17315491437,
+          "name": "p6-name-semantics-december_proposal",
+          "path": "archives/github-actions-artifact-17315491437.zip",
+          "sha256": "91fc692d271b151f93c1951449271ee2d1c0a9a96dae1d7117d9a45431fc6a5e",
+          "size": 7792,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "faafdfe2905d57bd3fbaeb32af4bec95f068cca3",
+      "id": 50501829136,
+      "name": "Private P6 adversarial trait identifier semantics",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:f8182cc98c0e0d1dbc66884ce82255f5d21352c98b36e259b2d64558aa0e8c93",
+          "expired": false,
+          "id": 17315367428,
+          "name": "p6-name-semantics-december_proposal",
+          "path": "archives/github-actions-artifact-17315367428.zip",
+          "sha256": "f8182cc98c0e0d1dbc66884ce82255f5d21352c98b36e259b2d64558aa0e8c93",
+          "size": 8832,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:2f3f7f4b9f1f701d9ac57108d2297c3450a813f658fdb7e9ce852d0e24a38da2",
+          "expired": false,
+          "id": 17315676328,
+          "name": "p6-name-semantics-november",
+          "path": "archives/github-actions-artifact-17315676328.zip",
+          "sha256": "2f3f7f4b9f1f701d9ac57108d2297c3450a813f658fdb7e9ce852d0e24a38da2",
+          "size": 8656,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "934602e6cbdf15f6c00d05345466ac4a6cb44f75",
+      "id": 50502101625,
+      "name": "Private P6 adversarial trait identifier semantics",
       "state": "listed",
       "status": "completed"
     }
