@@ -102,12 +102,20 @@ class Case:
 
 
 @dataclass(frozen=True)
+class InputRef:
+    """One explicitly declared, immutable consumer source input."""
+    path: str
+    sha256: str | None
+
+
+@dataclass(frozen=True)
 class Plan:
     project: str
     manifest: Path
     digest: str
     variants: tuple[Variant, ...]
     cases: tuple[Case, ...]
+    inputs: tuple[InputRef, ...]
     build: tuple[str, ...] | None
     timeout_seconds: int
 
@@ -120,7 +128,7 @@ def read_plan(path: Path) -> Plan:
         raise ContractError("manifest exceeds 1 MiB")
     v = _object(
         load_json(raw),
-        {"schema_version", "project", "variants", "cases", "build", "timeout_seconds"},
+        {"schema_version", "project", "variants", "cases", "inputs", "build", "timeout_seconds"},
         {"schema_version", "project", "variants", "cases"}, "manifest",
     )
     if type(v["schema_version"]) is not int or v["schema_version"] != 1:
@@ -161,8 +169,36 @@ def read_plan(path: Path) -> Plan:
         cases.append(Case(ident, _argv(obj["argv"], f"{ident}.argv"), decisions))
     if len({x.id for x in cases}) != len(cases):
         raise ContractError("case identifiers must be unique")
+    input_refs: list[InputRef] = []
+    raw_inputs = v.get("inputs", [])
+    if not isinstance(raw_inputs, list) or len(raw_inputs) > 128:
+        raise ContractError("inputs must be an array of at most 128 source files")
+    source_root = path.parent.resolve()
+    for entry in raw_inputs:
+        obj = _object(entry, {"path", "sha256"}, {"path"}, "input")
+        name = obj["path"]
+        if (not isinstance(name, str) or not name or "\\x00" in name
+                or "\\\\" in name or len(name) > 1024):
+            raise ContractError("input.path must be a nonempty relative POSIX file path")
+        item_path = Path(name)
+        if item_path.is_absolute() or any(x in (".", "..") for x in name.split("/")):
+            raise ContractError(f"input file must stay within the manifest directory: {name}")
+        try:
+            resolved = (source_root / item_path).resolve(strict=True)
+        except OSError as exc:
+            raise ContractError(f"missing declared input {name}: {exc}") from exc
+        if not resolved.is_relative_to(source_root) or not resolved.is_file():
+            raise ContractError(f"input must be a regular file within manifest directory: {name}")
+        pinned = obj.get("sha256")
+        if pinned is not None and (
+            not isinstance(pinned, str) or not re.fullmatch(r"[a-f0-9]{64}", pinned)
+        ):
+            raise ContractError(f"{name}: expected SHA-256 must be a 64-digit lowercase hex string")
+        input_refs.append(InputRef(name, pinned))
+    if len({item.path for item in input_refs}) != len(input_refs):
+        raise ContractError("declared input paths must be unique")
     return Plan(project, path, hashlib.sha256(raw).hexdigest(),
-                tuple(variants), tuple(cases), build, timeout)
+                tuple(variants), tuple(cases), tuple(input_refs), build, timeout)
 
 
 def read_consumer_output(raw: bytes) -> tuple[dict[str, Any], list[str]]:
