@@ -61,7 +61,7 @@ A second controlled run [50522909014](https://github.com/fraware/rust-semantic-i
 
 Both returned the frozen fixture's expected runtime method outputs. This is cross-version **smoke parity**, not evidence about the maintenance behavior of Kani or another independent analysis.
 
-Further tests exercise source path traversal, duplicate manifest keys, false cross-version equivalence, mismatched compiler pins, consumer unsupported decisions, missing/extra decision keys, Boolean/int type confusion, noisy stdout, nonzero exits, timeouts, changed inputs and errors in the artifact verifier. Their results and final CI run are recorded in the corresponding linked CI logs.
+Final [CI 50523340539](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539) passed 46 executable source, semantic, subprocess and evidence mutation controls; a stable Rust compilation smoke, the exact two-nightly Rust comparison, local raw-log replay of both smoke runs, and isolated installation of the CLI package. The two-nightly evidence was retained in artifact 17323828084 (provider-advertised ZIP SHA-256 ec97c7eb918c87409ecb08c962f8ed20c9ed9c4563be32dd7af128fa1483edb9); the stable smoke artifact is 17324231195 (SHA-256 11df310f8534af6427f9ea02b1c23dad100fbe0f24067107d359e18d47060d8a). These hashes describe original GitHub Actions artifact bytes as advertised by GitHub at completion; independent durable Git-backed transfer is a separate step.
 
 The read-only verify operation checks the original manifest SHA and compiler/case logs individually. It cannot authenticate evidence against an adversary who can rewrite the entire bundle, independently validate source code that was not archived, prove compiler soundness or substitute for executing a new compiler version.
 

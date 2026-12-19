@@ -1,5 +1,12 @@
 # Rust semantic interfaces
 
+## First developer-facing deliverable (19 December 2026)
+
+**[Rust Semantic Compatibility Kit v0.1](compatkit/README.md)** is a private, installable command-line utility for testing an existing Rust analysis against two compiler versions using an explicit semantic oracle. It records compiler and declared-source SHA-256 identities, classifies regressions, missing capabilities and infrastructure failures, produces a usable report, and separately rechecks the original evidence bundle. [Full rationale](docs/COMPATIBILITY_KIT_MVP.md).
+
+[Four-job CI 50523340539 passed](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539): 46 adversarial tests, stable and two-distinct-pinned-nightly Rust smoke checks, independent report replay and private package installation. The public compiler surface was unchanged. This **is not yet an external-tool adoption or maintenance-savings result**.
+
+
 ## Internal verification and acceptance ownership — active 19 December 2026
 
 **The project team owns all independent technical checks and private research acceptance.** Independent here refers to the provenance and methodological independence of evidence: separate implementations, a second verifier of original artifacts, controlled negative cases, exact compiler pins, and source-level and runtime perturbations where claims are causal. It does not assert third-party peer review. Our internal acceptance is controlled by our documented criteria, not contingent on obtaining a Kani or Rust maintainer reply.

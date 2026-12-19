@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 116,
+  "snapshot_count": 120,
   "runs": [
     {
       "id": 49208095400,
@@ -928,6 +928,38 @@
       "name": "Private P9 typed semantic item name lookup",
       "head_sha": "05dac3ce41b74d86a89552f8b1f49c5ad66f3e42",
       "head_branch": "review/p9-typed-item-names",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522520335,
+      "name": "Private semantic compatibility kit acceptance",
+      "head_sha": "098d702dd2fe3aad5bfd7caf839e13f87069a45f",
+      "head_branch": "review/compatibility-kit-mvp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522707365,
+      "name": "Private semantic compatibility kit acceptance",
+      "head_sha": "3d83822fc2c7aa4cedb96bebb62efd3a7c9a67f3",
+      "head_branch": "review/compatibility-kit-mvp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50522909014,
+      "name": "Private semantic compatibility kit acceptance",
+      "head_sha": "056bdcd1474e007f1d1cac00cc46e249a2cc7779",
+      "head_branch": "review/compatibility-kit-mvp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50523340539,
+      "name": "Private semantic compatibility kit acceptance",
+      "head_sha": "925937c261fdb36bf94e722d7f20e15dfaf4e653",
+      "head_branch": "review/compatibility-kit-mvp",
       "status": "completed",
       "conclusion": "success"
     }

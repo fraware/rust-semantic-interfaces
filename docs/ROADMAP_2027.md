@@ -1,5 +1,14 @@
 # The Rust semantic interfaces program — execution strategy v2
 
+## Current execution priority — first usable Rust compatibility toolkit
+
+**19 December 2026.** A new private developer-facing artifact, the [Rust Semantic Compatibility Kit v0.1](../compatkit/README.md), implements a source-pinned, task-relative semantic verification workflow. The [full executable research/product decision](COMPATIBILITY_KIT_MVP.md) records its scope and limits.
+
+[Final private CI 50523340539](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539) **PASSED in all four jobs**: 46 executable adversarial/unit tests; real Rust stable-compilation smoke; actual *distinct pinned November 23 and December 18 nightly* source fixture comparison with verified rustc commit hashes; original-log read-only replay on both smoke outputs; and isolated pip package installation of v0.1. The test corpus includes semantic false equivalence (two identically wrong results), unsupported decisions, invalid source hashes, malicious evidence paths, raw log tampering, Rust toolchain mismatch, build errors and source mutation. The pinned source artifact [17323828084](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539/artifacts/17323828084) is a real two-Rust-version **smoke**, not a third-party analyzer upgrade.
+
+**Evidence boundary:** We have an independently re-readable user-facing compatibility report for user-supplied semantic oracles; we do **not** yet have a real non-Kani consumer integration, measured avoided maintenance labor, a user-adoption study, or any new Rust compiler public API method. The next highest-value test is to integrate one independently motivated existing Rust analyzer and record its onboarding, false alarms, unknown decisions, and actual compiler upgrade/repair consequences. The P9 typed public lookup and the original 23-line accessor remain frozen as separate historical experiments. No public submission or main-branch change.
+
+
 ## Execution priorities: project-owned technical acceptance — 19 December 2026
 
 The project itself owns all evidence review and private research acceptance. No independent organization or outside maintainer is needed to complete the project's experiments. We distinguish independently implemented/verified evidence from independent people. For contributions to upstream Rust or Kani, the respective owners and applicable policies decide acceptance. No generated upstream contributions or external outreach are authorized by internal approval.

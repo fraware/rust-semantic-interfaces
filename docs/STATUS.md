@@ -1,5 +1,14 @@
 # Status — strategic checkpoint 19 December 2026
 
+## Current execution priority — first usable Rust compatibility toolkit
+
+**19 December 2026.** A new private developer-facing artifact, the [Rust Semantic Compatibility Kit v0.1](../compatkit/README.md), implements a source-pinned, task-relative semantic verification workflow. The [full executable research/product decision](COMPATIBILITY_KIT_MVP.md) records its scope and limits.
+
+[Final private CI 50523340539](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539) **PASSED in all four jobs**: 46 executable adversarial/unit tests; real Rust stable-compilation smoke; actual *distinct pinned November 23 and December 18 nightly* source fixture comparison with verified rustc commit hashes; original-log read-only replay on both smoke outputs; and isolated pip package installation of v0.1. The test corpus includes semantic false equivalence (two identically wrong results), unsupported decisions, invalid source hashes, malicious evidence paths, raw log tampering, Rust toolchain mismatch, build errors and source mutation. The pinned source artifact [17323828084](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50523340539/artifacts/17323828084) is a real two-Rust-version **smoke**, not a third-party analyzer upgrade.
+
+**Evidence boundary:** We have an independently re-readable user-facing compatibility report for user-supplied semantic oracles; we do **not** yet have a real non-Kani consumer integration, measured avoided maintenance labor, a user-adoption study, or any new Rust compiler public API method. The next highest-value test is to integrate one independently motivated existing Rust analyzer and record its onboarding, false alarms, unknown decisions, and actual compiler upgrade/repair consequences. The P9 typed public lookup and the original 23-line accessor remain frozen as separate historical experiments. No public submission or main-branch change.
+
+
 ## P9 internal evidence acceptance — 19 December 2026
 
 **Internal engineering gate accepted for its specified task family.** The original [P9 four-arm CI 50504149062](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50504149062) passed on both pinned Rust compilers. It compared two distinct public Kani trait-item lookup implementations: a P8-corrected version reading formatted DefId path segments, and a typed version using existing public AssocKind names with consumer-side raw-identifier normalization. Each arm ran six adversarial P6 real proof cases and eleven previously selected upstream Kani P2 regression cases. All 68 correlated case/arm results matched the preregistered expectations: 56 actual successes and twelve deliberately false proofs refuted, not 68 independent trials.

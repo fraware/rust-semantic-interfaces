@@ -3,3 +3,10 @@ __pycache__/
 *.rmeta
 results.json
 witnesses/fixtures/
+
+# Local compatibility kit outputs, package metadata and Python environments
+.compatkit-venv/
+*.egg-info/
+dist/
+compatkit-smoke-evidence/
+compatkit-pinned-evidence/
