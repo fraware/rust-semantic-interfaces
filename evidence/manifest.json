@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50504625433",
-  "inventory_sha256": "0d8e6137a763d14be4619f94b941216f01de08013fa8833868a2d724a4881416",
+  "archive_workflow_run": "50523677303",
+  "inventory_sha256": "f2afa2df2a0d1d1279bcbaffeba05b7ce3862d462e054b8c9be9280f68a05bdc",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3208,6 +3208,116 @@
       "head_sha": "05dac3ce41b74d86a89552f8b1f49c5ad66f3e42",
       "id": 50504149062,
       "name": "Private P9 typed semantic member-name lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:e36c6529229f74d21dc561d1185e0129cc7cfb162df27867cad1289d33170875",
+          "expired": false,
+          "id": 17324120193,
+          "name": "compatibility-kit-v0-smoke",
+          "path": "archives/github-actions-artifact-17324120193.zip",
+          "sha256": "e36c6529229f74d21dc561d1185e0129cc7cfb162df27867cad1289d33170875",
+          "size": 3922,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "098d702dd2fe3aad5bfd7caf839e13f87069a45f",
+      "id": 50522520335,
+      "name": "Private semantic compatibility kit acceptance",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:5f9bb9b9468bb7fee97221211c7dd23ec8d41f5ab21a721a8c7b002fecfde214",
+          "expired": false,
+          "id": 17323402589,
+          "name": "compatibility-kit-v0-smoke",
+          "path": "archives/github-actions-artifact-17323402589.zip",
+          "sha256": "5f9bb9b9468bb7fee97221211c7dd23ec8d41f5ab21a721a8c7b002fecfde214",
+          "size": 3924,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:b2ef5d8748edc229cb67d03156019e02c1eb35b5b9abd664e45b34e06d4134c6",
+          "expired": false,
+          "id": 17323606830,
+          "name": "compatibility-kit-pinned-nightlies",
+          "path": "archives/github-actions-artifact-17323606830.zip",
+          "sha256": "b2ef5d8748edc229cb67d03156019e02c1eb35b5b9abd664e45b34e06d4134c6",
+          "size": 3917,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "3d83822fc2c7aa4cedb96bebb62efd3a7c9a67f3",
+      "id": 50522707365,
+      "name": "Private semantic compatibility kit acceptance",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:ecf0a449bc85f9f6d51cd5bdd6f336f820b6a093f617169382bdb84eaded9c1e",
+          "expired": false,
+          "id": 17323383748,
+          "name": "compatibility-kit-v0-smoke",
+          "path": "archives/github-actions-artifact-17323383748.zip",
+          "sha256": "ecf0a449bc85f9f6d51cd5bdd6f336f820b6a093f617169382bdb84eaded9c1e",
+          "size": 4207,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:878bb844243b1a01b7e34556f0d200df5339f69a1ad50d7aff85bb9e85bcb4a3",
+          "expired": false,
+          "id": 17323482475,
+          "name": "compatibility-kit-pinned-nightlies",
+          "path": "archives/github-actions-artifact-17323482475.zip",
+          "sha256": "878bb844243b1a01b7e34556f0d200df5339f69a1ad50d7aff85bb9e85bcb4a3",
+          "size": 4187,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "056bdcd1474e007f1d1cac00cc46e249a2cc7779",
+      "id": 50522909014,
+      "name": "Private semantic compatibility kit acceptance",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:ec97c7eb918c87409ecb08c962f8ed20c9ed9c4563be32dd7af128fa1483edb9",
+          "expired": false,
+          "id": 17323828084,
+          "name": "compatibility-kit-pinned-nightlies",
+          "path": "archives/github-actions-artifact-17323828084.zip",
+          "sha256": "ec97c7eb918c87409ecb08c962f8ed20c9ed9c4563be32dd7af128fa1483edb9",
+          "size": 5256,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:11df310f8534af6427f9ea02b1c23dad100fbe0f24067107d359e18d47060d8a",
+          "expired": false,
+          "id": 17324231195,
+          "name": "compatibility-kit-v0-smoke",
+          "path": "archives/github-actions-artifact-17324231195.zip",
+          "sha256": "11df310f8534af6427f9ea02b1c23dad100fbe0f24067107d359e18d47060d8a",
+          "size": 5152,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "925937c261fdb36bf94e722d7f20e15dfaf4e653",
+      "id": 50523340539,
+      "name": "Private semantic compatibility kit acceptance",
       "state": "listed",
       "status": "completed"
     }
