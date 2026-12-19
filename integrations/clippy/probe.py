@@ -1,27 +1,39 @@
-"""Translate real Cargo Clippy JSON diagnostics to the compatibility-kit v1 protocol.
+"""Turn native Cargo Clippy JSON diagnostics into semantic compatibility decisions.
 
-Executes native Clippy, checks Cargo JSON events, and writes complete native
-diagnostics to stderr. This consumer-specific adapter does not modify Clippy.
+Public adapter interface:
+    python3 probe.py /path/to/Cargo.toml clippy::lint_name
+
+The included 'bad'/'good' aliases are retained solely for the pinned pilot.
+This adapter executes actual Cargo Clippy, never simulates lint decisions.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 
 LINT = "clippy::len_zero"
+LINT_CODE = re.compile(r"clippy::[a-z][a-z0-9_]*\Z")
 CRATES = {
     "bad": Path("fixtures/len_zero_bad/Cargo.toml"),
     "good": Path("fixtures/len_zero_good/Cargo.toml"),
 }
 
 
-def extract_diagnostics(output: str) -> tuple[bool, int, int]:
-    """Parse Cargo JSON-lines output; reject malformed and incomplete results."""
-    diagnostics = []
-    finished = []
+def extract_diagnostics(output: str, lint: str = LINT) -> tuple[bool, int, int]:
+    """Count unique lint *source sites*, never repeated target compilations.
+
+    If two workspace packages have the same src/lib.rs line/column,
+    their distinct Cargo package IDs preserve both findings. Identical
+    locations in a library and its test build count as one source finding.
+    """
+    if not LINT_CODE.fullmatch(lint):
+        raise ValueError(f"unsupported Clippy lint identifier: {lint!r}")
+    diagnostics: list[tuple[str, dict]] = []
+    finished: list[bool] = []
     artifacts = 0
     for line in output.splitlines():
         if not line.strip():
@@ -37,7 +49,10 @@ def extract_diagnostics(output: str) -> tuple[bool, int, int]:
             diagnostic = event.get("message")
             if not isinstance(diagnostic, dict):
                 raise ValueError("Cargo compiler-message has no valid message")
-            diagnostics.append(diagnostic)
+            package = event.get("package_id")
+            if not isinstance(package, str) or not package:
+                raise ValueError("Cargo compiler-message has no package provenance")
+            diagnostics.append((package, diagnostic))
         elif reason == "compiler-artifact":
             artifacts += 1
         elif reason == "build-finished":
@@ -48,15 +63,13 @@ def extract_diagnostics(output: str) -> tuple[bool, int, int]:
         raise ValueError(f"Clippy did not report one successful build: {finished}")
     if not artifacts:
         raise ValueError("Clippy produced no compiler artifact")
-    if any(d.get("level") == "error" for d in diagnostics):
+    if any(d.get("level") == "error" for _, d in diagnostics):
         raise ValueError("Clippy reported a compiler error")
-    # Cargo --all-targets invokes Clippy for library and test targets. A
-    # diagnostic at the same original source span is one user-facing finding,
-    # even when multiple compilation targets emit it. Distinct spans count.
-    sites: set[tuple[str, int, int]] = set()
-    for diagnostic in diagnostics:
+
+    sites: set[tuple[str, str, int, int]] = set()
+    for package, diagnostic in diagnostics:
         code = diagnostic.get("code")
-        if not isinstance(code, dict) or code.get("code") != LINT:
+        if not isinstance(code, dict) or code.get("code") != lint:
             continue
         spans = diagnostic.get("spans")
         if not isinstance(spans, list):
@@ -72,19 +85,37 @@ def extract_diagnostics(output: str) -> tuple[bool, int, int]:
                 or type(line) is not int or line < 1
                 or type(column) is not int or column < 1):
             raise ValueError("selected lint has malformed primary source location")
-        sites.add((path, line, column))
+        sites.add((package, path, line, column))
     lint_count = len(sites)
     return lint_count > 0, lint_count, len(diagnostics)
 
 
+def _arguments(argv: list[str], working_dir: Path) -> tuple[Path, str]:
+    """Permit fixture aliases or one caller-specified manifest and lint."""
+    if len(argv) == 1 and argv[0] in CRATES:
+        manifest = working_dir / CRATES[argv[0]]
+        lint = LINT
+    elif len(argv) == 2:
+        manifest = Path(argv[0])
+        if not manifest.is_absolute():
+            manifest = working_dir / manifest
+        lint = argv[1]
+    else:
+        raise ValueError("usage: python3 probe.py Cargo.toml clippy::lint_name")
+    if not LINT_CODE.fullmatch(lint):
+        raise ValueError(f"invalid Clippy lint code {lint!r}")
+    manifest = manifest.resolve(strict=True)
+    if not manifest.is_file() or manifest.name != "Cargo.toml":
+        raise ValueError(f"expected existing Cargo.toml manifest, got {manifest}")
+    return manifest, lint
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) != 1 or argv[0] not in CRATES:
-        print(f"usage: python3 probe.py {'|'.join(CRATES)}", file=sys.stderr)
-        return 2
     working_dir = Path(__file__).resolve().parent
-    crate = working_dir / CRATES[argv[0]]
-    if not crate.is_file():
-        print(f"missing Clippy fixture: {crate}", file=sys.stderr)
+    try:
+        crate, lint = _arguments(argv, working_dir)
+    except (OSError, ValueError) as exc:
+        print(f"invalid Clippy consumer request: {exc}", file=sys.stderr)
         return 2
     with tempfile.TemporaryDirectory(prefix="rust-compat-clippy-") as target:
         args = [
@@ -113,24 +144,23 @@ def main(argv: list[str]) -> int:
         print("Clippy did not complete successfully", file=sys.stderr)
         return 3
     try:
-        hit, count, messages = extract_diagnostics(proc.stdout)
+        hit, count, messages = extract_diagnostics(proc.stdout, lint)
     except ValueError as exc:
         print(f"invalid Clippy evidence: {exc}", file=sys.stderr)
         return 3
+    print(json.dumps({
+        "schema_version": 1,
+        "decisions": {
+            f"{lint}.present": hit,
+            f"{lint}.count": count,
+        },
+        "unsupported": [],
+    }, sort_keys=True))
     print(
-        json.dumps(
-            {
-                "schema_version": 1,
-                "decisions": {
-                    "clippy::len_zero.present": hit,
-                    "clippy::len_zero.count": count,
-                },
-                "unsupported": [],
-            },
-            sort_keys=True,
-        )
+        f"PARSED_CLIPPY_MESSAGES {messages}; SELECTED_LINT {lint}; "
+        f"UNIQUE_SOURCE_FINDINGS {count}",
+        file=sys.stderr,
     )
-    print(f"PARSED_CLIPPY_MESSAGES {messages}; SELECTED_LINT_COUNT {count}", file=sys.stderr)
     return 0
 
 
