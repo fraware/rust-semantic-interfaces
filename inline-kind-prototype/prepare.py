@@ -16,7 +16,9 @@ paths={
 }
 for path,hash in paths.items():
     p=repo/path
-    assert subprocess.check_output(["git","-C",str(repo),"hash-object",path],text=True).strip()==hash, path
+    pristine=subprocess.check_output(["git","-C",str(repo),"show","HEAD:"+path])
+    pristine_hash=subprocess.check_output(["git","hash-object","--stdin"],input=pristine,text=True).strip()
+    assert pristine_hash==hash, ("unexpected upstream blob",path,pristine_hash)
 
 interface=repo/"compiler/rustc_public/src/compiler_interface.rs"
 s=interface.read_text()
@@ -55,5 +57,8 @@ subprocess.run(["git","-C",str(repo),"diff","--check"],check=True)
 diff=subprocess.check_output(["git","-C",str(repo),"diff","--",
       "compiler/rustc_public/src/compiler_interface.rs",
       "compiler/rustc_public/src/ty/def.rs"],text=True)
-assert "is_inline_const_block" in diff and "required_consts" not in diff
+# The previous 23-line candidate also modifies compiler_interface.rs. Thus
+# this Git diff includes both independent experimental patches.
+assert "is_inline_const_block" in diff and "required_consts" in diff
+assert diff.count("is_inline_const_block")>=2
 (out/"additional-inline-kind.patch").write_text(diff)
