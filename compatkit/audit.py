@@ -39,7 +39,10 @@ def _digest(file: Path) -> str:
 def _get(root: Path, relative: str) -> Path:
     if not isinstance(relative, str) or not relative:
         raise EvidenceError("evidence log path missing")
-    candidate = (root / relative).resolve(strict=True)
+    try:
+        candidate = (root / relative).resolve(strict=True)
+    except OSError as exc:
+        raise EvidenceError(f"missing evidence log {relative}: {exc}") from exc
     if not candidate.is_relative_to(root) or not candidate.is_file():
         raise EvidenceError(f"unsafe or missing evidence log: {relative}")
     return candidate
@@ -214,6 +217,16 @@ def verify_evidence(directory: Path) -> dict[str, Any]:
         results = evidence.get("cases")
         if not isinstance(results, list) or len(results) != len(cases):
             raise EvidenceError(f"{ident}: missing case observations")
+        reported_changed = evidence.get("changed_inputs", [])
+        if (not isinstance(reported_changed, list)
+                or any(name not in [p["path"] for p in inputs] for name in reported_changed)):
+            raise EvidenceError(f"{ident}: invalid changed-source indicator")
+        if (blockage is None and reported_changed
+                and all(r.get("status") == "blocked"
+                        and r.get("blocked_by") == "input_changed" for r in results)):
+            # We can verify this report is internally consistent, but archived
+            # source hashes do not independently attest deleted/mutated files.
+            blockage = "input_changed"
         checked = []
         for case, record in zip(cases, results, strict=True):
             if blockage is not None:
@@ -226,10 +239,7 @@ def verify_evidence(directory: Path) -> dict[str, Any]:
             else:
                 checked.append(_case(root, ident, case, record))
                 verified_logs += 2
-        changed = evidence.get("changed_inputs", [])
-        if (not isinstance(changed, list)
-                or any(name not in [p["path"] for p in inputs] for name in changed)):
-            raise EvidenceError(f"{ident}: invalid changed-source indicator")
+        changed = reported_changed
         derived = ("input_changed" if changed else blockage if blockage is not None
                    else "pass" if all(c["status"] == "pass" for c in checked) else "fail")
         if evidence.get("status") != derived:
