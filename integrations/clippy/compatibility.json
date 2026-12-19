@@ -37,7 +37,8 @@
       "argv": [
         "python3",
         "probe.py",
-        "bad"
+        "fixtures/len_zero_bad/Cargo.toml",
+        "clippy::len_zero"
       ],
       "expected": {
         "decisions": {
@@ -51,7 +52,8 @@
       "argv": [
         "python3",
         "probe.py",
-        "good"
+        "fixtures/len_zero_good/Cargo.toml",
+        "clippy::len_zero"
       ],
       "expected": {
         "decisions": {
