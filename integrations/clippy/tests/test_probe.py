@@ -38,7 +38,7 @@ class ClippyAdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as working:
             root = Path(working)
             file = root / "Cargo.toml"
-            file.write_text("[package]\\nname = \\"example\\"\\nversion = \\"0.1.0\\"\\n")
+            file.write_text("[package]\nname = \"example\"\nversion = \"0.1.0\"\n")
             resolved, lint = _arguments(["Cargo.toml", "clippy::len_zero"], root)
             self.assertEqual(resolved, file.resolve())
             self.assertEqual(lint, LINT)
