@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 92,
+  "snapshot_count": 95,
   "runs": [
     {
       "id": 49208095400,
@@ -736,6 +736,30 @@
       "name": "Private C1 inline kind reference audit",
       "head_sha": "8bfd6ff855a41c1ee972698962232d686690befe",
       "head_branch": "review/c1-inline-kind-reference-audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50465403993,
+      "name": "A4 representative smallvec cost complete campaign",
+      "head_sha": "b5e3f4ca473670f8eb1b20e10707eed3bd315b28",
+      "head_branch": "review/a4-smallvec-cost-complete",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50465453642,
+      "name": "A4 representative smallvec cost complete campaign",
+      "head_sha": "50d48eae66f4732d9ef15910494aecabf14d01b2",
+      "head_branch": "review/a4-smallvec-cost-complete",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50469240411,
+      "name": "A4 complete-campaign evidence replay",
+      "head_sha": "d3eea04a21acbcdcf3180db1bcb1d3869313aa7b",
+      "head_branch": "review/a4-smallvec-cost-complete-analysis",
       "status": "completed",
       "conclusion": "success"
     }
