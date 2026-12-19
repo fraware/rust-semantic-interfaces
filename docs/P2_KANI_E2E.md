@@ -44,3 +44,17 @@ Independent human review and the real Kani/rustc_public owner acceptance gates r
 Initial [run 50494577696](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50494577696), at private source a5adf492a8f0715432f96a01b7e9610298a8aef8, compiled the original Kani binary, installed CBMC and completed **eight** registered positive harnesses with SUCCESSFUL verdicts and individually successful property checks. The ninth requested selector, `qualified_default_contract`, also matched `unqualified_default_contract` because plain `--harness` is a substring filter. The independent result checker rejected the unexpectedly selected two harnesses. This is a **selection failure**, not a negative verifier result or demonstrated regression in the public interface; the modified Kani arm had not been reached.
 
 The pinned Kani source explicitly supports `--exact` with `--harness` for fully qualified names (crate-root names for these fixtures). The retry changed only the harness selection argument by adding `--exact` in the runner, leaving all ten registered upstream fixtures, hashes, proof harness names, expectations, toolchain and negative mutation identical. The initial failed run and original artifact 17312008342 (advertised digest sha256:88d661e13467920b04867781fb63f86866b3f6c57afb6516fd180e6f03625dcd) are retained. The corrected run is a new execution, not a reinterpretation of the failed raw output. No conclusions are drawn about the second arm until that execution completes.
+
+
+## Final exact-harness execution — 19 December 2026
+
+**Passed:** [CI run 50494919158](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50494919158), job 155805472201, evaluated source [200c96b](https://github.com/fraware/rust-semantic-interfaces/commit/200c96b4528ff450b3d2f579a68d3d46343d660f). The only test-selection change since the unsuccessful first run was to use the independently documented Kani exact-match mode, \`--harness NAME --exact\`. All original case files, Git hashes, acceptance conditions and negative mutation were unchanged.
+
+- The original pinned Kani binary passed ten selected upstream proof harnesses, and its deliberately incorrect stub assertion produced an actual FAILED verification with a failed property and nonzero exit.
+- The two-site public-interface resolver was compiled and the modified Kani binary passed the same ten proof harnesses; the same deliberate error was also refuted.
+- All eleven selected outcome records matched across both arms; strict single-harness, property-status, final-verdict and source-hash checks passed. Thirteen Python negative-control tests passed.
+- Original compiler SHA-256: b5eea81314057506fec213eff84c997e2f3c12ae006d22d5b0fc7b3a6c567245.
+- Modified compiler SHA-256: e99007b76bcb28b807364ca3874bc6c7248e2782463f07e3fd689500201f1352. The binaries are distinct.
+- Original workflow artifact: GitHub ID 17312113904; advertised ZIP digest SHA-256 7ff2c6697d81d942f1bccf2abd795737eff3c15e68dddd034848d15580092dcb; 72,469 bytes. Independent archival byte verification will be reported separately.
+
+**Limitation:** same toolchain, two sequentially compiled Kani source arms on one runner, ten fixed real upstream regression harnesses and a disclosed intentionally failing assertion. This establishes selected end-to-end Kani+CBMC result preservation, not a population-wide soundness or completeness claim. Prior selection failure [50494577696](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50494577696) and its artifact remain preserved.
