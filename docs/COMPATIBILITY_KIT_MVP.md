@@ -81,3 +81,8 @@ Criteria 1 and the local execution machinery have controlled test evidence; crit
 For the next pilot, record the number of adapter lines, manual installation steps, actual time to first useful report, any required privileged operations, false positives, unclassified cases, and diagnosed regression value. If other existing tools perform the same operation with less user effort, reuse or contribute to their ecosystem when appropriately authorized instead of expanding a competing framework.
 
 Keep all changes private and do not touch the frozen provider candidate or main. Upstream submission and public distribution need separate human policy/licensing decisions.
+
+
+## P10 actual native tool integration (19 December)
+
+[Clippy](../integrations/clippy/README.md) and [Kani](../integrations/kani/README.md) are the first two actual Rust analysis tools executed through the compatibility kit after v0.1. Clippy's generic adapter takes a real Cargo manifest and lint code; its native JSON diagnostics were matched on both pinned compilers, with a deliberate source change independently detected as a semantic regression. Kani built source-pinned stock upstream code and CBMC 6.11.0, then checked seven genuine proof obligations per compiler, including one expected failed assertion. Final successful CIs are [Clippy 50526592571](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50526592571) and [Kani 50525964334](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50525964334). All original failed adapter iterations remain archived. This is a more useful validation of the kit's common protocol, while no independent maintainer adoption or labor-saving result has been observed. [P10 detailed record](COMPATIBILITY_KIT_P10_CONSUMERS.md).

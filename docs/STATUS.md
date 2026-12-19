@@ -1,5 +1,14 @@
 # Status — strategic checkpoint 19 December 2026
 
+## P10: first two native analysis consumers (19 December 2026)
+
+The Compatibility Kit now has end-to-end integrations with **two real existing Rust tools**, not only a purpose-built runtime fixture. [Clippy](../integrations/clippy/README.md) runs its native Cargo JSON lints on two compiler pins and a deliberate source-change control; [stock Kani](../integrations/kani/README.md) builds its pinned upstream source and runs actual CBMC proofs, including a deliberately refuted assertion. The same kit manifest and evidence auditor support both.
+
+[Final Clippy CI 50526592571](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50526592571) passed: 19 parser/selector controls, four native positive/negative Clippy decisions, two deliberately changed-source regressions detected, two unchanged controls, and independent replay of both reports. [Kani CI 50525964334](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50525964334) passed: 12 native-output parser controls, **14 genuine proof outcomes** across two pinned Kani/compiler pairs, including two intentionally FAILED proof obligations, and independent replay of all outputs. Original CI failures are retained.
+
+The Clippy adapter now accepts any Cargo manifest path and a Clippy lint identifier. These integrations are **project-owned pilot adapters**, not official upstream adoption, evidence that the projects saved engineer time, or a landed upgrade compatibility claim. The first actionable next task is to test the reusable adapter on a different existing Cargo project and quantify actual integration overhead. [P10 results and cost limitations](COMPATIBILITY_KIT_P10_CONSUMERS.md).
+
+
 ## Current execution priority — first usable Rust compatibility toolkit
 
 **19 December 2026.** A new private developer-facing artifact, the [Rust Semantic Compatibility Kit v0.1](../compatkit/README.md), implements a source-pinned, task-relative semantic verification workflow. The [full executable research/product decision](COMPATIBILITY_KIT_MVP.md) records its scope and limits.

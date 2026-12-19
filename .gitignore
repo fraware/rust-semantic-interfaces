@@ -10,3 +10,7 @@ witnesses/fixtures/
 dist/
 compatkit-smoke-evidence/
 compatkit-pinned-evidence/
+
+# Native consumer pilots generate source checkouts and Cargo lock files
+integrations/kani/_work/
+integrations/clippy/fixtures/**/Cargo.lock

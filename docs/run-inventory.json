@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 120,
+  "snapshot_count": 134,
   "runs": [
     {
       "id": 49208095400,
@@ -960,6 +960,118 @@
       "name": "Private semantic compatibility kit acceptance",
       "head_sha": "925937c261fdb36bf94e722d7f20e15dfaf4e653",
       "head_branch": "review/compatibility-kit-mvp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50525489097,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "4691b524b981c30c32b07a13ad1194f98308a8d5",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50525709881,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "7b5404e40a8d4b3c60f221ed72e9c3606408f01a",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50525770580,
+      "name": "Private P10 real Kani and CBMC compatibility consumer",
+      "head_sha": "6c2766f56ebc210b845b4882986148dac792fa10",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50525899750,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "52b6872a182688b19e8543c91c756fd53ade4350",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50525915134,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "ff6c49eb3c83e5756d4cbb1b630ea57017227a9e",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50525964333,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "f136b7fe1b717e3a9488e1370d01c057d01a5896",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50525964334,
+      "name": "Private P10 real Kani and CBMC compatibility consumer",
+      "head_sha": "f136b7fe1b717e3a9488e1370d01c057d01a5896",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50526097550,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "7e0c6acbd42fe36e122dd625ed172628f3ef332a",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50526456173,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "c361014d4aaa3cd1be25075a590940aafb1f9942",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50526489460,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "77e35926cada08726dcf8a59419ceb2bdcbd9055",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50526507418,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "4b868660d3f650afbe2827f4f9dafcbd655525cf",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50526545102,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "9484077fc753741b25e83bf75d5144249fc29d67",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50526574326,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "50aa73e33a437a6ad01add8b1d6f9e06e1080213",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50526592571,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "head_sha": "3423423b6ced37ac8290ba465b0a978d3d592717",
+      "head_branch": "review/compatibility-kit-consumer-pilots",
       "status": "completed",
       "conclusion": "success"
     }

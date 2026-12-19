@@ -175,3 +175,27 @@ upstream Rust compatibility guarantee.
 
 For research history see [the project status](../docs/STATUS.md) and
 [roadmap](../docs/ROADMAP_2027.md). The original P0–P9 evidence is unchanged.
+
+
+## Validated native tool integrations — P10
+
+Two real Rust tool integrations reuse the same v1 task-relative manifest and
+independent verifier, while retaining their native diagnostics:
+
+- [Clippy reusable adapter](../integrations/clippy/README.md): accepts a Cargo
+  manifest path and a selected Clippy lint code, executes actual Clippy across
+  both pinned compilers, deduplicates compiler-target repetitions by original
+  package and source location, and demonstrates a real mutated-source semantic
+  regression. Final [CI 50526592571](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50526592571)
+  passed.
+- [Stock Kani+CBMC adapter](../integrations/kani/README.md): builds exact
+  upstream Kani source and verifies its existing proof harnesses, with six
+  successful and one deliberately refuted proof per compiler pin. Final
+  [CI 50525964334](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50525964334)
+  passed.
+
+These are *reference adapters in this repository*. A Python package install
+alone installs the core kit, not the integration fixtures or pinned Kani
+source. The Clippy adapter has a generic manifest+lint invocation; Kani's
+heavy example has a predefined pinned upstream harness corpus. Neither tool
+project has independently adopted this kit. See [P10 acceptance](../docs/COMPATIBILITY_KIT_P10_CONSUMERS.md).
