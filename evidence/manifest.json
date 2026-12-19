@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50121212680",
-  "inventory_sha256": "236c4a1026a85db6fed4f0abf09f43abd36210530b824d99a1c7f76879352478",
+  "archive_workflow_run": "50464243516",
+  "inventory_sha256": "c9f7578b88c32f13132d26a3a1af92be911e68ce05eefa39f66d6ff53c58adf9",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2329,6 +2329,176 @@
       "head_sha": "b6dbb14bff8985962ce9be1b58621359b6583b4a",
       "id": 50120750412,
       "name": "C1 public-algorithm placement sensitivity",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:935d97f5b28c336f91314f0f47054ece3b6fc8b26f6023c11d7b1301a5d1fe50",
+          "expired": false,
+          "id": 17299728409,
+          "name": "contextual-worklist-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17299728409.zip",
+          "sha256": "935d97f5b28c336f91314f0f47054ece3b6fc8b26f6023c11d7b1301a5d1fe50",
+          "size": 1190,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:885475f1abf68d961ae75bdfdca29868b0611e76e3b9dd97e7f15e8bb1bab69d",
+          "expired": false,
+          "id": 17299812061,
+          "name": "contextual-worklist-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17299812061.zip",
+          "sha256": "885475f1abf68d961ae75bdfdca29868b0611e76e3b9dd97e7f15e8bb1bab69d",
+          "size": 1189,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "b77c26fd6976ca4f3de5b2b6380d4716a236505f",
+      "id": 50463301448,
+      "name": "C1 contextual current worklist equivalence and conservative fallback",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:b397faf4ebba1594c19218f76b85ff36077bc41bd03fdab53a202386d37fef4f",
+          "expired": false,
+          "id": 17299532912,
+          "name": "contextual-worklist-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17299532912.zip",
+          "sha256": "b397faf4ebba1594c19218f76b85ff36077bc41bd03fdab53a202386d37fef4f",
+          "size": 79716,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:38d635b0a66afddd22c6ceeca4209d69dab2cce8fcf21dbab1a475827088e1a0",
+          "expired": false,
+          "id": 17300065790,
+          "name": "contextual-worklist-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17300065790.zip",
+          "sha256": "38d635b0a66afddd22c6ceeca4209d69dab2cce8fcf21dbab1a475827088e1a0",
+          "size": 80075,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "191d671628ad8f7fb4acc82a067844c2adde7b6c",
+      "id": 50463454036,
+      "name": "C1 contextual current worklist equivalence and conservative fallback",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:0a8ed721464f1e7f88fa6365dcde83d35ba45a23103a7c1666522b84cf7f314a",
+          "expired": false,
+          "id": 17298929491,
+          "name": "inline-kind-prototype-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17298929491.zip",
+          "sha256": "0a8ed721464f1e7f88fa6365dcde83d35ba45a23103a7c1666522b84cf7f314a",
+          "size": 1217,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:b7a7a8f663ce231787d2af6a8e1fa110c42da4d5ebd97883f3cbf25f057f8e90",
+          "expired": false,
+          "id": 17300047114,
+          "name": "inline-kind-prototype-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17300047114.zip",
+          "sha256": "b7a7a8f663ce231787d2af6a8e1fa110c42da4d5ebd97883f3cbf25f057f8e90",
+          "size": 1214,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "4b67631b30e6c87b8d17a8a10de01294b705dae5",
+      "id": 50463671137,
+      "name": "C1 experimental typed inline kind public boundary",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:3ecad4ff9230e10060d9f771879dee30aaab33ca0ee13aede61b47992cbac7e4",
+          "expired": false,
+          "id": 17299946963,
+          "name": "inline-kind-prototype-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17299946963.zip",
+          "sha256": "3ecad4ff9230e10060d9f771879dee30aaab33ca0ee13aede61b47992cbac7e4",
+          "size": 1419,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:85a81fd2e9d415dcb0d5587efa23aced2f8d326d96a1d43844bd45c77954818f",
+          "expired": false,
+          "id": 17300071864,
+          "name": "inline-kind-prototype-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17300071864.zip",
+          "sha256": "85a81fd2e9d415dcb0d5587efa23aced2f8d326d96a1d43844bd45c77954818f",
+          "size": 1417,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "bd9fb1c7f63ef714e33de2f4c2b55b7d01ec6c3f",
+      "id": 50463808692,
+      "name": "C1 experimental typed inline kind public boundary",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:e5c485ec54a33a1212caf7fcbb96bbe77fcaf61d85cb09f20660718b133b8d50",
+          "expired": false,
+          "id": 17299769398,
+          "name": "inline-kind-prototype-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17299769398.zip",
+          "sha256": "e5c485ec54a33a1212caf7fcbb96bbe77fcaf61d85cb09f20660718b133b8d50",
+          "size": 88458,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:07c11dcf856e6fe011ba32945e77edde6fb37623b22f2e708786ae8224952295",
+          "expired": false,
+          "id": 17300405422,
+          "name": "inline-kind-prototype-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17300405422.zip",
+          "sha256": "07c11dcf856e6fe011ba32945e77edde6fb37623b22f2e708786ae8224952295",
+          "size": 88067,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "6e905e401d30ca1044e2f98aa8d1a31ebe8db5a1",
+      "id": 50463842847,
+      "name": "C1 experimental typed inline kind public boundary",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:4b106edaaa618014d236ddea540a3e811bd8d2193c4b0864ff101d1c420767ad",
+          "expired": false,
+          "id": 17299559734,
+          "name": "inline-kind-evidence-replay",
+          "path": "archives/github-actions-artifact-17299559734.zip",
+          "sha256": "4b106edaaa618014d236ddea540a3e811bd8d2193c4b0864ff101d1c420767ad",
+          "size": 1962,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "dcaaf2420f80aff52d7e7ebbd2aabdc17bf8ab97",
+      "id": 50464011554,
+      "name": "C1 inline kind immutable evidence replay",
       "state": "listed",
       "status": "completed"
     }
