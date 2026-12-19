@@ -33,3 +33,6 @@ Stop/revise criteria: wrong selected item, failed expected negative control, abs
 
 
 **Internal decision status:** P0–P4 retain their narrowly scoped technical acceptance as recorded. P5's runtime-exposure and fault-sensitivity gate now passes both its own experiment [50500916508](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50500916508) and separate original-byte replay [50501522075](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501522075). This is an objective research check, not a claim that the project owner performed an additional manual source audit. The next unproven concerns are unseen identifier-semantic cases, net cost under landed evolution, and full independent consumer authority. The team owns all such acceptance work; external organizations are not a prerequisite for internal decisions.
+
+
+**P6 gate:** Not accepted as a verifier-parity result. The preregistered challenge failed in stock Kani before any modified arm, on both pinned toolchains. Accept the negative baseline *observation*, with the original diagnostics and source identity, as evidence motivating a separate root-cause study; do not claim a positive P6 compiler equivalence result. Internal acceptance is a test-specific decision, not a requirement for positive outcomes or outside sign-off.

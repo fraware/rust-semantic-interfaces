@@ -83,3 +83,8 @@ See [Inline-constant information](docs/INLINE_CONST_SEMANTICS.md) for the full c
 
 
 P5 independent original-archive replay [passed](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501522075); 195 artifact ZIPs from 111 terminal runs [preserved and integrity-verified](evidence/verification-report.json). No new compiler API method or public upstream submission.
+
+
+### P6 negative identifier-resolution case — 19 December 2026
+
+A newly registered real Kani semantic challenge identified a baseline limitation. The original, unchanged Kani compiler at both the November source pin and the proposed December pin rejected qualified trait-method stub attributes naming r#async, reporting that r#async was missing from Alpha and Beta. Both [original attempt 50501829136](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501829136) and [diagnostic retry 50502101625](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50502101625) failed *before the public-interface refactor was applied*. The retry changed only diagnostic printing. The expected proof outcomes were not altered, and no positive or negative CBMC result was accepted. This is a true unresolved baseline capability gap, not evidence against the already validated P1 refactor. [P6 source, exact errors and stop rule](docs/P6_IDENTIFIER_SEMANTICS.md).
