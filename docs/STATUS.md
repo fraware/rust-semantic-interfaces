@@ -1,8 +1,10 @@
-# Status — updated 19 December 2026
+# Status — strategic checkpoint 19 December 2026
 
 At the 15 December consolidation checkpoint, 17 PRs were open and draft, none merged; main was 4993317e979c2e633c5e0cca89cd611a62312e50. The consolidated snapshot preserves those branches and does not change main. See source-inventory.json and run-inventory.json.
 
 **Current A4 outcome:** two complete matched external Smallvec campaigns and the raw-evidence replay passed. See [A4_COMPLETE_RESULTS.md](A4_COMPLETE_RESULTS.md). Human overhead budget and independent acceptance remain open.
+
+**Active program:** [Roadmap v2](ROADMAP_2027.md). Technical measurement and exact local classification evidence are established within frozen scope. Independent demand, ownership, reduced maintenance labor, external reproduction and scientific novelty are unestablished. [Kani #5344](UPGRADE_CASE_5344.md) is a negative direct-extraction repair case (source audit passed).
 
 | Gate | State | Evidence |
 |---|---|---|
@@ -81,3 +83,9 @@ Corrected stock ABI replication 50110534255 passed both stock compilers (84 sign
 Latest audit: [50464411010](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50464411010) passed fresh checkout of all 159 original ZIPs/91 historical runs, 122 unchanged source blobs/modes, 98 relative links and selected observation/gate checks; audit artifact archived on next refresh, not included in 91-run snapshot. Details: [INLINE_CONST_SEMANTICS.md](INLINE_CONST_SEMANTICS.md).
 
 **19 December A4 update:** Two complete representative Smallvec campaigns, [primary 50465403993](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50465403993) and [separate duplicate 50465453642](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50465453642), all 12 six-order blocks passed. [Frozen raw replay 50469240411](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50469240411) passed both campaigns and 4/4 analysis tests each; selected harness outcomes and source/tool provenance preserved. Primary C/A wall ratios build/cold/warm 1.016246/0.962743/0.986392, duplicate 1.038863/0.991827/0.996958; descriptive paired intervals in [A4_COMPLETE_RESULTS.md](A4_COMPLETE_RESULTS.md). The old five-block failure remains archived; no selective repair, no pooling. Selected workload measurement **complete**, human overhead budget/actual maintenance benefit **open**.
+
+## Strategic reset — 19 December 2026
+
+**[Program strategy v2](ROADMAP_2027.md)** is the active prioritization and stop-rule document; historical experiments and former plan remain archived. The primary next gate is a human-confirmed, independently useful consumer task and a provider-side contract owner. This must precede further public API expansion. A source-only proposed compiler-upgrade audit [Kani #5344](UPGRADE_CASE_5344.md) passed [CI 50473843186](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50473843186): 25 commits, 32 modified paths, unchanged `body_has_generic_const_block` implementation, zero changed direct `required_consts` extraction lines. This is negative evidence for **direct extraction repair avoidance in that proposal**, not measured maintenance savings, a merged upstream change, or a full migration. The first audit run 50473806766 failed due to a GitHub token expression error before source validation; its provenance is preserved.
+
+The exact original 23-line candidate stays frozen. A4 Smallvec selected-workload performance is measured and archived; human-defined overhead acceptance is open. The 37 historical private draft PRs are experiment records, not output goals. No public comment, reviewer request, or `main` change has been authorized. Responsible Rust/Kani adoption and scientific novelty are separate open gates.

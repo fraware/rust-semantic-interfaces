@@ -1,3 +1,5 @@
+> **Active priorities changed on 19 December 2026:** [The Rust semantic interfaces program — execution strategy v2](ROADMAP_2027.md) governs forward-looking priorities, stop rules and human decisions. This document preserves the original technical plan and its history.
+
 # Execution roadmap and decision gates
 
 Originally frozen 15 December 2026; updated checkpoint 19 December 2026. Priorities below supersede open-ended expansion of experimental APIs. P0 means immediately blocking technical closure; P1 adoption/review; P2 scientific differentiation. Work is evidence-driven, not a promise of future delivery. No new PR solely to increase volume. Each gate must have a pinned revision, raw evidence, explicit falsification condition and human review status.

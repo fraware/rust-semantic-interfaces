@@ -1,0 +1,89 @@
+# The Rust semantic interfaces program — execution strategy v2
+
+**Decision date:** 19 December 2026. **Status:** Private research. This document supersedes priorities in `ROADMAP.md` where they conflict; it does not erase historical commitments, authorize upstream submissions, or imply any external review has occurred.
+
+## North star and the strategic constraint
+
+**Build the smallest trustworthy semantic infrastructure that makes independent experimentation in complex computational systems measurably more possible, while lowering coupling and maintenance costs.**
+
+Rust and Kani are our first industrial test. Our current 23-line `DefId::required_consts` accessor is an experimental *observation boundary*, not a standalone platform. The broader ambition is independent consumers that formulate new analyses and survive provider evolution under explicit contracts, checked against the compiler's authoritative semantics. It is not to fork Rust, maximize exported compiler state, or maintain our own substitute interface when the Rust ecosystem already has a viable owner.
+
+The central operational question is **what new useful downstream work occurs under a frozen producer interface, and what real adaptation burden disappears?** Until independently demonstrated, reduced coordination remains a hypothesis. Semantic fidelity, coverage, cost, consumer independence, public API suitability, adoption and scientific novelty are distinct results.
+
+## Baseline: evidence already earned
+
+- The original 23-line public accessor preserves the selected required-constant operands; A1–A3 passed their frozen selected-scope gates. It removes one direct internal extraction call while retaining internal traversal and other dependencies.
+- Two pinned compiler revisions and three real libraries supported detailed projection, availability and contextual-classification experiments. Their applicability beyond these selected cases is unestablished.
+- A separately compiled typed public consumer reproduced 2,022 historical local decisions and 1,010 historical whole-root decisions. The current contextual implementation reproduced 2,686 observed substituted parameter-flag computations. Withholding inline-const classification caused 103 additional conservative positive root classifications in the selected 499 real roots per compiler revision. A separate *private* prototype of `ConstDef::is_inline_const_block` reproduced 1,010 current whole-root decisions and 2,022 local decisions. It was **not** submitted or validated for upstream stability.
+- Two distinct six-block Smallvec campaigns passed all 108 selected application verification executions, and the original raw replay and archive integrity checks passed. This characterizes a pinned workload; no stakeholder has accepted a cost budget.
+- Existing E8 Lean theorems establish ordinary abstract results and do not verify Rust code or imply new mathematics. The prior-art screen identifies substantial results in abstraction, determinacy, interfaces and optimal observations.
+- A historical Kani upgrade screen found **no established avoided extraction repair**. We must treat this as substantive negative evidence.
+- The entire private experimental archive is versioned and checked. `main` and the original candidate stay frozen. The growing private draft-PR set is an evidence history, **not** a measure of progress.
+
+## Program outcomes and concrete falsification
+
+| Outcome | Positive evidence | What does **not** qualify | Stop/pivot rule |
+|---|---|---|---|
+| **S1 — Contract utility** | A real downstream task requires a precisely identified semantic distinction, and a responsible provider reviewer agrees on an appropriate contract and test scope. | Self-identified API gap, line count, or tests written for the proposed accessor. | If existing public APIs suffice or provider owners judge the added maintenance unjustified, do not advance this API. |
+| **S2 — Independent consumer progress** | A separately compiled consumer implements a meaningful task change under a frozen provider surface, keeps all direct privileged semantic queries out of its restricted component, and reproduces an independent reference with explicit unknown/coverage accounting. | A driver that supplies the answer via internal oracle, snapshot replay, or local predicate equality alone. | If a privileged side input is necessary, record the missing contract and classify the task as blocked. |
+| **S3 — Reduced evolution coupling** | A real provider upgrade and a real consumer change are audited independently, with matched source/build/outcome evidence; an observable repair or dependency burden disappears, after counting provider contract maintenance. | Fewer lines, fewer mentions of `rustc_private`, or attributing unrelated repairs to the accessor. | A zero-benefit or negative net-benefit finding halts claims of maintenance reduction and may end the proposal. |
+| **S4 — Responsible adoption** | A human independently understands/reproduces key claims, an authorized reviewer supports the scope, applicable contribution policy is satisfied, and a real downstream project adopts or trials the contract. | AI-authored public outreach, private PR counts, or GitHub CI success alone. | No upstream submission or merge before explicit human decision. |
+| **S5 — Defensible scientific contribution** | A result or counterexample that surpasses known abstraction/interface/evolution baselines under exact assumptions, supported by a second genuinely independent substrate. | Repackaging standard query determinacy, information hiding or full abstraction under a new name. | If novelty fails, publish only a proportionately scoped engineering case study under applicable authoring policies. |
+
+## The next 90 days: four bounded workstreams
+
+### Workstream 0 — Contract ownership and actual demand (critical path)
+
+**Days 0–14.** Prepare one human-facing *private briefing*, not a generated public message, including the exact 23-line patch, specification, three-arm stock control, representative benchmark, known failures, remaining internal dependencies, and the separately evaluated inline-kind alternative. The human project owner should personally understand the implementation and policies before any external communication.
+
+Ask an actual Kani tool developer and a `rustc_public` interface owner, using human-authored language, which precise semantic task is currently blocked, whether the existing public visitor/driver already solves it, what contract they would maintain, and what compatibility/overhead budgets are defensible. Record distinct answers, uncertainty and negative feedback. A user study or prearranged review is not something a private AI-run CI can substitute.
+
+**Gate:** one independently confirmed task and one plausible provider-side contract owner. If absent, archive the candidate as a well-validated engineering experiment and redirect to another documented bottleneck.
+
+### Workstream 1 — Real evolution, not hypothetical savings (first autonomous technical gate)
+
+**Days 0–21.** Audit an actual Kani compiler-upgrade proposal against an immutable source snapshot, explicitly checking extraction paths, retained internal dependencies and test changes. The first observational case is upstream PR #5344: base `9bf41c80c4f6aa222b437f0bcf80d15c632b2867`, head `e5998cb6b4294dc57ae6c0f9fa95474832b7c632`, opened 18 December and currently proposed rather than merged. A read-only automated source audit with negative-control tests is implemented in `evolution/upgrade_audit.py` on a separate private branch; no upgrade labor savings will be imputed from an unchanged classifier.
+
+Follow with a *prospectively frozen* chronological selection of the first qualifying later provider/interface change **after this cutoff**. Track every screened candidate and reason for exclusion. The experimental unit is a versioned upstream change and the associated consumer adaptation, **not** a CI job or source line. Separate the cost of the new public contract from any removed internal dependency. Actual human repair time is unknown until measured independently; source diff counts are structural proxies.
+
+**Gate:** a precise, independently auditable maintenance counterfactual or explicit negative result, with all changed/unaffected dependencies classified and source evidence archived. Absence of prevented repairs is a valid outcome.
+
+### Workstream 2 — One consumer that can genuinely evolve
+
+**Days 14–45, dependent on Workstream 0 task selection.** Freeze an exact provider contract before coding the next task. Select a meaningful downstream task *from independently documented demand*, not based on our candidate's observed successes. Implement it in a separately compiled restricted consumer crate with an explicit allowed-import list, an enumerated set of provider operations, and a driver considered a separate privileged trust domain. Record every fallback/unknown and reject answer-encoding or task-specific internal side channels. Compare stock, candidate and restricted architecture using matched input identities and reference outcomes; include negative controls, compiler version, coverage and resource constraints.
+
+**Gate:** task-relative equivalence and useful coverage under the declared boundary. If the driver still supplies task conclusions through private queries, classify the entire architecture as only partially independent, even when local decisions match.
+
+### Workstream 3 — Independent review, adoption decision and scientific differentiation
+
+**Days 45–90, conditional on earlier gates.** An independent human performs the clean-environment reproduction packet and supplies a signed/attributed outcome record, including disagreements. Only after a real reviewer agrees on the maintenance/soundness scope and the applicable Rust and Kani contribution policies are personally checked should upstream activity be considered. Generated comments/docs and review-intended LLM-created code are constrained by Rust policy; no automatic public communications, PRs or merges.
+
+Prepare a scientific *problem statement*, not a preemptive grand theory: restricted clients, version-relative semantic availability, permissible provider queries, obligation to preserve observable execution, cost/coverage budgets and independent evolution. Compare concrete baselines from query determinacy, abstract interpretation, interface automata, regression verification, schema evolution and software modularity economics. A genuine second system is selected only when another independently owned tooling task has unmet semantic requirements and a reproducible test.
+
+**Gate:** choose one of three outcomes: **(i)** small upstream contribution with human review, **(ii)** independent tooling experiment with a confirmed new bottleneck, **(iii)** closed, documented negative result. Do not equate any of these with ecosystem-level decentralization.
+
+## Longer horizon: one year and beyond
+
+**3–6 months:** Demonstrate at least one externally sourced new analysis under the frozen public boundary and one real provider-version transition with explicit compatibility tests. Maintain a human-readable conformance record specifying expected observations, availability, error/unknown behavior, session lifetime and allowed contextual transformations.
+
+**6–12 months:** Conditional on external uptake, test the same contract discipline with a second separately governed consumer or distinct substrate. Report direct coupling, producer-owned guarantees, independent modification rights and real repairs saved. Prefer integration with the existing `rustc_public`/driver roadmap over a competing package.
+
+**12–36 months:** Only if multiple users and version transitions validate the model, work toward a *semantic commons*: small, publicly owned and versioned operational contracts, conformance suites, reproducible compatibility evidence, and permission-light experiments for specialized analyzers. The system should reduce centralized coordination while preserving a trusted language-semantic authority. This is the north star, not a feature list currently promised or implemented.
+
+## Technical decision methodology
+
+For each candidate interface I, report a **Pareto frontier** over (a) provider implementation and maintenance obligations, (b) client privileged access and adaptation burden, (c) downstream task correctness/coverage, (d) versioned compatibility failures, and (e) runtime/resource costs. Stakeholder-dependent weights must be obtained from stakeholders, not invented. A proposed interface is favored only after comparing an existing-public-API-only implementation, narrow typed fact, broad metadata representation and status-quo internal integration for the *same* independently specified task.
+
+Do not infer soundness from exact test counts; the authoritative compiler and any trusted conversion/query remain part of the trusted computing base. Session-valid handles are not stable cross-version identities. `None`, `Some([])`, unknown, and a definite negative decision have different contracts.
+
+## Operating rules and research integrity
+
+1. One canonical private reference, one central issue and **at most one active hypothesis per major experiment**. The historical 37 draft PRs are an evidence archive; no bulk closing or rewriting until the human owner decides. Avoid additional PRs for documentation-only checkpoints.
+2. Before experiment execution, freeze the relevant upstream commit(s), client task, comparison arms, verifier/oracle, failure controls, eligible corpus, metrics and selection logic. If the event was discovered first, label the study **retrospective/observational**. Preserve all failed attempts and original data.
+3. Distinguish machine-tested implementation fidelity, abstract Lean proofs, independent human reproduction, accepted public API guarantees and ecosystem impact. Each is a separate assertion with separate evidence.
+4. No public comment, review request, code contribution, release, grant of rights or change to `main` from this private AI-assisted workflow. External actions require the human author's explicit decision and the applicable policy process.
+5. Update the executive status and decision log only when the evidence changes a real decision. Stop running further benchmark repetitions after acceptance of a selected-workload measurement; reopen only for a new independently demanded workload or predefined reviewer gate.
+
+## Current decision
+
+**Continue with an adoption-and-evolution program, not another abstraction-building program.** Keep the initial accessor frozen. The immediate technical deliverable is the pinned Kani #5344 source audit, followed by a privately specified independent-consumer task chosen through real demand. The immediate human deliverable is a first-party review of the patch, policy and the relevant interface owner. These workstreams are complementary; neither substitutes for the other.

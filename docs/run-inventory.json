@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 95,
+  "snapshot_count": 97,
   "runs": [
     {
       "id": 49208095400,
@@ -760,6 +760,22 @@
       "name": "A4 complete-campaign evidence replay",
       "head_sha": "d3eea04a21acbcdcf3180db1bcb1d3869313aa7b",
       "head_branch": "review/a4-smallvec-cost-complete-analysis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50473806766,
+      "name": "Private pinned Kani evolution audit",
+      "head_sha": "5f538287c4dc9543ebc7914acb3bad678ccd165e",
+      "head_branch": "review/evolution-upgrade-5344",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50473843186,
+      "name": "Private pinned Kani evolution audit",
+      "head_sha": "6bed16394c47571db69f2b66e4b7fdd740545cff",
+      "head_branch": "review/evolution-upgrade-5344",
       "status": "completed",
       "conclusion": "success"
     }

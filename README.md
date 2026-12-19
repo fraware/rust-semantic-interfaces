@@ -1,6 +1,6 @@
 # Rust semantic interfaces
 
-**Private research reference — consolidated 15 December, evidence updated 19 December 2026.** This branch consolidates the full source trees of the exploratory and standalone review families, rather than merging their draft PRs. No upstream submission or license grant. The original source snapshots and history remain intact.
+**Private research reference — consolidated 15 December, strategy reset 19 December 2026.** This branch consolidates the full source trees of the exploratory and standalone review families, rather than merging their draft PRs. No upstream submission or license grant. The original source snapshots and history remain intact.
 
 ## Mission
 
@@ -11,6 +11,9 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | Document | Purpose |
 |---|---|
 | [Project charter](docs/CHARTER.md) | Original motivation, scope, research questions and success criteria |
+| [Strategic execution roadmap v2](docs/ROADMAP_2027.md) | North star, four bounded workstreams, falsification and 3–36 month horizons |
+| [Live Kani upgrade case](docs/UPGRADE_CASE_5344.md) | Source-grounded negative maintenance result, pinned upgrade and CI evidence |
+| [Human review gate](docs/HUMAN_REVIEW_GATE.md) | Questions and acceptance record for independently owned task and provider contract |
 | [Current status](docs/STATUS.md) | Measured results, negative findings, open gates and immediate priorities |
 | [Roadmap](docs/ROADMAP.md) | Ordered technical, adoption and scientific work with exit criteria and stop rules |
 | [Experiment register](docs/EXPERIMENTS.md) | E0–E8, source paths, commits/PRs, CI runs and claim boundaries |
