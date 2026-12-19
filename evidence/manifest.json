@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50474086785",
-  "inventory_sha256": "d6576fd85e24b1e88f9ad43d022c0c7c4f8c5729603b66787ffe8d37b95034c5",
+  "archive_workflow_run": "50479949223",
+  "inventory_sha256": "8c17a6d9d03fa97c544615fbd081b083e74d61b095f28dfdb51cf024e7b84e29",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2718,6 +2718,226 @@
       "head_sha": "6bed16394c47571db69f2b66e4b7fdd740545cff",
       "id": 50473843186,
       "name": "Private pinned Kani evolution audit",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:a3cb48263ff78247693f4956199b2b23cba156de90aae181760b1f81cc07be32",
+          "expired": false,
+          "id": 17305264227,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17305264227.zip",
+          "sha256": "a3cb48263ff78247693f4956199b2b23cba156de90aae181760b1f81cc07be32",
+          "size": 1555,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:ab227288981e7800f4325ca63992740f68a47f498571f4221fa862f29f1e69e0",
+          "expired": false,
+          "id": 17306580133,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17306580133.zip",
+          "sha256": "ab227288981e7800f4325ca63992740f68a47f498571f4221fa862f29f1e69e0",
+          "size": 1559,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "9f2a24a1478f22a4bc86093e7a186348ce4c1a11",
+      "id": 50478842945,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:651f85dd10ccc67c9a7348b10f642e66dc87d2470be40c709787078ad6cad4ec",
+          "expired": false,
+          "id": 17306153054,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17306153054.zip",
+          "sha256": "651f85dd10ccc67c9a7348b10f642e66dc87d2470be40c709787078ad6cad4ec",
+          "size": 2268,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:254135114d55f1d0502de9be2dfd9313bd025d3a96c4c1f02554427ecd8be299",
+          "expired": false,
+          "id": 17306515546,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17306515546.zip",
+          "sha256": "254135114d55f1d0502de9be2dfd9313bd025d3a96c4c1f02554427ecd8be299",
+          "size": 2266,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "14610dde6a3d4720eb3de8d4dddd154ed624b8d3",
+      "id": 50478910160,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:6d4e9651e1527d020f724a14158620b0688a2f25bb1f1eadb1db47e68046f750",
+          "expired": false,
+          "id": 17305883905,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17305883905.zip",
+          "sha256": "6d4e9651e1527d020f724a14158620b0688a2f25bb1f1eadb1db47e68046f750",
+          "size": 2255,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:073b5fae562e32a28b9478f668c3079d11506acb923e7300e51de053f5a68257",
+          "expired": false,
+          "id": 17305914579,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17305914579.zip",
+          "sha256": "073b5fae562e32a28b9478f668c3079d11506acb923e7300e51de053f5a68257",
+          "size": 2257,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "7cd0c14343098c97c99ed9d597a90d9d854306c4",
+      "id": 50479010178,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:9779127ab63ebfbb3146cbafe97f72b57fef5bbe4d23f10c1550995a77c1a7ed",
+          "expired": false,
+          "id": 17306073926,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17306073926.zip",
+          "sha256": "9779127ab63ebfbb3146cbafe97f72b57fef5bbe4d23f10c1550995a77c1a7ed",
+          "size": 2323,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:8f8565c021eb6210171646f6d2dbdaf36e27231acf1adbdde5b062fe8bfce2f0",
+          "expired": false,
+          "id": 17306078699,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17306078699.zip",
+          "sha256": "8f8565c021eb6210171646f6d2dbdaf36e27231acf1adbdde5b062fe8bfce2f0",
+          "size": 2323,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "8fe0cd57ba2f96296eaede1f7eaeaf84e517fb68",
+      "id": 50479021431,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:2b2102ced5b01a0c1f7f5ccbd561245ce1c10f3a44d9941d14c6ab025a0c0b97",
+          "expired": false,
+          "id": 17305389327,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17305389327.zip",
+          "sha256": "2b2102ced5b01a0c1f7f5ccbd561245ce1c10f3a44d9941d14c6ab025a0c0b97",
+          "size": 2324,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:281742c50a4a0df7224a9c749dff3b874f328194d49caaf1dd334e5dbbd34cb4",
+          "expired": false,
+          "id": 17305973754,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17305973754.zip",
+          "sha256": "281742c50a4a0df7224a9c749dff3b874f328194d49caaf1dd334e5dbbd34cb4",
+          "size": 2324,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "c1d0eb21670dbb3313e6ba6922a97d7f877e5089",
+      "id": 50479024740,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:011dbed8d7d3896edf40d032f5b9d524336d35d255f914e76d126a8914fa9634",
+          "expired": false,
+          "id": 17305989453,
+          "name": "trait-lookup-nightly-2026-12-14",
+          "path": "archives/github-actions-artifact-17305989453.zip",
+          "sha256": "011dbed8d7d3896edf40d032f5b9d524336d35d255f914e76d126a8914fa9634",
+          "size": 3253,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:8c60e6a52385efe232727e41a2c1ef7dd9767eaa66955daa0c3761e8f3d4459e",
+          "expired": false,
+          "id": 17306272059,
+          "name": "trait-lookup-nightly-2026-11-23",
+          "path": "archives/github-actions-artifact-17306272059.zip",
+          "sha256": "8c60e6a52385efe232727e41a2c1ef7dd9767eaa66955daa0c3761e8f3d4459e",
+          "size": 3254,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "c79b70ae37b397ae21389a40221fda4d537d1e3e",
+      "id": 50479145505,
+      "name": "Private stock public trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:f1a47f149d46d0c24dd168d017aa4ffe4faf0d9023c11752de84f723f1ab0594",
+          "expired": false,
+          "id": 17306133983,
+          "name": "kani-trait-lookup",
+          "path": "archives/github-actions-artifact-17306133983.zip",
+          "sha256": "f1a47f149d46d0c24dd168d017aa4ffe4faf0d9023c11752de84f723f1ab0594",
+          "size": 8765,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "437b935e037704e541ade992f2ec36e7f25b64c9",
+      "id": 50479710304,
+      "name": "Private pinned Kani trait resolver migration",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:4d363255cb36a8cc190fe433d83fdf2b406f649929224640d9c8fcd940a76eaa",
+          "expired": false,
+          "id": 17306496653,
+          "name": "kani-trait-lookup",
+          "path": "archives/github-actions-artifact-17306496653.zip",
+          "sha256": "4d363255cb36a8cc190fe433d83fdf2b406f649929224640d9c8fcd940a76eaa",
+          "size": 8766,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "2192c20953cb2d068630e67744793c4ed82dae50",
+      "id": 50479856976,
+      "name": "Private pinned Kani trait resolver migration",
       "state": "listed",
       "status": "completed"
     }
