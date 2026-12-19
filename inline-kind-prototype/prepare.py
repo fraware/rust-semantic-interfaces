@@ -17,7 +17,7 @@ paths={
 for path,hash in paths.items():
     p=repo/path
     pristine=subprocess.check_output(["git","-C",str(repo),"show","HEAD:"+path])
-    pristine_hash=subprocess.check_output(["git","hash-object","--stdin"],input=pristine,text=True).strip()
+    pristine_hash=subprocess.check_output(["git","hash-object","--stdin"],input=pristine).decode().strip()
     assert pristine_hash==hash, ("unexpected upstream blob",path,pristine_hash)
 
 interface=repo/"compiler/rustc_public/src/compiler_interface.rs"
