@@ -26,7 +26,7 @@ jobs:
           python3 -m unittest discover -s trait-lookup -p 'test_compare_kani.py' -v
       - name: Install original pinned Kani toolchain
         shell: bash
-        run: rustup toolchain install nightly-2026-11-23 --profile minimal --component rustc-dev --no-self-update
+        run: rustup toolchain install nightly-2026-11-23 --profile minimal --component llvm-tools --component rustc-dev --component rust-src --component rustfmt --no-self-update
       - name: Compile both unmodified and revised Kani
         shell: bash
         env:
