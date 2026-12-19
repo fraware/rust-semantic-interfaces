@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "project": "trait-dispatch-smoke",
+  "variants": [
+    {"id": "stable-a", "toolchain": "stable"},
+    {"id": "stable-b", "toolchain": "stable"}
+  ],
+  "timeout_seconds": 180,
+  "cases": [
+    {
+      "id": "qualified-trait-methods",
+      "argv": ["python3", "probe.py", "fixtures/trait_dispatch.rs"],
+      "expected": {
+        "decisions": {
+          "Alpha::r#async": 11,
+          "Beta::r#async": 23,
+          "Alpha::café": 31
+        }
+      }
+    }
+  ]
+}

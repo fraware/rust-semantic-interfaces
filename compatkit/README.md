@@ -1,0 +1,139 @@
+# Rust Semantic Compatibility Kit — private v0.1
+
+**Goal:** allow a developer to determine whether their tool's *specified semantic
+decisions* continue to match an explicit oracle across Rust compiler revisions,
+and obtain a reproducible failure report.
+
+This is a user-facing, preliminary compatibility runner, **not** a new Rust
+compiler interface, a replacement for rustc_public, or a full proof of Rust
+semantic correctness. Commands in manifests execute locally; only run trusted
+manifests and consumer programs.
+
+## Start here (Python 3.11+ and rustup)
+
+From the repository root:
+
+\`\`\`bash
+python3 -m compatkit check compatkit/examples/smoke.json --out /tmp/compat-smoke-001
+cat /tmp/compat-smoke-001/report.md
+\`\`\`
+
+The example compiles and executes a real Rust program. It uses two deliberately
+identical *stable* toolchain selections to validate the runner only. The report
+calls out both that the channel is mutable and that this is **not** evidence
+of evolution across compiler revisions.
+
+Optionally, \`python3 -m pip install .\` installs
+\`rust-semantic-compat\` as a command. No runtime Python dependencies beyond
+the standard library. The package does not install Rust.
+
+## Integrate an existing Rust analysis
+
+The external consumer stays in control of its compiler API use and semantics.
+Implement one executable command per test. Commands must write **exactly one**
+UTF-8 JSON object to stdout:
+
+\`\`\`json
+{
+  "schema_version": 1,
+  "decisions": {"trait-impl-target": "my_crate::Alpha::call"},
+  "unsupported": []
+}
+\`\`\`
+
+Write diagnostics to stderr. If a necessary semantic fact is unavailable, emit
+its key in \`unsupported\` and omit that key from \`decisions\`. The kit reports
+a **coverage_gap** and exits nonzero; it never invents a fallback decision.
+
+Create a manifest in the consumer's working directory:
+
+\`\`\`json
+{
+  "schema_version": 1,
+  "project": "my-rust-analysis",
+  "variants": [
+    {
+      "id": "before",
+      "toolchain": "nightly-2026-11-23",
+      "rustc_commit": "137d1d49458b73b7b85d2c1599d8730886d65e47"
+    },
+    {
+      "id": "after",
+      "toolchain": "nightly-2026-12-18",
+      "rustc_commit": "78147363537551730187a46a130ed2bc2b08a8bd"
+    }
+  ],
+  "build": ["cargo", "build", "--locked"],
+  "timeout_seconds": 180,
+  "cases": [
+    {
+      "id": "trait-target",
+      "argv": ["cargo", "run", "--quiet", "--", "fixtures/trait_target.rs"],
+      "expected": {
+        "decisions": {"trait-impl-target": "my_crate::Alpha::call"}
+      }
+    }
+  ]
+}
+\`\`\`
+
+The commands above are *illustrative*, not a claim that a supplied third-party
+consumer exists or runs on those two nightlies. Each variant sets
+\`RUSTUP_TOOLCHAIN\` for rustup-dispatched \`rustc\` and \`cargo\`.
+Install the appropriate Rust toolchains and components using rustup first.
+An exact \`rustc_commit\` enforces compiler identity. Omitting it is allowed
+for exploration and is explicitly reported as **unpinned**. A \`build\` command
+is optional and runs once per variant before cases execute. All commands run
+from the manifest's directory; they are argument arrays, **never shell strings**.
+
+\`\`\`bash
+python3 -m compatkit check ./compatibility.json --out ./compat-results-001
+\`\`\`
+
+Files written: \`report.json\`, \`report.md\`, and raw stdout/stderr logs for
+each compiler probe, build, and case. Reports retain the exact plan SHA-256,
+compiler commit fingerprints, command arrays, exit codes, stdout/stderr hashes,
+semantic decisions and explicit unsupported keys. Use a **fresh output path**
+for every run. Do not execute untrusted manifests or publish raw logs containing
+private source, file paths, tokens, or proprietary data.
+
+## Outcome classes and exit codes
+
+| Result | Meaning |
+|---|---|
+| \`pass\` | Exact typed JSON decision keys and values match the declared oracle |
+| \`semantic_regression\` | Successful consumer execution produced incorrect/missing/extra decisions |
+| \`coverage_gap\` | Consumer explicitly reported unsupported semantic decisions |
+| \`protocol_error\` | Consumer did not emit one valid, exact v1 JSON object |
+| \`execution_failure\` / \`timeout\` | Consumer failed or exceeded its time budget |
+| \`build_failure\` | Build failed; cases are marked blocked, not counted as passed/failed proofs |
+| \`toolchain_unavailable\` / \`toolchain_mismatch\` | Compiler probe failed or had a different pinned commit |
+| \`same_observed\`, \`different_observed\`, \`inconclusive\` | Cross-variant observation only; **never** a proof of correctness |
+
+Exit 0: every registered case passed its oracle on every variant. Exit 1:
+some case or variant failed/was blocked. Exit 2: invalid manifest,
+output-directory problem, or runner setup failure.
+
+A full pass verifies **only the registered decisions with the given oracle**.
+The runner does not infer a semantic oracle, prove soundness, validate tool
+model assumptions, measure avoided human maintenance work, or certify an
+upstream Rust compatibility guarantee.
+
+## Scope of this initial deliverable
+
+- Fully local Python 3.11+ CLI with strict versioned manifest and consumer
+  contract; no hosted server, database, or external service.
+- Compiler version fingerprint and optional exact SHA pin, build and test
+  execution under selected \`RUSTUP_TOOLCHAIN\` values.
+- Bounded child execution with process-group termination on POSIX, original
+  disk-backed output retention and SHA-256 evidence.
+- One named decision case is independently asserted against the same expected
+  result across selected toolchains. Decision value types are compared as
+  canonical JSON, so \`true\` is never mistaken for \`1\`. Floats are
+  intentionally unsupported to avoid unwarranted numerical equality claims.
+- The smoke example validates the mechanism, **not independent downstream
+  adoption**. The next research milestone is integration against a real
+  existing analysis with a separately justified semantic oracle.
+
+For research history see [the project status](../docs/STATUS.md) and
+[roadmap](../docs/ROADMAP_2027.md). The original P0–P9 evidence is unchanged.
