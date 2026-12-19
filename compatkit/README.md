@@ -16,7 +16,21 @@ From the repository root:
 ```bash
 python3 -m compatkit check compatkit/examples/smoke.json --out /tmp/compat-smoke-001
 cat /tmp/compat-smoke-001/report.md
+python3 -m compatkit verify /tmp/compat-smoke-001
 ```
+
+For a *real two-version compiler smoke test*, first install Rust nightly
+2026-11-23 and nightly 2026-12-18 with rustup, then run:
+
+```bash
+python3 -m compatkit check compatkit/examples/pinned-nightlies.json \
+  --out /tmp/compat-pinned-001
+python3 -m compatkit verify /tmp/compat-pinned-001
+```
+
+The exact Rust compiler commit hashes are included in the manifest and
+checked before compilation. This remains a method-dispatch smoke fixture,
+not proof that an external analysis program has been migrated.
 
 The example compiles and executes a real Rust program. It uses two deliberately
 identical *stable* toolchain selections to validate the runner only. The report
@@ -103,7 +117,8 @@ manifest directory, must exist before execution, and cannot escape it. This
 inventory is only as complete as the files the user declares; toolchain
 dependencies and external build inputs still need separate control.
 
-Files written: `report.json`, `report.md`, and raw stdout/stderr logs for
+Files written: `manifest.json` (the exact immutable manifest copied into
+the result bundle), `report.json`, `report.md`, and raw stdout/stderr logs for
 each compiler probe, build, and case. Reports retain the exact plan SHA-256, declared source SHA-256 digests,
 compiler commit fingerprints, command arrays, exit codes, stdout/stderr hashes,
 semantic decisions and explicit unsupported keys. Use a **fresh output path**
@@ -122,6 +137,15 @@ private source, file paths, tokens, or proprietary data.
 | `build_failure` | Build failed; cases are marked blocked, not counted as passed/failed proofs |
 | `toolchain_unavailable` / `toolchain_mismatch` | Compiler probe failed or had a different pinned commit |
 | `same_observed`, `different_observed`, `inconclusive` | Cross-variant observation only; **never** a proof of correctness |
+
+Run `python3 -m compatkit verify REPORT_DIRECTORY` to recheck original
+raw compiler logs, command identities, full decision outcomes, recorded source
+hash declarations, and aggregate statuses. This never reruns compiler commands
+or needs the original source checkout. It **does not authenticate** a report
+against an adversary who can rewrite the entire bundle, independently inspect
+private source content, or prove that all transitive dependencies were pinned.
+It refuses altered or missing source-manifest bytes, forged log hashes, modified
+decisions and inconsistent result summaries.
 
 Exit 0: every registered case passed its oracle on every variant. Exit 1:
 some case or variant failed/was blocked. Exit 2: invalid manifest,
