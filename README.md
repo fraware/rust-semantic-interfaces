@@ -12,6 +12,9 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 |---|---|
 | [Project charter](docs/CHARTER.md) | Original motivation, scope, research questions and success criteria |
 | [Strategic execution roadmap v2](docs/ROADMAP_2027.md) | North star, four bounded workstreams, falsification and 3–36 month horizons |
+| [Independent use brief](docs/INDEPENDENT_USE.md) | Kani #4252 and #4876, existing API alternatives and human decisions |
+| [Upgrade transfer replay](docs/TRANSFER_5344.md) | Exact two-order edit comparison and provider patch checks |
+| [Next toolchain transition](docs/NEXT_TRANSITION.md) | Frozen selection rule, consumer ledger and matched controls |
 | [Live Kani upgrade case](docs/UPGRADE_CASE_5344.md) | Source-grounded negative maintenance result, pinned upgrade and CI evidence |
 | [Human review gate](docs/HUMAN_REVIEW_GATE.md) | Questions and acceptance record for independently owned task and provider contract |
 | [Current status](docs/STATUS.md) | Measured results, negative findings, open gates and immediate priorities |

@@ -6,6 +6,8 @@ At the 15 December consolidation checkpoint, 17 PRs were open and draft, none me
 
 **Active program:** [Roadmap v2](ROADMAP_2027.md). Technical measurement and exact local classification evidence are established within frozen scope. Independent demand, ownership, reduced maintenance labor, external reproduction and scientific novelty are unestablished. [Kani #5344](UPGRADE_CASE_5344.md) is a negative direct-extraction repair case (source audit passed).
 
+**19 December follow-up.** [Exact source replay](TRANSFER_5344.md) retained all four proposed edits, two in the traversal. Both provider patch targets matched across the November 23 and December 18 nightlies. Zero new compiler builds. The [first landed channel change](NEXT_TRANSITION.md) is registered at Kani `9bf41c8`. No later event at registration. [#4252 and #4876](INDEPENDENT_USE.md) supply distinct demand leads. Prioritize existing public trait lookup for independent assessment. S1–S5 stay open.
+
 | Gate | State | Evidence |
 |---|---|---|
 | E1–E4b witness and scope | Tested; negative E4 preserved | PRs #1,#3–5 |
