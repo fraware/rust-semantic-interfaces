@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50523677303",
-  "inventory_sha256": "f2afa2df2a0d1d1279bcbaffeba05b7ce3862d462e054b8c9be9280f68a05bdc",
+  "archive_workflow_run": "50527113784",
+  "inventory_sha256": "7fcfd660ec80c50d5e7936e706ea4dda749a2d80160bf3333bf1a8cc5fb8f76d",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3318,6 +3318,253 @@
       "head_sha": "925937c261fdb36bf94e722d7f20e15dfaf4e653",
       "id": 50523340539,
       "name": "Private semantic compatibility kit acceptance",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:10570097f565d2f7b99b3063c003713b8e692e9aadb4094f783c5136fd98dda9",
+          "expired": false,
+          "id": 17325020598,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325020598.zip",
+          "sha256": "10570097f565d2f7b99b3063c003713b8e692e9aadb4094f783c5136fd98dda9",
+          "size": 10602,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "4691b524b981c30c32b07a13ad1194f98308a8d5",
+      "id": 50525489097,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:ba40d61544c435cd494f50ebc4aba72b590b6ba181dd1e7714b6f3b0cc450f17",
+          "expired": false,
+          "id": 17325036579,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325036579.zip",
+          "sha256": "ba40d61544c435cd494f50ebc4aba72b590b6ba181dd1e7714b6f3b0cc450f17",
+          "size": 10596,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "7b5404e40a8d4b3c60f221ed72e9c3606408f01a",
+      "id": 50525709881,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:6e3be0f18ae476f778b2d03f7d84f4ccc7ab4122c689a46ef8c2feb82c8219f9",
+          "expired": false,
+          "id": 17324962906,
+          "name": "compatibility-kit-kani-native",
+          "path": "archives/github-actions-artifact-17324962906.zip",
+          "sha256": "6e3be0f18ae476f778b2d03f7d84f4ccc7ab4122c689a46ef8c2feb82c8219f9",
+          "size": 45085,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "6c2766f56ebc210b845b4882986148dac792fa10",
+      "id": 50525770580,
+      "name": "Private P10 real Kani and CBMC compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [],
+      "conclusion": "failure",
+      "head_sha": "52b6872a182688b19e8543c91c756fd53ade4350",
+      "id": 50525899750,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "no_artifacts",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:812bed84c1a7301baa87ccfd445b4d69e0db8338b0cf647becbb95527f48c5ac",
+          "expired": false,
+          "id": 17325555198,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325555198.zip",
+          "sha256": "812bed84c1a7301baa87ccfd445b4d69e0db8338b0cf647becbb95527f48c5ac",
+          "size": 11019,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "ff6c49eb3c83e5756d4cbb1b630ea57017227a9e",
+      "id": 50525915134,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:3fc65140418cc57e861ea33a0e9b402768a05826f1e8c6bee690f58dd0887274",
+          "expired": false,
+          "id": 17324348818,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17324348818.zip",
+          "sha256": "3fc65140418cc57e861ea33a0e9b402768a05826f1e8c6bee690f58dd0887274",
+          "size": 11013,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "f136b7fe1b717e3a9488e1370d01c057d01a5896",
+      "id": 50525964333,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:a6c856fa4b7fc635d23e0dee2a96e90907247dfd28dc39c52d55039a897448ea",
+          "expired": false,
+          "id": 17324603502,
+          "name": "compatibility-kit-kani-native",
+          "path": "archives/github-actions-artifact-17324603502.zip",
+          "sha256": "a6c856fa4b7fc635d23e0dee2a96e90907247dfd28dc39c52d55039a897448ea",
+          "size": 45069,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "f136b7fe1b717e3a9488e1370d01c057d01a5896",
+      "id": 50525964334,
+      "name": "Private P10 real Kani and CBMC compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:1e3155515cc5fe3b996c9ab0c690182d12d62156385a1ca58164f619f58a03ef",
+          "expired": false,
+          "id": 17324548810,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17324548810.zip",
+          "sha256": "1e3155515cc5fe3b996c9ab0c690182d12d62156385a1ca58164f619f58a03ef",
+          "size": 22329,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "7e0c6acbd42fe36e122dd625ed172628f3ef332a",
+      "id": 50526097550,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [],
+      "conclusion": "failure",
+      "head_sha": "c361014d4aaa3cd1be25075a590940aafb1f9942",
+      "id": 50526456173,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "no_artifacts",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:df3239edb29202165c43b55e1057c360139022a86d003aa5799a9cee216de32a",
+          "expired": false,
+          "id": 17324898666,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17324898666.zip",
+          "sha256": "df3239edb29202165c43b55e1057c360139022a86d003aa5799a9cee216de32a",
+          "size": 22496,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "77e35926cada08726dcf8a59419ceb2bdcbd9055",
+      "id": 50526489460,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:3e8abef28038cd1c84cbcfad649b498fd7f46422f8a203450b3c9c7ea488bcb3",
+          "expired": false,
+          "id": 17324747763,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17324747763.zip",
+          "sha256": "3e8abef28038cd1c84cbcfad649b498fd7f46422f8a203450b3c9c7ea488bcb3",
+          "size": 22559,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "4b868660d3f650afbe2827f4f9dafcbd655525cf",
+      "id": 50526507418,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [],
+      "conclusion": "failure",
+      "head_sha": "9484077fc753741b25e83bf75d5144249fc29d67",
+      "id": 50526545102,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "no_artifacts",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:3e49a3f0c20d00a9d5d612f8974f190292c9de45c355fd4387b4ce8ae6a5b8d6",
+          "expired": false,
+          "id": 17325292190,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325292190.zip",
+          "sha256": "3e49a3f0c20d00a9d5d612f8974f190292c9de45c355fd4387b4ce8ae6a5b8d6",
+          "size": 22546,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "50aa73e33a437a6ad01add8b1d6f9e06e1080213",
+      "id": 50526574326,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:d56d5c21f9dd33987020bce2528aa1ac8910407be03dc640c3c6ea71d240d16e",
+          "expired": false,
+          "id": 17325541591,
+          "name": "compatibility-kit-clippy-native",
+          "path": "archives/github-actions-artifact-17325541591.zip",
+          "sha256": "d56d5c21f9dd33987020bce2528aa1ac8910407be03dc640c3c6ea71d240d16e",
+          "size": 22533,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "3423423b6ced37ac8290ba465b0a978d3d592717",
+      "id": 50526592571,
+      "name": "Private P10 real Clippy semantic compatibility consumer",
       "state": "listed",
       "status": "completed"
     }
