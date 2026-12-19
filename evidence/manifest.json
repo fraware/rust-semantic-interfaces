@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50503428867",
-  "inventory_sha256": "616a9e33adb48bb79ad1aa2aa0909d41a9ac826e8aa1d3f903d3f4ee320db872",
+  "archive_workflow_run": "50503796134",
+  "inventory_sha256": "bdd3f39d40af4e30ec5758b8cc915786ecb437d6a9428bf6abcbd2d682fdb612",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -3148,6 +3148,36 @@
       "head_sha": "d6d3958bb659e84ae026806fc3c1a8feeb4ae79b",
       "id": 50502803132,
       "name": "Private P7 original Kani raw identifier diagnosis",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:990e85d5e842ada38690c359227f109987de8bee185c2e6e0af9d5153c1faf26",
+          "expired": false,
+          "id": 17316335573,
+          "name": "p8-raw-name-november",
+          "path": "archives/github-actions-artifact-17316335573.zip",
+          "sha256": "990e85d5e842ada38690c359227f109987de8bee185c2e6e0af9d5153c1faf26",
+          "size": 29223,
+          "state": "archived"
+        },
+        {
+          "advertised_digest": "sha256:dbca68ed2eb147153dea1527212fe0108d3092b378a5f4b9707e944657c11d9e",
+          "expired": false,
+          "id": 17316390432,
+          "name": "p8-raw-name-december_proposal",
+          "path": "archives/github-actions-artifact-17316390432.zip",
+          "sha256": "dbca68ed2eb147153dea1527212fe0108d3092b378a5f4b9707e944657c11d9e",
+          "size": 29952,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "a0f049a6d0d08e445de1094994b0e9d28de14139",
+      "id": 50503318826,
+      "name": "Private P8 raw Rust identifier resolution repair",
       "state": "listed",
       "status": "completed"
     }
