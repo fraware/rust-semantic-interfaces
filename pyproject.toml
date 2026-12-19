@@ -9,7 +9,6 @@ description = "Task-relative semantic compatibility runner for Rust tooling cons
 readme = "compatkit/README.md"
 requires-python = ">=3.11"
 dependencies = []
-license = {text = "License not granted for public redistribution"}
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11"
