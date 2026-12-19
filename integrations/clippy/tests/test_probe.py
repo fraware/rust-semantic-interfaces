@@ -8,11 +8,13 @@ def event(reason, **extra):
     return json.dumps({"reason": reason, **extra})
 
 
-def stream(*codes, columns=None):
+def stream(*codes, columns=None, packages=None):
     if columns is None:
         columns = [5] * len(codes)
+    if packages is None:
+        packages = ["crate-a"] * len(codes)
     parts = [
-        event("compiler-message", message={
+        event("compiler-message", package_id=package, message={
             "level": "warning",
             "code": {"code": code},
             "message": "diagnostic",
@@ -22,7 +24,7 @@ def stream(*codes, columns=None):
                 "line_start": 5,
                 "column_start": column,
             }],
-        }) for code, column in zip(codes, columns, strict=True)
+        }) for code, column, package in zip(codes, columns, packages, strict=True)
     ]
     parts += [event("compiler-artifact", target={}),
               event("build-finished", success=True)]
@@ -50,6 +52,33 @@ class ClippyAdapterTests(unittest.TestCase):
         )
 
     def test_reject_selected_lint_missing_primary_location(self):
+        malformed = event("compiler-message", package_id="crate-a", message={
+            "level": "warning",
+            "code": {"code": LINT},
+            "message": "diagnostic",
+            "spans": [],
+        })
+        with self.assertRaises(ValueError):
+            extract_diagnostics(malformed + "\n" + stream())
+
+    def test_distinct_cargo_packages_cannot_share_a_single_source_location(self):
+        self.assertEqual(
+            extract_diagnostics(stream(LINT, LINT, packages=["crate-a", "crate-b"])),
+            (True, 2, 2),
+        )
+
+    def test_arbitrary_valid_clippy_lint_code(self):
+        self.assertEqual(
+            extract_diagnostics(stream("clippy::needless_borrow"), "clippy::needless_borrow"),
+            (True, 1, 1),
+        )
+
+    def test_reject_untrusted_or_malformed_lint_selector(self):
+        for lint in ("rustc::unknown", "clippy::len-zero", "clippy::len_zero; rm -rf /"):
+            with self.subTest(lint=lint), self.assertRaises(ValueError):
+                extract_diagnostics(stream(), lint)
+
+    def test_missing_cargo_package_provenance(self):
         malformed = event("compiler-message", message={
             "level": "warning",
             "code": {"code": LINT},
@@ -91,6 +120,7 @@ class ClippyAdapterTests(unittest.TestCase):
     def test_reject_compiler_error_even_with_matching_lint(self):
         error = event(
             "compiler-message",
+            package_id="crate-a",
             message={"level":"error", "code":{"code":"E0308"}, "message":"wrong type"}
         )
         with self.assertRaises(ValueError):
