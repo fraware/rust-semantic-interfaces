@@ -1,6 +1,8 @@
 //! Differential reference driver; the restricted client never imports this crate.
 //! This reference implements the source predicate used by pinned Kani.
 #![feature(rustc_private)]
+extern crate rustc_driver;
+extern crate rustc_interface;
 extern crate rustc_middle;
 extern crate rustc_public;
 extern crate restricted_trait_lookup;
