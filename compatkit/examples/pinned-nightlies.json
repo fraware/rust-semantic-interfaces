@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project": "trait-dispatch-pinned-nightlies",
+  "variants": [
+    {
+      "id": "november",
+      "toolchain": "nightly-2026-11-23",
+      "rustc_commit": "137d1d49458b73b7b85d2c1599d8730886d65e47"
+    },
+    {
+      "id": "december",
+      "toolchain": "nightly-2026-12-18",
+      "rustc_commit": "78147363537551730187a46a130ed2bc2b08a8bd"
+    }
+  ],
+  "timeout_seconds": 180,
+  "cases": [
+    {
+      "id": "qualified-trait-methods",
+      "argv": ["python3", "probe.py", "fixtures/trait_dispatch.rs"],
+      "expected": {
+        "decisions": {
+          "Alpha::r#async": 11,
+          "Beta::r#async": 23,
+          "Alpha::café": 31
+        }
+      }
+    }
+  ]
+}
