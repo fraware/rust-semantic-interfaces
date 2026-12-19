@@ -67,11 +67,53 @@ jobs:
               }
           print("REAL_CLIPPY_COMPATIBILITY", r["counts"], r["warnings"])
           PY
+      - name: Native source mutation must produce two real semantic regressions
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/clippy-mutant"
+          cp -a integrations/clippy/. "$RUNNER_TEMP/clippy-mutant/"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          file = Path(os.environ["RUNNER_TEMP"]) / "clippy-mutant/fixtures/len_zero_bad/src/lib.rs"
+          source = file.read_text(encoding="utf-8")
+          anchor = "input.len() > 0"
+          assert source.count(anchor) == 1
+          file.write_text(source.replace(anchor, "!input.is_empty()"), encoding="utf-8")
+          print("CLIPPY_NEGATIVE_CONTROL_MUTATION", anchor, "!input.is_empty()")
+          PY
+          if python3 -m compatkit check \
+            "$RUNNER_TEMP/clippy-mutant/compatibility.json" \
+            --out clippy-mutant-evidence; then
+            echo "ERROR: mutated native Clippy source incorrectly accepted" >&2
+            exit 1
+          else
+            code=$?
+            test "$code" -eq 1
+          fi
+          python3 -m compatkit verify clippy-mutant-evidence \
+            | tee clippy-mutant-evidence/independent-replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("clippy-mutant-evidence/report.json").read_text())
+          assert r["status"] == "fail"
+          assert r["counts"] == {"semantic_regression": 2, "pass": 2}, r["counts"]
+          assert all(
+              v["cases"][0]["observed"] == {
+                  "clippy::len_zero.present": False,
+                  "clippy::len_zero.count": 0
+              } for v in r["variants"]
+          )
+          print("NATIVE_CLIPPY_MUTATION_REJECTED", r["counts"])
+          PY
       - name: Preserve exact Clippy native diagnostics and independent replay
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: compatibility-kit-clippy-native
-          path: clippy-compat-evidence/
+          path: |
+            clippy-compat-evidence/
+            clippy-mutant-evidence/
           if-no-files-found: warn
           retention-days: 30
