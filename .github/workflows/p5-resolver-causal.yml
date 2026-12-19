@@ -1,0 +1,49 @@
+name: Private P5 Kani trait lookup causal exposure
+on:
+  push:
+    branches: ['review/p5-resolver-causal-coverage']
+    paths:
+      - 'trait-lookup/p5_*'
+      - 'trait-lookup/test_p5_*'
+      - '.github/workflows/p5-resolver-causal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  causal-exposure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source transform and causal acceptance negative controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s trait-lookup -p 'test_p5_patch.py' -v
+          python3 -m unittest discover -s trait-lookup -p 'test_p5_check.py' -v
+      - name: Install original pinned Kani compiler toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-11-23 --profile minimal \
+            --component llvm-tools --component rustc-dev \
+            --component rust-src --component rustfmt --no-self-update
+      - name: Run actual lookup-site tracing and fault-injection proofs
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-11-23
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/p5_build.sh 2>&1 | tee p5-resolver-run.log
+      - name: Preserve original, failing and successful evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p5-resolver-causal
+          path: |
+            p5-resolver-run.log
+            evidence-p5-causal/**
+          if-no-files-found: warn
+          retention-days: 30
