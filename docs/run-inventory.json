@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 114,
+  "snapshot_count": 115,
   "runs": [
     {
       "id": 49208095400,
@@ -912,6 +912,14 @@
       "name": "Private P7 original Kani raw identifier diagnosis",
       "head_sha": "d6d3958bb659e84ae026806fc3c1a8feeb4ae79b",
       "head_branch": "review/p7-raw-identifier-diagnosis",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50503318826,
+      "name": "Private P8 raw Rust identifier resolution repair",
+      "head_sha": "a0f049a6d0d08e445de1094994b0e9d28de14139",
+      "head_branch": "review/p8-raw-name-repair",
       "status": "completed",
       "conclusion": "success"
     }

@@ -39,3 +39,6 @@ Stop/revise criteria: wrong selected item, failed expected negative control, abs
 
 
 **P7 internal diagnosis:** Accepted as narrowly explanatory of P6 on two pinned compiler revisions: direct original Kani source trace shows requested raw spelling r#async and actual associated-item path/symbol async, followed by the expected missing-item error. The source probe is diagnostic only; its CI pass does not imply a functioning raw-identifier stub. **P8 is a new, nonblind repair evaluation and must pass its own real proof and negative controls.** All source and outcome judgments remain project-owned and explicitly distinguish unknown semantic coverage and public upstream contribution policy.
+
+
+**P8 project acceptance status:** The executable repair passed its predeclared six-case Kani/CBMC matrix across corrected original and corrected public source variants, under both pinned compilers, with required false assertions refuted. The original P6 stock baseline failures are unchanged. This establishes a bounded known-case correction and checked cross-variant task behavior. Independent original ZIP reparse and a separate typed-identifier alternative remain open. No external acceptance is necessary for our internal technical decision or claimed.
