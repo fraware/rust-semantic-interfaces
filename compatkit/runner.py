@@ -313,7 +313,7 @@ def write_report(root: Path, report: dict[str, Any]) -> None:
         "",
         f"**Result:** {report['status'].upper()}",
         "",
-        f"Manifest SHA-256: \`{report['manifest_sha256']}\`",
+        f"Manifest SHA-256: `{report['manifest_sha256']}`",
         "",
         "| Variant | Rust toolchain | Observed compiler SHA | Outcome |",
         "|---|---|---|---|",
