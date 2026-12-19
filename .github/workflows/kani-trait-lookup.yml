@@ -1,0 +1,47 @@
+name: Private pinned Kani trait resolver migration
+on:
+  push:
+    branches: ['review/kani-trait-lookup-integration']
+    paths:
+      - 'trait-lookup/patch_kani.py'
+      - 'trait-lookup/test_patch_kani.py'
+      - 'trait-lookup/compare_kani.py'
+      - 'trait-lookup/test_compare_kani.py'
+      - 'trait-lookup/kani_integration.sh'
+      - '.github/workflows/kani-trait-lookup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controlled-kani:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source transform and outcome comparator
+        run: |
+          python3 -m unittest discover -s trait-lookup -p 'test_patch_kani.py' -v
+          python3 -m unittest discover -s trait-lookup -p 'test_compare_kani.py' -v
+      - name: Install original pinned Kani toolchain
+        shell: bash
+        run: rustup toolchain install nightly-2026-11-23 --profile minimal --component rustc-dev --no-self-update
+      - name: Compile both unmodified and revised Kani
+        shell: bash
+        env:
+          TOOLCHAIN: nightly-2026-11-23
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/kani_integration.sh 2>&1 | tee kani-trait-lookup-run.log
+      - name: Preserve both arms, source diff and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kani-trait-lookup
+          path: |
+            kani-trait-lookup-run.log
+            evidence-kani-trait/*
+          if-no-files-found: warn
+          retention-days: 30
