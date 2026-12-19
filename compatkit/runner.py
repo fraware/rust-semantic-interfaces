@@ -207,8 +207,12 @@ def _changed_inputs(plan: Plan, snapshot: list[dict[str, Any]]) -> list[str]:
 def run(plan: Plan, root: Path) -> dict[str, Any]:
     """Execute frozen cases and verify declared sources did not drift."""
     inputs = _snapshot_inputs(plan)
+    original_manifest = plan.manifest.read_bytes()
+    if hashlib.sha256(original_manifest).hexdigest() != plan.digest:
+        raise ContractError("manifest changed after it was validated")
     root = root.resolve()
     root.mkdir(parents=True, exist_ok=False)
+    (root / "manifest.json").write_bytes(original_manifest)
     records: list[dict[str, Any]] = []
     for variant in plan.variants:
         env = os.environ.copy()
@@ -267,7 +271,8 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
     counts = dict(sorted(Counter(
         c["status"] for r in records for c in r["cases"]
     ).items()))
-    success = all(r["status"] == "pass" for r in records)
+    manifest_changed = hashlib.sha256(plan.manifest.read_bytes()).hexdigest() != plan.digest
+    success = not manifest_changed and all(r["status"] == "pass" for r in records)
     warnings = []
     if not inputs:
         warnings.append("No source inputs were declared; the manifest alone does not pin consumer code.")
@@ -281,6 +286,7 @@ def run(plan: Plan, root: Path) -> dict[str, Any]:
         "project": plan.project,
         "manifest_sha256": plan.digest,
         "manifest_path": str(plan.manifest),
+        "manifest_changed": manifest_changed,
         "declared_inputs": inputs,
         "status": "pass" if success else "fail",
         "counts": counts,
@@ -331,6 +337,8 @@ def write_report(root: Path, report: dict[str, Any]) -> None:
             + " | ".join(case["statuses"][v["id"]] for v in report["variants"])
             + " | " + case["comparison"] + " |"
         )
+    if report["manifest_changed"]:
+        lines += ["", "**ERROR:** the manifest changed after validation; this run is rejected."]
     if report["warnings"]:
         lines += ["", "## Limitations", ""]
         lines += ["- " + warning for warning in report["warnings"]]
