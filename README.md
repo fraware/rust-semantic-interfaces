@@ -12,6 +12,7 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 |---|---|
 | [Project charter](docs/CHARTER.md) | Original motivation, scope, research questions and success criteria |
 | [Strategic execution roadmap v2](docs/ROADMAP_2027.md) | North star, four bounded workstreams, falsification and 3–36 month horizons |
+| [P0 independent trait lookup](docs/P0_TRAIT_LOOKUP.md) | Stock-public consumer, two-pin exact oracle comparison and five preserved failed runs |
 | [Independent use brief](docs/INDEPENDENT_USE.md) | Kani #4252 and #4876, existing API alternatives and human decisions |
 | [Upgrade transfer replay](docs/TRANSFER_5344.md) | Exact two-order edit comparison and provider patch checks |
 | [Next toolchain transition](docs/NEXT_TRANSITION.md) | Frozen selection rule, consumer ledger and matched controls |

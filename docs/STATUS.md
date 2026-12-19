@@ -8,6 +8,8 @@ At the 15 December consolidation checkpoint, 17 PRs were open and draft, none me
 
 **19 December follow-up.** [Exact source replay](TRANSFER_5344.md) retained all four proposed edits, two in the traversal. Both provider patch targets matched across the November 23 and December 18 nightlies. Zero new compiler builds. The [first landed channel change](NEXT_TRANSITION.md) is registered at Kani `9bf41c8`. No later event at registration. [#4252 and #4876](INDEPENDENT_USE.md) supply distinct demand leads. Prioritize existing public trait lookup for independent assessment. S1–S5 stay open.
 
+**P0 consumer trial (19 December).** A separately compiled public-only trait lookup matched 70/70 exact Kani-source target/absence decisions on each of two pinned Rust compilers (13 present, 57 absent per pin; zero ambiguous/wrong). Six mutation controls passed per pin. Typed names alone disagreed twice on raw identifiers per compiler. The corrected solution needs the public fully qualified definition name, and the core-owned Iterator trait is rendered with a std-prefixed display path. See [P0 results](P0_TRAIT_LOOKUP.md), [passing CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50479145505), and private source [c79b70a](https://github.com/fraware/rust-semantic-interfaces/commit/c79b70ae37b397ae21389a40221fda4d537d1e3e). This is only task-scoped behavioral compatibility; maintainer demand, full resolver independence, production adoption and maintenance savings remain open. Five initial CI failures are preserved.
+
 | Gate | State | Evidence |
 |---|---|---|
 | E1–E4b witness and scope | Tested; negative E4 preserved | PRs #1,#3–5 |

@@ -87,3 +87,8 @@ Do not infer soundness from exact test counts; the authoritative compiler and an
 ## Current decision
 
 **Continue with an adoption-and-evolution program, not another abstraction-building program.** Keep the initial accessor frozen. The [#5344 audit](UPGRADE_CASE_5344.md) and [two-order source replay](TRANSFER_5344.md) are complete. The [next landed channel transition](NEXT_TRANSITION.md) has a frozen selection rule. Assess [Kani #4252 and #4876](INDEPENDENT_USE.md) with independent owners before choosing a task. Favor the existing public lookup route if it satisfies an independently confirmed need. The immediate human deliverable is a first-party review of the patch, policy and the relevant interface owner. These workstreams are complementary; neither substitutes for the other.
+
+
+### 19 December P0 execution outcome
+
+The new [public-only trait-lookup experiment](P0_TRAIT_LOOKUP.md) succeeded on 70/70 selected item/absence outcomes per compiler pin using no added provider API. Typed associated-item names failed the raw-identifier control, while the existing public definition-name query restored exact Kani-source matching. This is a material engineering finding and an instance of consumer-defined functionality under the frozen public surface. S2 is advanced only for a narrowly restricted lookup; path parsing, trait discovery, instance selection and other Kani dependencies are outside the claim. S1 maintainer demand, S3 measured evolution burden, S4 adoption and S5 novelty stay open. Stop proposing additional Rust API until an independently confirmed unresolved task justifies it. The next leverage point is owner assessment of printed-name semantics and the two real Kani callers, not more self-selected benchmarks.
