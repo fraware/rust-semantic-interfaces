@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 106,
+  "snapshot_count": 110,
   "runs": [
     {
       "id": 49208095400,
@@ -848,6 +848,38 @@
       "name": "Private pinned Kani trait resolver migration",
       "head_sha": "42460201d19d0c36fa21f4e9e4458ab0309a428b",
       "head_branch": "review/kani-trait-lookup-integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50494577696,
+      "name": "Private pinned Kani trait resolution end-to-end",
+      "head_sha": "a5adf492a8f0715432f96a01b7e9610298a8aef8",
+      "head_branch": "review/kani-trait-end-to-end",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 50494919158,
+      "name": "Private pinned Kani trait resolution end-to-end",
+      "head_sha": "200c96b4528ff450b3d2f579a68d3d46343d660f",
+      "head_branch": "review/kani-trait-end-to-end",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50494820318,
+      "name": "Private proposed Kani compiler upgrade trait lookup",
+      "head_sha": "6816aebc29696d5429fb3b28b29c13334082e18f",
+      "head_branch": "review/kani-trait-proposed-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50495136671,
+      "name": "Private proposed Kani end-to-end trait lookup",
+      "head_sha": "90aa287f968135605f06e7ac5bc9f55fe0e07450",
+      "head_branch": "review/kani-e2e-proposed-upgrade",
       "status": "completed",
       "conclusion": "success"
     }

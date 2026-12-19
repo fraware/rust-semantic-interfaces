@@ -14,6 +14,10 @@ Identify, design and validate the smallest semantic infrastructure that enables 
 | [Strategic execution roadmap v2](docs/ROADMAP_2027.md) | North star, four bounded workstreams, falsification and 3–36 month horizons |
 | [P0 independent trait lookup](docs/P0_TRAIT_LOOKUP.md) | Stock-public consumer, two-pin exact oracle comparison and five preserved failed runs |
 | [P1 actual Kani resolver migration](docs/P1_KANI_INTEGRATION.md) | Two real lookup functions compiled, 18/18 named unit-test parity and preserved baseline linker failures |
+| [P2 real Kani+CBMC verifier](docs/P2_KANI_E2E.md) | Ten upstream proof harnesses and one deliberate negative per original/migrated November compiler arm |
+| [P3 proposed upgrade source compatibility](docs/P3_KANI_PROPOSED_UPGRADE.md) | Four-arm selected named compiler unit-test parity, 18 tests per arm |
+| [P4 proposed upgrade CBMC verifier](docs/P4_KANI_E2E_PROPOSAL.md) | Ten upstream proofs and one deliberate negative per proposed December arm |
+| [Private human decision packet](docs/TRAIT_LOOKUP_REVIEW_PACKET.md) | Exact observation semantics, remaining internal dependencies, maintainer gates and stop rules |
 | [Independent use brief](docs/INDEPENDENT_USE.md) | Kani #4252 and #4876, existing API alternatives and human decisions |
 | [Upgrade transfer replay](docs/TRANSFER_5344.md) | Exact two-order edit comparison and provider patch checks |
 | [Next toolchain transition](docs/NEXT_TRANSITION.md) | Frozen selection rule, consumer ledger and matched controls |

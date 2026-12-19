@@ -25,7 +25,7 @@
 
 ## Evidence packet for reviewers to inspect personally
 
-Start with [the executed P1 Kani integration](P1_KANI_INTEGRATION.md), [the executed P0 lookup](P0_TRAIT_LOOKUP.md), [charter](CHARTER.md), [active strategy](ROADMAP_2027.md), [candidate](../review/candidate.patch), [contract](INTERFACE.md), [boundary evidence](A3_BOUNDARIES.md), [complete cost pilot](A4_COMPLETE_RESULTS.md), [restricted public algorithms](RESTRICTED_CONSUMERS.md), [inline-kind alternative](INLINE_CONST_SEMANTICS.md), [Kani upgrade negative result](UPGRADE_CASE_5344.md), [reproduction packet](A5_REPRODUCTION.md), [governance](REVIEW.md). The verification toolchain is not self-validating; reviewers must inspect the original source and claims themselves.
+Start with [the private trait-name semantic decision packet](TRAIT_LOOKUP_REVIEW_PACKET.md), [P2 Kani/CBMC verification](P2_KANI_E2E.md), [P4 proposed-compiler Kani/CBMC verification](P4_KANI_E2E_PROPOSAL.md), [P3 four-arm compiler unit-test comparison](P3_KANI_PROPOSED_UPGRADE.md), [the executed P1 Kani integration](P1_KANI_INTEGRATION.md), [the executed P0 lookup](P0_TRAIT_LOOKUP.md), [charter](CHARTER.md), [active strategy](ROADMAP_2027.md), [candidate](../review/candidate.patch), [contract](INTERFACE.md), [boundary evidence](A3_BOUNDARIES.md), [complete cost pilot](A4_COMPLETE_RESULTS.md), [restricted public algorithms](RESTRICTED_CONSUMERS.md), [inline-kind alternative](INLINE_CONST_SEMANTICS.md), [Kani upgrade negative result](UPGRADE_CASE_5344.md), [reproduction packet](A5_REPRODUCTION.md), [governance](REVIEW.md). The verification toolchain is not self-validating; reviewers must inspect the original source and claims themselves.
 
 ### Decision discipline
 
