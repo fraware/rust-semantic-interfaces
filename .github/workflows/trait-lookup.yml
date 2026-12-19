@@ -1,0 +1,49 @@
+name: Private stock public trait lookup
+on:
+  push:
+    branches: ['review/public-trait-lookup']
+    paths:
+      - 'trait-lookup/**'
+      - '.github/workflows/trait-lookup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-lookup:
+    strategy:
+      fail-fast: false
+      matrix:
+        nightly: [nightly-2026-11-23, nightly-2026-12-14]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Python negative controls
+        run: python3 -m unittest discover -s trait-lookup -p 'test_*.py' -v
+      - name: Install exact toolchain
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+        run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustc-dev --no-self-update
+      - name: Build and verify public-only client
+        shell: bash
+        env:
+          TOOLCHAIN: ${{ matrix.nightly }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bash trait-lookup/build.sh 2>&1 | tee trait-lookup-execution.log
+      - name: Preserve original observations and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: trait-lookup-${{ matrix.nightly }}
+          path: |
+            trait-lookup-execution.log
+            evidence-trait-lookup/*.txt
+            evidence-trait-lookup/*.tsv
+            evidence-trait-lookup/*.json
+          if-no-files-found: warn
+          retention-days: 30
