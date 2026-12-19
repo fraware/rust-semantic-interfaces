@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50479949223",
-  "inventory_sha256": "8c17a6d9d03fa97c544615fbd081b083e74d61b095f28dfdb51cf024e7b84e29",
+  "archive_workflow_run": "50480272490",
+  "inventory_sha256": "7b2ff5cc15e9b1ba32cd3fa655dabed3c96c0f8a2d4836c69fd64f932436c5df",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2937,6 +2937,26 @@
       "conclusion": "failure",
       "head_sha": "2192c20953cb2d068630e67744793c4ed82dae50",
       "id": 50479856976,
+      "name": "Private pinned Kani trait resolver migration",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:6d9254e8ba9d31fce31a39601814a3e54ca019ce6f29201bcfcc0cda65bd43ef",
+          "expired": false,
+          "id": 17306711245,
+          "name": "kani-trait-lookup",
+          "path": "archives/github-actions-artifact-17306711245.zip",
+          "sha256": "6d9254e8ba9d31fce31a39601814a3e54ca019ce6f29201bcfcc0cda65bd43ef",
+          "size": 6674,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "42460201d19d0c36fa21f4e9e4458ab0309a428b",
+      "id": 50480049093,
       "name": "Private pinned Kani trait resolver migration",
       "state": "listed",
       "status": "completed"
