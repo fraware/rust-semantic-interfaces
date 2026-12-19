@@ -1,6 +1,6 @@
 {
-  "archive_workflow_run": "50480272490",
-  "inventory_sha256": "7b2ff5cc15e9b1ba32cd3fa655dabed3c96c0f8a2d4836c69fd64f932436c5df",
+  "archive_workflow_run": "50495600922",
+  "inventory_sha256": "fd40ef44359e884d46cfb61536136f0807a9521b08e53bd7af605b6ff3cddb18",
   "repository": "fraware/rust-semantic-interfaces",
   "runs": [
     {
@@ -2958,6 +2958,86 @@
       "head_sha": "42460201d19d0c36fa21f4e9e4458ab0309a428b",
       "id": 50480049093,
       "name": "Private pinned Kani trait resolver migration",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:88d661e13467920b04867781fb63f86866b3f6c57afb6516fd180e6f03625dcd",
+          "expired": false,
+          "id": 17312008342,
+          "name": "kani-trait-e2e",
+          "path": "archives/github-actions-artifact-17312008342.zip",
+          "sha256": "88d661e13467920b04867781fb63f86866b3f6c57afb6516fd180e6f03625dcd",
+          "size": 33838,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "failure",
+      "head_sha": "a5adf492a8f0715432f96a01b7e9610298a8aef8",
+      "id": 50494577696,
+      "name": "Private pinned Kani trait resolution end-to-end",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:7ff2c6697d81d942f1bccf2abd795737eff3c15e68dddd034848d15580092dcb",
+          "expired": false,
+          "id": 17312113904,
+          "name": "kani-trait-e2e",
+          "path": "archives/github-actions-artifact-17312113904.zip",
+          "sha256": "7ff2c6697d81d942f1bccf2abd795737eff3c15e68dddd034848d15580092dcb",
+          "size": 72469,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "200c96b4528ff450b3d2f579a68d3d46343d660f",
+      "id": 50494919158,
+      "name": "Private pinned Kani trait resolution end-to-end",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:db96587992e0b1a66634071b5891e0c3f40ecf2f4836d1942cf7c384ee176986",
+          "expired": false,
+          "id": 17312940269,
+          "name": "kani-trait-proposed-upgrade",
+          "path": "archives/github-actions-artifact-17312940269.zip",
+          "sha256": "db96587992e0b1a66634071b5891e0c3f40ecf2f4836d1942cf7c384ee176986",
+          "size": 7387,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "6816aebc29696d5429fb3b28b29c13334082e18f",
+      "id": 50494820318,
+      "name": "Private proposed Kani compiler upgrade trait lookup",
+      "state": "listed",
+      "status": "completed"
+    },
+    {
+      "artifacts": [
+        {
+          "advertised_digest": "sha256:5481c0ee8a6e3bad6f96a37ca5ef9865a83cb835e87ea95eecb3afde1b4ab6b0",
+          "expired": false,
+          "id": 17312975975,
+          "name": "kani-proposed-e2e",
+          "path": "archives/github-actions-artifact-17312975975.zip",
+          "sha256": "5481c0ee8a6e3bad6f96a37ca5ef9865a83cb835e87ea95eecb3afde1b4ab6b0",
+          "size": 73704,
+          "state": "archived"
+        }
+      ],
+      "conclusion": "success",
+      "head_sha": "90aa287f968135605f06e7ac5bc9f55fe0e07450",
+      "id": 50495136671,
+      "name": "Private proposed Kani end-to-end trait lookup",
       "state": "listed",
       "status": "completed"
     }
