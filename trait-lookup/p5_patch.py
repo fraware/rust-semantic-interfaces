@@ -64,9 +64,11 @@ def apply(repo: Path, mode: str) -> None:
     path = repo / TARGET
     if path.read_bytes().decode("utf-8").count(STABLE_ENTRY) != 1:
         raise ValueError("missing stable function anchor")
-    original = git(repo, "show", f"HEAD:{TARGET}")
-    if original.encode("utf-8") != path.read_bytes() and git(repo, "hash-object", TARGET) != P1_BLOB:
-        raise ValueError("unapproved initial working content")
+    # A preceding experimental variant is permitted only in this exact file.
+    # Every new arm is rebuilt from the authoritative original Git blob.
+    dirty = git(repo, "diff", "--name-only")
+    if dirty not in ("", TARGET):
+        raise ValueError("unexpected dirty Kani paths")
     # Always derive from the pinned original blob, not a possibly contaminated
     # preceding instrumentation variant.
     baseline = subprocess.check_output(
