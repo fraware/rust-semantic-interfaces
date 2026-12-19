@@ -25,3 +25,6 @@ impl Parametric<u8> for () {
     type Value = u8;
     fn transform(&self, x: u8) -> u8 { x }
 }
+
+// Explicit dependency on the external trait under test.
+pub fn require_iterator<I: core::iter::Iterator>(_value: I) {}
