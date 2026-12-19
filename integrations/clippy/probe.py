@@ -50,11 +50,30 @@ def extract_diagnostics(output: str) -> tuple[bool, int, int]:
         raise ValueError("Clippy produced no compiler artifact")
     if any(d.get("level") == "error" for d in diagnostics):
         raise ValueError("Clippy reported a compiler error")
-    lint_count = sum(
-        isinstance(d.get("code"), dict)
-        and d["code"].get("code") == LINT
-        for d in diagnostics
-    )
+    # Cargo --all-targets invokes Clippy for library and test targets. A
+    # diagnostic at the same original source span is one user-facing finding,
+    # even when multiple compilation targets emit it. Distinct spans count.
+    sites: set[tuple[str, int, int]] = set()
+    for diagnostic in diagnostics:
+        code = diagnostic.get("code")
+        if not isinstance(code, dict) or code.get("code") != LINT:
+            continue
+        spans = diagnostic.get("spans")
+        if not isinstance(spans, list):
+            raise ValueError("selected lint has no original source span list")
+        primary = [span for span in spans
+                   if isinstance(span, dict) and span.get("is_primary") is True]
+        if len(primary) != 1:
+            raise ValueError("selected lint must have exactly one primary source span")
+        span = primary[0]
+        path, line, column = (span.get("file_name"), span.get("line_start"),
+                              span.get("column_start"))
+        if (not isinstance(path, str) or not path
+                or type(line) is not int or line < 1
+                or type(column) is not int or column < 1):
+            raise ValueError("selected lint has malformed primary source location")
+        sites.add((path, line, column))
+    lint_count = len(sites)
     return lint_count > 0, lint_count, len(diagnostics)
 
 
