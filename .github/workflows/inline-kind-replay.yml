@@ -1,0 +1,31 @@
+name: C1 inline kind immutable evidence replay
+on:
+  push:
+    branches: ['review/c1-inline-kind-replay']
+    paths: ['inline-kind-prototype/replay.py', '.github/workflows/inline-kind-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch digest-pinned original ZIP archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17299769398/zip > "$RUNNER_TEMP/native.zip"
+          gh api repos/fraware/rust-semantic-interfaces/actions/artifacts/17300405422/zip > "$RUNNER_TEMP/december.zip"
+          python3 inline-kind-prototype/replay.py "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/december.zip" evidence-inline-kind-replay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: inline-kind-evidence-replay
+          path: evidence-inline-kind-replay/
+          if-no-files-found: warn
