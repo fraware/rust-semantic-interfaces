@@ -62,7 +62,16 @@ def run(kani: Path, fixture: Path, out: Path, arm: str, pin: str) -> dict:
             log += "\nP6_TIMEOUT\n"
             code = 124
         (out / f"{harness}.log").write_text(log, encoding="utf-8")
-        verdict = assess(log, code, harness, should_pass)
+        try:
+            verdict = assess(log, code, harness, should_pass)
+        except ValueError:
+            print(
+                f"P6_INVALID_BASELINE_OR_VERDICT arm={arm} harness={harness} exit={code}",
+                file=sys.stderr,
+                flush=True,
+            )
+            print("P6_ORIGINAL_KANI_LOG_TAIL\n" + log[-9500:], file=sys.stderr, flush=True)
+            raise
         row = {
             "harness": harness,
             "should_pass": should_pass,
