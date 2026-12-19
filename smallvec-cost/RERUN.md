@@ -25,3 +25,5 @@ The application timeout remains 180 seconds. Compiler, Kani, Charon, CBMC, Small
 All six fresh blocks must complete and match the frozen stock outcomes. No old block enters the new estimand. No selective retry, block substitution, silent exclusion, or aggregate estimate follows an incomplete or semantically discordant campaign. Any incomplete campaign yields raw evidence only.
 
 A complete campaign supports descriptive matched estimates for this pinned Smallvec workload. It does not establish equivalence, acceptable overhead, ecosystem-wide performance, maintenance benefit, upstream suitability, or reviewer acceptance. No reviewer-agreed numeric budget exists.
+
+Campaign launch commit: the protocol above is frozen; this line creates the push event that starts the six-block workflow.
