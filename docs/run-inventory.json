@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-12-19",
-  "snapshot_count": 91,
+  "snapshot_count": 92,
   "runs": [
     {
       "id": 49208095400,
@@ -728,6 +728,14 @@
       "name": "C1 inline kind immutable evidence replay",
       "head_sha": "dcaaf2420f80aff52d7e7ebbd2aabdc17bf8ab97",
       "head_branch": "review/c1-inline-kind-replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50464411010,
+      "name": "Private C1 inline kind reference audit",
+      "head_sha": "8bfd6ff855a41c1ee972698962232d686690befe",
+      "head_branch": "review/c1-inline-kind-reference-audit",
       "status": "completed",
       "conclusion": "success"
     }
