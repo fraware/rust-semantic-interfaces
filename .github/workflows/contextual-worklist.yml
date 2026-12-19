@@ -44,7 +44,9 @@ jobs:
         shell: bash
         env:
           TOOLCHAIN: ${{ matrix.nightly }}
-        run: python3 -m unittest discover -s contextual-worklist -p 'test_*.py' -v
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s contextual-worklist -p 'test_*.py' -v
           bash contextual-worklist/build.sh 2>&1 | tee evidence-contextual-worklist/build.log
       - name: Archive evidence
         if: always()
