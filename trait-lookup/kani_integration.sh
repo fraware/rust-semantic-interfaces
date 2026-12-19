@@ -13,6 +13,8 @@ test -z "$(git diff --name-only)"
 test "$TOOLCHAIN" = "nightly-2026-11-23"
 compiler="$(rustup which --toolchain "$TOOLCHAIN" rustc)"
 "$compiler" -vV > "$out/compiler.txt"
+sysroot="$("$compiler" --print sysroot)"
+export LD_LIBRARY_PATH="$sysroot/lib"
 grep -q '^commit-hash: 137d1d49458b73b7b85d2c1599d8730886d65e47$' "$out/compiler.txt"
 
 kani="$RUNNER_TEMP/kani-lookup-controlled"
