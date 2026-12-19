@@ -1,5 +1,16 @@
 # The Rust semantic interfaces program — execution strategy v2
 
+## Execution priorities: project-owned technical acceptance — 19 December 2026
+
+The project itself owns all evidence review and private research acceptance. No independent organization or outside maintainer is needed to complete the project's experiments. We distinguish independently implemented/verified evidence from independent people. For contributions to upstream Rust or Kani, the respective owners and applicable policies decide acceptance. No generated upstream contributions or external outreach are authorized by internal approval.
+
+The new P5 experiment is a **causal precondition** for claiming P2/P4 proved exposure of the two modified trait-lookup functions. Successful end-to-end proofs on a source build do not establish that the edited functions were traversed. P5 tests actual runtime call traces and two separately poisoned helpers; the result remains pending until CI and independent evidence replay establish it. If the selected corpus does not hit both sites, record that null outcome rather than retconning previous P2/P4 successes as causal evidence.
+
+A second auditor independently replayed the *original* P2/P4 archived Kani+CBMC ZIPs under [CI 50501075639](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501075639): two original ZIPs, 44 total real-harness outcomes, four deliberate expected failures and ten mutation controls passed. It is an in-project, separate implementation check, not external sign-off. Keep [internal acceptance criteria](INTERNAL_ACCEPTANCE.md) and [private semantic review packet](TRAIT_LOOKUP_REVIEW_PACKET.md) as the current decision basis.
+
+**Next, if P5 succeeds:** independently verify original trace and fault-marker bytes, extend an unseen target-identity/namespace corpus only when the causal coverage gap justifies it, then measure actual modification and compatibility costs. **If P5 fails:** stop any claim that the P2/P4 harnesses exercised both modified functions; reallocate toward the *actual* source-path caller, preserving the negative result. Do not expand rustc_public API simply to increase test counts.
+
+
 **Decision date:** 19 December 2026. **Status:** Private research. This document supersedes priorities in `ROADMAP.md` where they conflict; it does not erase historical commitments, authorize upstream submissions, or imply any external review has occurred.
 
 ## North star and the strategic constraint

@@ -1,5 +1,7 @@
 # Private human review and external-demand gate
 
+**Current rule (19 December 2026):** The project itself performs and accepts its private technical research. Entries below concerning Kani and rustc_public owners are *optional external submission/adoption questions*, not prerequisites for concluding internally reproduced experiments. Do not label our methodological cross-checks independent human review. See [internal acceptance](INTERNAL_ACCEPTANCE.md) and [causal P5 gate](https://github.com/fraware/rust-semantic-interfaces/blob/review/p5-resolver-causal-coverage/docs/P5_CAUSAL_EXPOSURE.md). All upstream submissions still depend on upstream policy and authorization.
+
 **Status 19 December 2026:** intentionally incomplete. This is a private review checklist, **not** an AI-authored public outreach message, reviewer request, PR description or evidence that anyone has agreed.
 
 ## Two independently necessary perspectives

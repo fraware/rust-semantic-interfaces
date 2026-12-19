@@ -1,5 +1,14 @@
 # Rust semantic interfaces
 
+## Internal verification and acceptance ownership — active 19 December 2026
+
+**The project team owns all independent technical checks and private research acceptance.** Independent here refers to the provenance and methodological independence of evidence: separate implementations, a second verifier of original artifacts, controlled negative cases, exact compiler pins, and source-level and runtime perturbations where claims are causal. It does not assert third-party peer review. Our internal acceptance is controlled by our documented criteria, not contingent on obtaining a Kani or Rust maintainer reply.
+
+The path to upstream submission is separate: Rust and Kani maintainers own their repositories, contribution policy, interface commitments and eventual acceptance. Their approval is necessary for an accepted upstream contribution, not for private testing or our internal technical decision. Avoid unsupported public adoption claims.
+
+[Acceptance framework](docs/INTERNAL_ACCEPTANCE.md) · [independent Kani/CBMC replay](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501075639) · [causal P5 protocol](https://github.com/fraware/rust-semantic-interfaces/blob/review/p5-resolver-causal-coverage/docs/P5_CAUSAL_EXPOSURE.md).
+
+
 **Private research reference — consolidated 15 December, strategy reset 19 December 2026.** This branch consolidates the full source trees of the exploratory and standalone review families, rather than merging their draft PRs. No upstream submission or license grant. The original source snapshots and history remain intact.
 
 ## Mission

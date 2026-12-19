@@ -1,5 +1,7 @@
 # Status — strategic checkpoint 19 December 2026
 
+**Current review authority:** internal project-owned acceptance under [INTERNAL_ACCEPTANCE.md](INTERNAL_ACCEPTANCE.md). Separate raw-ZIP verifier [50501075639](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50501075639) passed all 44 archived real Kani+CBMC harness outcomes from P2/P4, including four deliberately failing controls, with ten acceptance mutation tests. The private P5 causal reachability and fault-injection experiment is being executed independently of P2/P4 and does not inherit their pass status. External upstream endorsement is not claimed or needed for private internal acceptance.
+
 At the 15 December consolidation checkpoint, 17 PRs were open and draft, none merged; main was 4993317e979c2e633c5e0cca89cd611a62312e50. The consolidated snapshot preserves those branches and does not change main. See source-inventory.json and run-inventory.json.
 
 **Current A4 outcome:** two complete matched external Smallvec campaigns and the raw-evidence replay passed. See [A4_COMPLETE_RESULTS.md](A4_COMPLETE_RESULTS.md). Human overhead budget and independent acceptance remain open.
