@@ -20,10 +20,10 @@ LEGACY_ENTRY = '''    debug!(?name, ?trait_id, "resolve_in_trait_def");'''
 # Each probe prints relevant *runtime* calls, not merely source presence.
 # Prefix is unique to this experiment and unsuitable for production.
 PROBE_STABLE = '''    if matches!(name, "foo" | "bar" | "generic_fn" | "base_method" | "derived_method" | "compute" | "default_compute") {
-        eprintln!("P5_CALL\\\\tstable\\\\t{name}");
+        eprintln!("P5_CALL\\tstable\\t{name}");
     }'''
 PROBE_LEGACY = '''    if matches!(name, "foo" | "bar" | "generic_fn" | "base_method" | "derived_method" | "compute" | "default_compute") {
-        eprintln!("P5_CALL\\\\tlegacy\\\\t{name}");
+        eprintln!("P5_CALL\\tlegacy\\t{name}");
     }'''
 FAULT_STABLE = '''    if name == "bar" {
         panic!("P5_POISON_STABLE_BAR");
