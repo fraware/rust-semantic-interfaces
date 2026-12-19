@@ -21,3 +21,16 @@ Each positive harness needs a zero status, exactly the intended harness, one act
 Compile failure in the original proposal arm means the provider baseline is unavailable, not a bug caused by the refactor. A failure only after the two-site change requires an investigation of that exact source and name semantics. A failing negative control invalidates the outcome oracle even if positive tests pass. No missing or failed fixture is dropped; original logs and source diffs are archived.
 
 A successful outcome would support selected end-to-end Kani verifier preservation under the *proposed* compiler upgrade, not ecosystem adoption, compiler soundness, future SemVer compatibility or net maintenance savings. Human review and public contribution eligibility are separate open gates.
+
+
+## Executed result — 19 December 2026
+
+**Passed:** [CI run 50495136671](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50495136671), job 155806138186, evaluated private source [90aa287f](https://github.com/fraware/rust-semantic-interfaces/commit/90aa287f968135605f06e7ac5bc9f55fe0e07450). The proposed Kani source and exact December Rust compiler were pinned, and the original and modified resolver both built and executed real Kani and CBMC. Each of the two proposed arms passed the original ten positive harnesses and observed one expected FAILED verifier outcome from the deliberately incorrect assertion. All eleven outcome records matched across the pair, with no case removed.
+
+Thirteen Python mutation/result-acceptance tests passed. Kani compiler executable SHA-256: original 271850ff52c579635026cc09aedcfd54cc9260e5ec38fdf845229900a5482dec, modified 3b915be08281ab454b28f909df27026354d72eb6ef43db5c6a180b4f39948733. Binary hashes differ, indicating two distinct outputs in the observed builds.
+
+GitHub artifact 17312975975 contains raw logs, per-harness exit codes, exact source and toolchain pins, CBMC version, both binary digests, source diff and verifier comparison. GitHub-advertised ZIP SHA-256 5481c0ee8a6e3bad6f96a37ca5ef9865a83cb835e87ea95eecb3afde1b4ab6b0; size 73,704 bytes. This is a provider-advertised digest until verified against independently archived original bytes.
+
+**Combined task-relative observations:** November P2 completed ten real positive proofs and one deliberately failing control on each of two source arms; proposed December P4 did the same. Across the four arms, the same ten pre-registered positive tasks and one negative control yielded 44 expected outcomes in total. These are highly correlated repeated uses of one fixed regression corpus, not 44 independent scientific replications. A cross-run raw ZIP audit would separately establish the joint artifact-level identity check.
+
+The PR remains unmerged; the prospective first landed transition is not thereby selected. No person has reviewed or adopted this refactor externally, and no avoided upgrade repair labor was measured. The remaining independent gates are human task-owner validation, a supported lexical/typed name contract, and real maintenance impact on landed evolution.
