@@ -1,0 +1,26 @@
+name: P18 evidence and offline reuse
+on:
+  push:
+    branches: [review/p18-observations, review/project-reference]
+    paths:
+      - '.github/workflows/p18-audit.yml'
+      - 'integrations/p18/**'
+      - 'evidence/p18/**'
+      - 'compatkit/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum --check evidence/p17/SHA256SUMS
+          sha256sum --check evidence/p18/SHA256SUMS
+          python3 -m unittest discover -s integrations/p18
+          python3 -m unittest discover -s integrations/diagnosis
+          python3 integrations/p18/audit.py
+          python3 integrations/p18/reuse.py
