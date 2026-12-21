@@ -235,22 +235,19 @@ environment for sensitive sources. Review logs and filenames before sharing.
 | Exit | Interpretation |
 |---|---|
 | 0 | A candidate passed. Inspect diagnosis.txt and candidate.patch. |
-| 1 | No new failure or the suggested edit compiled on the supplied minimum. |
+| 1 | No patch. Check the behavior verdict even if the edit compiled. |
 | 2 | Unsupported layout, ambiguous evidence or incomplete checks. Inspect stderr and the retained logs. |
 
-One machine-applicable suggestion may coordinate several replacements
-in a single Rust file. All edits must consume nonempty, non-overlapping
-source spans inside the primary diagnostic. Insertions, alternatives and
-multiple independent findings lead to refusal. The source copy receives
-the suggestion only for testing. The proposed patch changes Cargo.toml.
+One automatic suggestion may coordinate ordered, disjoint edits in one
+file. Same-line insertions and extensions need a preceding replacement of
+the entire primary span. The proposed patch changes Cargo.toml only.
 
-**Compilation is only one check.** The CLI does not run behavior tests
-on the suggested source edit. Check the original and modified behavior
-separately, even when the suggestion compiles on the minimum version.
-See the [P15 resource-ID case](../docs/P15.md).
+Read the behavior field in diagnosis.json separately from the patch decision.
+The suggested source runs through matched tests on the newer release.
+Even a validated manifest patch may accompany a failing source suggestion.
+Keep the original source in that case.
 
-A clean
-before run, a failing after run, a successful suggested edit on the newer
+A clean before run, a failing after run, a successful suggested edit on the newer
 Clippy and a compiler error at that edit on the minimum version are all
 necessary. The tool then tests a manifest-only change against both Clippy
 releases and runs cargo test --all-targets on the minimum and newer release.
@@ -265,3 +262,29 @@ existing verify command accepts check reports only. A passing command covers
 the configured host and targets. Cargo test also succeeds for crates with
 zero tests. Keep normal CI for dependencies, features, documentation and
 other platforms. See [P13 scope and results](../docs/P13.md).
+
+## Test an automatic edit
+
+Install Clippy for the chosen release. Use a trusted standalone package
+with Cargo.lock, cached dependencies and a fresh output path outside it.
+
+```bash
+rustup toolchain install 1.90.0 --profile minimal -c clippy
+rust-semantic-compat check-fix crate/Cargo.toml \
+  --toolchain 1.90.0 --lint clippy::manual_dangling_ptr --out comparison
+```
+
+The command runs Cargo Clippy --fix in a temporary copy. It checks the
+changed bytes against one machine-applicable suggestion at one site.
+It runs cargo test --locked --offline --all-targets on original, edited,
+edited and original source. Each run uses a fresh target directory and
+one test thread. Tests execute with your permissions. External state,
+build scripts and compiler overrides are your responsibility.
+
+Inspect behavior.json, logs and edited.rs when available. Exit 0 means
+the same named tests passed on both versions. Exit 1 identifies repeatable
+failures introduced by the edit. Exit 2 covers no executed tests, missing
+or ambiguous edits, changed test names, failed baselines, inconsistent
+repeats and unsupported output. Use standard libtest output with unique
+test names across targets. Ignored tests and doctests provide no coverage.
+Write assertions for the intended behavior. See [P16](../docs/P16.md).

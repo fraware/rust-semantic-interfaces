@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P16 | Testing automatic edits
+
+[Results and replay](docs/P16.md) · [Run check-fix](compatkit/README.md#test-an-automatic-edit)
+
+Both P15 misses now yield validated manifest patches. On four frozen examples
+Clippy changed three. Each edit compiled and failed its challenge assertion.
+All three controls passed. One example produced no edit.
+
 ## P15 | Tested minimum-version repairs
 
 [Results](docs/P15.md) · [Frozen protocol](docs/P15_PROTOCOL.md) · [Run the command](compatkit/README.md#diagnose-a-clippy-upgrade-against-a-supported-rust-version)
