@@ -36,7 +36,23 @@ def main(argv: list[str] | None = None) -> int:
     fix.add_argument("--toolchain", required=True)
     fix.add_argument("--lint", required=True)
     fix.add_argument("--out", type=Path, required=True)
+    scan = commands.add_parser("review-edits", help="inspect existing Cargo JSON offline")
+    scan.add_argument("stream", type=Path)
+    scan.add_argument("--out", type=Path, required=True)
+    pair = commands.add_parser("compare-edits", help="compare original edited edited original outputs")
+    pair.add_argument("report", type=Path)
+    pair.add_argument("site")
+    pair.add_argument("streams", type=Path, nargs=4)
     args = parser.parse_args(argv)
+    if args.action in ("review-edits", "compare-edits"):
+        from .observations import compare, scan as review
+        try:
+            if args.action == "review-edits":
+                return review(args.stream, args.out)
+            return compare(args.report, args.site, args.streams)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"review incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "check-fix":
         from .behavior import check_fix
         try:
