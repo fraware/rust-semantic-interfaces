@@ -1,6 +1,6 @@
 # Rust semantic interfaces — current project state
 
-**19 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
+**21 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
 
 ## North Star
 
@@ -74,14 +74,13 @@ versioned in the [research record](STATUS.md).
   a bounded observation record, not source authenticity under deliberate
   whole-bundle rewriting or global semantic correctness.
 
-## Next decisive user-value test
+## Downstream comparison and next decision
 
-Use the Clippy adapter on a **different, already maintained Cargo codebase
-selected for a genuine user problem**, with a fixed source Git commit and
-explicit lint oracle. Record toolchain setup, configuration and adapter work,
-native CI baseline behavior, compatibility-kit output, real or deliberately
-introduced regressions, false alarms, unknown decisions, and the effort to
-diagnose the same problem using the native tool alone.
+[P11 on rustc-hash](P11_DOWNSTREAM.md) matched four direct Clippy observations
+and detected the deliberate source edit on both pins. Native replay now
+reports source locations. No compiler-induced change or labor saving was
+established. Next, hold the source fixed across a documented historical
+Clippy change and compare diagnosis against native CI denying the lint.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

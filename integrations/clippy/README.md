@@ -33,3 +33,13 @@ Every native diagnostic is still preserved in the process evidence log.
 The adapter uses Cargo's offline mode and a fresh build directory per run,
 so dependencies must already be locally available. It does not supply an
 independent semantic oracle or establish lint suitability for your codebase.
+
+## Diagnose a failed case
+
+Run `python3 -m compatkit verify REPORT_DIR` then
+`python3 integrations/native_audit.py clippy REPORT_DIR` from the repository
+root. For the documented probe commands, clippy_findings lists each variant
+and case with the registered lint and distinct package, file, line and column.
+An empty sites list means no matching diagnostic was observed. Misspelled or
+disabled lints also produce absent observations. Include a known positive
+control. See the [downstream comparison](../../docs/P11_DOWNSTREAM.md).

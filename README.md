@@ -2,13 +2,22 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P11 | Downstream Clippy comparison (21 December 2026)
+
+[Results and reproduction](docs/P11_DOWNSTREAM.md) · [Passing CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50779319722)
+
+On pinned rustc-hash 2.1.5 the kit matched all four direct Clippy observations.
+The native auditor now identifies the diagnostic sites for the registered lint.
+The two deliberately changed cases tested policy enforcement. A compiler-induced
+change and maintainer time savings are still open questions.
+
 ## P10: first two native analysis consumers (19 December 2026)
 
 The Compatibility Kit now has end-to-end integrations with **two real existing Rust tools**, not only a purpose-built runtime fixture. [Clippy](integrations/clippy/README.md) runs its native Cargo JSON lints on two compiler pins and a deliberate source-change control; [stock Kani](integrations/kani/README.md) builds its pinned upstream source and runs actual CBMC proofs, including a deliberately refuted assertion. The same kit manifest and evidence auditor support both.
 
 [Final Clippy CI 50526592571](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50526592571) passed: 19 parser/selector controls, four native positive/negative Clippy decisions, two deliberately changed-source regressions detected, two unchanged controls, and independent replay of both reports. [Kani CI 50525964334](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50525964334) passed: 12 native-output parser controls, **14 genuine proof outcomes** across two pinned Kani/compiler pairs, including two intentionally FAILED proof obligations, and independent replay of all outputs. Original CI failures are retained.
 
-The Clippy adapter now accepts any Cargo manifest path and a Clippy lint identifier. These integrations are **project-owned pilot adapters**, not official upstream adoption, evidence that the projects saved engineer time, or a landed upgrade compatibility claim. The first actionable next task is to test the reusable adapter on a different existing Cargo project and quantify actual integration overhead. [P10 results and cost limitations](docs/COMPATIBILITY_KIT_P10_CONSUMERS.md).
+The Clippy adapter now accepts any Cargo manifest path and a Clippy lint identifier. These integrations are **project-owned pilot adapters**, not official upstream adoption, evidence that the projects saved engineer time, or a landed upgrade compatibility claim. P11 follows up with a downstream comparison. [P10 results and cost limitations](docs/COMPATIBILITY_KIT_P10_CONSUMERS.md).
 
 
 ## First developer-facing deliverable (19 December 2026)
