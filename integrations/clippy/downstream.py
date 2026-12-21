@@ -115,7 +115,12 @@ def main():
     kit = [sys.executable, "-m", "compatkit"]
     execute("check", kit + ["check", str(manifest), "--out", str(out)], expected=1)
     execute("verify", kit + ["verify", str(out)])
-    execute("audit", [sys.executable, "integrations/native_audit.py", "clippy", str(out)])
+    audit = json.loads(execute("audit", [
+        sys.executable, "integrations/native_audit.py", "clippy", str(out)]))
+    findings = {f"{row['variant']}-{row['case']}": [
+        (s["file"], s["line"], s["column"]) for s in row["sites"]]
+        for row in audit["clippy_findings"]}
+    require(findings == native, "audited locations disagree with direct Clippy")
     report = json.loads((out / "report.json").read_text())
     require([v["id"] for v in report["variants"]] == [v["id"] for v in plan["variants"]],
             "variant mismatch")

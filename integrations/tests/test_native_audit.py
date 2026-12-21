@@ -1,4 +1,5 @@
 """Independent native-result audit mutation controls for Kani and Clippy."""
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -54,6 +55,48 @@ def native_kani(*, verdict="SUCCESSFUL", status="SUCCESS", exit_code=0,
 
 
 class ClippyIndependentTests(unittest.TestCase):
+    def replay(self, args, observed):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            logs = root / "logs" / "pin"
+            logs.mkdir(parents=True)
+            data = native_clippy(hits=2).replace("len_zero", "needless_return").encode()
+            (logs / "case-check.stderr.txt").write_bytes(data)
+            case = {"case": "check", "observed": observed, "execution": {
+                "argv": ["python3", "probe.py", *args],
+                "stderr_sha256": hashlib.sha256(data).hexdigest(),
+            }}
+            report = {"schema_version": 1, "variants": [{"id": "pin", "cases": [case]}]}
+            (root / "report.json").write_text(json.dumps(report))
+            return native_replay("clippy", root)
+
+    def test_custom_lint_and_deduplicated_location(self):
+        result = self.replay(["crate/Cargo.toml", "clippy::needless_return"], {
+            "clippy::needless_return.present": True, "clippy::needless_return.count": 1})
+        self.assertEqual(result["clippy_findings"][0]["sites"], [
+            dict(package="pkg-a", file="src/lib.rs", line=5, column=3)])
+
+    def test_cannot_substitute_an_absent_lint(self):
+        with self.assertRaises(NativeEvidenceError):
+            self.replay(["Cargo.toml", "clippy::needless_return"], {
+                "clippy::len_zero.present": False, "clippy::len_zero.count": 0})
+
+    def test_reject_unknown_alias(self):
+        with self.assertRaises(NativeEvidenceError):
+            self.replay(["other"], {"clippy::len_zero.present": False, "clippy::len_zero.count": 0})
+
+    def test_alias_and_typed_counts(self):
+        values = {"clippy::len_zero.present": False, "clippy::len_zero.count": 0}
+        self.assertTrue(self.replay(["good"], values)["native_verified"])
+        values["clippy::len_zero.count"] = False
+        with self.assertRaises(NativeEvidenceError):
+            self.replay(["good"], values)
+
+    def test_numeric_success_rejected(self):
+        with self.assertRaises(NativeEvidenceError):
+            extract_clippy_native(native_clippy().replace('"success": true', '"success": 1'),
+                                  "clippy::len_zero")
+
     def test_native_single_warning(self):
         self.assertEqual(extract_clippy_native(native_clippy(), "clippy::len_zero"), {
             "clippy::len_zero.present": True, "clippy::len_zero.count": 1,

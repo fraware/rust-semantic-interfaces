@@ -41,6 +41,26 @@ class NativeEvidenceError(ValueError):
 
 def extract_clippy_native(stderr: str, lint: str) -> dict[str, Any]:
     """Independently recover unique Clippy source-site decisions."""
+    return _decisions(lint, _sites(stderr, lint))
+
+
+def _decisions(lint, sites):
+    return {f"{lint}.present": bool(sites), f"{lint}.count": len(sites)}
+
+
+def _registered_lint(argv: Any) -> str:
+    """Read the selected lint from the core-verified probe invocation."""
+    if (isinstance(argv, list) and all(isinstance(arg, str) for arg in argv)
+            and len(argv) in (3, 4) and Path(argv[1]).name == "probe.py"):
+        if len(argv) == 3 and argv[2] in ("bad", "good"):
+            return "clippy::len_zero"
+        if len(argv) == 4 and Path(argv[2]).name == "Cargo.toml" and CLIPPY.fullmatch(argv[3]):
+            return argv[3]
+    raise NativeEvidenceError("unknown Clippy probe invocation")
+
+
+def _sites(stderr: str, lint: str) -> set[tuple[str, str, int, int]]:
+    """Retain package and primary location for diagnosis across compiler pins."""
     if not CLIPPY.fullmatch(lint):
         raise NativeEvidenceError("invalid or unregistered Clippy lint identifier")
     if "CARGO_CLIPPY_EXIT 0\n" not in stderr:
@@ -76,7 +96,7 @@ def extract_clippy_native(stderr: str, lint: str) -> dict[str, Any]:
             if not isinstance(package, str) or not package:
                 raise NativeEvidenceError("native diagnostic lacks package identity")
             entries.append((package, diagnostic))
-    if completed != [True] or compiler_artifacts < 1:
+    if len(completed) != 1 or completed[0] is not True or compiler_artifacts < 1:
         raise NativeEvidenceError("native Cargo compilation incomplete")
     unique: set[tuple[str, str, int, int]] = set()
     for package, diagnostic in entries:
@@ -96,7 +116,7 @@ def extract_clippy_native(stderr: str, lint: str) -> dict[str, Any]:
                 or type(column) is not int or column < 1):
             raise NativeEvidenceError("invalid primary native diagnostic location")
         unique.add((package, filename, line, column))
-    return {f"{lint}.present": bool(unique), f"{lint}.count": len(unique)}
+    return unique
 
 
 def extract_kani_native(stderr: str, case_id: str) -> dict[str, Any]:
@@ -173,6 +193,7 @@ def native_replay(kind: str, directory: Path) -> dict[str, Any]:
         raise NativeEvidenceError("missing or malformed report.json") from exc
     if report.get("schema_version") != 1 or not isinstance(report.get("variants"), list):
         raise NativeEvidenceError("invalid compatibility-kit report")
+    findings = []
     verified = 0
     for variant in report["variants"]:
         if not isinstance(variant, dict) or not isinstance(variant.get("cases"), list):
@@ -194,14 +215,23 @@ def native_replay(kind: str, directory: Path) -> dict[str, Any]:
                 raise NativeEvidenceError("original native tool stderr SHA-256 does not match report")
             stderr = data.decode("utf-8", "replace")
             if kind == "clippy":
-                code = "clippy::len_zero"
-                expected = extract_clippy_native(stderr, code)
+                code = _registered_lint(case["execution"].get("argv"))
+                sites = _sites(stderr, code)
+                expected = _decisions(code, sites)
+                findings.append({
+                    "variant": variant_id, "case": case_id, "lint": code,
+                    "sites": [dict(package=p, file=f, line=line, column=col)
+                              for p, f, line, col in sorted(sites)],
+                })
             else:
                 expected = extract_kani_native(stderr, case_id)
-            if case.get("observed") != expected:
+            if json.dumps(case.get("observed"), sort_keys=True) != json.dumps(expected, sort_keys=True):
                 raise NativeEvidenceError(f"{variant_id}/{case_id}: adapter result differs from real native evidence")
             verified += 1
+    if not verified:
+        raise NativeEvidenceError("no native records")
     return {
+        **({"clippy_findings": findings} if kind == "clippy" else {}),
         "native_verified": True,
         "consumer": kind,
         "native_case_records": verified,
