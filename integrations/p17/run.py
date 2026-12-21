@@ -81,10 +81,15 @@ def execute(base, case):
     cargo = ["cargo", "+" + NEW]
     for pin in (OLD, NEW):
         name = "diagnosis-" + pin
-        if shared(name, "cargo", "+" + pin, "clippy", *flags, "--message-format=json",
-                  "--target-dir", base / pin, *FLAGS):
-            return "diagnosis unresolved"
+        rc = shared(name, "cargo", "+" + pin, "clippy", *flags, "--message-format=json",
+                    "--target-dir", base / pin, *FLAGS)
         report[pin] = warnings(name)
+        if rc:
+            messages = [json.loads(line).get("message") or {} for line in output(name).splitlines()]
+            errors = [(msg.get("code") or {}).get("code") for msg in messages
+                      if msg.get("level") == "error"]
+            if rc != 101 or pin != NEW or not report[pin] or set(errors) != {LINT}:
+                return "diagnosis unresolved"
     diff = ["git", "diff", "--no-color", "--no-ext-diff", "--no-renames", "-U0"]
     run("grade", "historical", src, *diff, case["rev"], case["fix"], "--", "*.rs")
 
@@ -131,6 +136,8 @@ def execute(base, case):
     for arm in ([native, assisted] if case["first"] == "native" else [assisted, native]):
         report[arm.__name__] = arm()
         save()
+    if report.get("exact"):
+        floor_replay(base, src, edit)
     if case["repo"] == "AndreaBozzo/dataprof" and report.get("exact"):
         for label, root in (("original", src), ("edited", edit)):
             with (root / "src/core/sampling/strategies.rs").open("a") as source:
@@ -138,6 +145,19 @@ def execute(base, case):
             run("probe", "probe-" + label, root, *cargo, "test", "--offline", "--locked",
                 "--lib", "--target-dir", base / label, "p17_boundary", "--", "--nocapture")
     return "collected"
+
+
+def floor_replay(base, original, edited):
+    """Separate compatibility observation, outside the two decision clocks."""
+    for pin in ("1.86.0", "1.87.0"):
+        if run("floor", "rust-" + pin, base, "rustup", "toolchain", "install", pin,
+               "--profile", "minimal"):
+            continue
+        run("floor", "identity-" + pin, base, "rustc", "+" + pin, "-vV")
+        for label, root in (("original", original), ("edited", edited)):
+            run("floor", pin + "-" + label, root, "cargo", "+" + pin, "check",
+                "--locked", "--offline", "--workspace", "--lib", "--message-format=json",
+                "--target-dir", base / (pin + "-" + label))
 
 PROBE = """
 #[test]
@@ -161,7 +181,7 @@ if __name__ == "__main__":
         report["collection"] = execute(Path(folder), case)
     report["wall_seconds"] = time.monotonic() - start
     save()
-    for arm in ("shared", "native", "kit", "grade", "probe"):
+    for arm in ("shared", "native", "kit", "grade", "probe", "floor"):
         print(arm, round(sum(x["seconds"] for x in report["commands"] if x["arm"] == arm), 3))
     print({k: v for k, v in report.items() if k != "commands"})
     with (OUT / "SHA256SUMS").open("w") as sums:

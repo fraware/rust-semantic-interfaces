@@ -36,3 +36,15 @@ A changed outcome outside the suite triggers review of input validity.
 Keep native CI as default unless the kit matches native coverage, produces
 no false clean decisions and reduces measured end-to-end costs. Human
 savings need an independent first-exposure trial.
+
+## Documented retry and supplementary compiler observation
+
+The first Hardlock run stopped on Cargo exit 101 with only the target
+diagnostic. Keep that cost. On repeat, proceed on that exit only for
+1.90 with at least one selected site and every error coded as the target.
+Run all three again and report attempts separately. On exact edits, also
+check original and edited workspace libraries with Rust 1.86 and 1.87
+in separate directories before adding any tests. Attribute breakage only
+when original succeeds and diagnostics localize to the edited API.
+This supplementary experiment carries its own clock and implies no project
+support policy.
