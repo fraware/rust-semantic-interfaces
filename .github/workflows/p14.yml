@@ -24,7 +24,7 @@ jobs:
       - name: Install frozen package and pinned releases
         run: |
           test "$(git -C frozen rev-parse HEAD)" = "bbfe61d1559b1862c38635fa98728d9d8baa8df4"
-          git diff --no-index frozen/compatkit compatkit
+          git -C frozen diff --exit-code HEAD -- compatkit
           python3 -m pip install ./frozen --no-build-isolation
           for batch in "1.70.0 1.72.0 1.90.0" "1.73.0 1.74.0 1.82.0" "1.76.0 1.80.0"; do
             pids=()
