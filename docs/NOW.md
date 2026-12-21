@@ -33,8 +33,11 @@ Native Cargo completed two decisions. The frozen kit completed none.
 Keep native CI as the default. [P18](P18.md) recovered DataProf's two observed changes
 using archived evidence alone. Generated checks exposed seven changes
 in eleven reductions, including three historical incidents sharing
-one mechanism. Static review flagged every control. Measure adapter
-and review costs against targeted native tests before rollout.
+one mechanism. Static review flagged every control. [P19](P19.md) reduced known control
+alerts from four to one. In four new repositories generated tests added
+machine time and found no additional failures over matched Rust tests.
+A test-only trait qualification restored two historical revisions across
+Rust 1.86, 1.87 and 1.93. No human savings were measured.
 No product change to rustc or its public surface was needed.
 
 ## Start here
@@ -107,7 +110,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P18 decision governs further product work.
+alone. The P19 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

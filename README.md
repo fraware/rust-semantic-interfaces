@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P19 | Matched native tests
+
+[Results and decision](docs/P19.md) · [Generate a test](compatkit/README.md#generate-a-native-unit-test) · [Historical compiler repair](integrations/p19/qualify.patch)
+
+Keep native tests as the default. The kit matched equally targeted
+Rust assertions where it ran and added machine time. Three explicit
+trait calls fixed a historical method-resolution failure on two revisions
+across three Rust releases.
+
 ## P18 | Offline edit review
 
 [Results](docs/P18.md) · [Run it](compatkit/README.md#review-existing-cargo-diagnostics) · [Evidence](evidence/p18/)

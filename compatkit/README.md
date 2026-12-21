@@ -353,3 +353,49 @@ agreement, 1 means a difference and 2 means incomplete evidence or a
 failed underlying build. The caller owns source binding, toolchain
 identity, successful process exits and input validity. A site ID cannot
 authenticate an adapter or its output. See [P18 results](../docs/P18.md).
+
+## Generate a native unit test
+
+Use bind-tests for a free function defined in one Rust module. The
+command reads the source, checks for one matching declaration and
+writes a new file. It leaves the source untouched. Work in a disposable
+checkout. For a module containing fn is_leap_year(year: i32) -> bool,
+a minimal contract looks like this.
+
+```json
+{"function":"is_leap_year","cases":[[[1900],false],[[2000],true],[[2024],true]]}
+```
+
+Save it as leap.json outside the package. From that directory, with
+a checkout in crate, run the following in a fresh temporary copy.
+
+```bash
+set -eu
+rust-semantic-compat bind-tests crate/src/util.rs leap.json --out leap-test.rs
+cat leap-test.rs >> crate/src/util.rs
+(cd crate && cargo test --lib compatkit_contract -- --nocapture)
+```
+
+Check that exactly one named test ran. A successful Cargo exit with
+zero matching tests provides no evidence. Repeat on the other revision
+with the same inputs and compiler settings. The command accepts JSON
+integers and Booleans, null for None, {"some":3} for Some(3) and
+{"f64":3.01} for explicit finite binary64 values. Float assertions use
+Rust equality. They do not compare bit patterns or allow a tolerance.
+An expected string "panic" checks for any unwinding panic and cannot
+establish its cause. Run only trusted projects.
+
+The declaration check is textual. Comments, macros, nested modules,
+conditional compilation, methods and generic inference can require a
+manual test. Cargo checks actual name resolution and types. Use the full
+suite separately. [P19](../docs/P19.md) documents the historical replays.
+
+### Local review rules
+
+review-edits also recognizes a narrow set of same-line forms in Clippy's
+suggestion text and prefix. These include literal positive divisors in
+parentheses, a local positive unsigned const, an immediately guarded
+primitive divisor and a simple clone of an explicitly typed unsigned
+literal. Controls stay in review.json. The rules assume ordinary primitive
+semantics. They establish neither full control-flow facts nor correctness
+outside the modeled risk. Keep native diagnostics and boundary tests.
