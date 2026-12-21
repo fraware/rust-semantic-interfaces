@@ -43,3 +43,17 @@ and case with the registered lint and distinct package, file, line and column.
 An empty sites list means no matching diagnostic was observed. Misspelled or
 disabled lints also produce absent observations. Include a known positive
 control. See the [downstream comparison](../../docs/P11_DOWNSTREAM.md).
+
+## Check whether the pinned Clippy release knows the selected lint
+
+Use this form in the manifest to request a registry check.
+
+    ["python3", "probe.py", "--require-lint", "crate/Cargo.toml", "clippy::manual_is_multiple_of"]
+
+The probe first runs clippy-driver -W help in the selected environment.
+An absent individual lint yields coverage_gap and skips Cargo. Unrecognized
+driver output is an execution failure. Replay with both verification commands
+above. The registered field is null for historical commands, false for
+unavailable lints and true for a recognized lint. Registration alone says
+nothing about local suppression, feature selection or applicability.
+Keep native CI for unrelated diagnostics. See [P12](../../docs/P12_RESULTS.md).

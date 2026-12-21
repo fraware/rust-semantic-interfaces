@@ -64,7 +64,7 @@ versioned in the [research record](STATUS.md).
 ## Measured limits and costs
 
 - Zero new Rust provider API methods.
-- Clippy consumer adapter: 168 physical Python source lines.
+- Clippy consumer adapter: 193 physical Python source lines including opt-in registry checks.
 - Kani build plus verifier adapters: 269 physical Python source lines.
 - Kani has substantial source-build and CBMC installation requirements.
 - No external maintainer adoption or independent organization endorsement
@@ -79,8 +79,14 @@ versioned in the [research record](STATUS.md).
 [P11 on rustc-hash](P11_DOWNSTREAM.md) matched four direct Clippy observations
 and detected the deliberate source edit on both pins. Native replay now
 reports source locations. No compiler-induced change or labor saving was
-established. Next, hold the source fixed across a documented historical
-Clippy change and compare diagnosis against native CI denying the lint.
+established. 
+
+[P12](P12_RESULTS.md) reproduced a real downstream Rust 1.86 failure and
+a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
+evidence. Retain native warnings-as-errors and minimum-version CI.
+[First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
+data or end-to-end labor estimate exists. Prioritize this decision over
+further adapter expansion.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

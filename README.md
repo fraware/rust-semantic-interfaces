@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P12 | A lint fix that breaks Rust 1.86
+
+[Historical replay and costs](docs/P12_RESULTS.md) · [Passing CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50782175240)
+
+On an isolated function from anofox-regression, Clippy 1.90's automatic fix
+reproduced the 1.86 compilation failure. Declaring the minimum Rust version
+kept both lint jobs green. The probe now supports optional lint registration
+checks. Retain native CI. Maintainer time savings are unmeasured.
+
 ## P11 | Downstream Clippy comparison (21 December 2026)
 
 [Results and reproduction](docs/P11_DOWNSTREAM.md) · [Passing CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50779319722)
