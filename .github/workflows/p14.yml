@@ -38,6 +38,13 @@ jobs:
         run: python3 integrations/transfer/evaluate.py
       - name: Reconcile intake, original streams and support controls
         run: python3 integrations/transfer/audit.py p14-evidence
+      - name: Replay the first completed archive and compare the repeat
+        run: |
+          echo '2a97f026ed4cfa0e5889f53d5b3550091cb7dfdcecddd420b141069e053940ea  evidence/p14/github-actions-artifact-17433266219.zip' | sha256sum --check
+          python3 -m zipfile -e evidence/p14/github-actions-artifact-17433266219.zip original
+          python3 integrations/transfer/audit.py original
+          PYTHONPATH=frozen python3 integrations/transfer/attribution.py original
+          python3 integrations/transfer/compare.py original p14-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
