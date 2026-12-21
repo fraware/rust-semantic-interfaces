@@ -1,0 +1,40 @@
+name: P17 downstream maintenance
+on:
+  push:
+    branches: [review/p17-downstream, review/project-reference]
+    paths:
+      - '.github/workflows/p17.yml'
+      - 'integrations/p17/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: eaac6e3225c9900bb3b79ded62250de620d516d6
+          path: frozen
+          persist-credentials: false
+      - run: python3 integrations/p17/run.py ${{ matrix.case }}
+        timeout-minutes: 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: downstream-${{ matrix.case }}
+          path: results/
+          if-no-files-found: error
