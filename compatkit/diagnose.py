@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -49,6 +50,7 @@ def manifest_patch(raw, floor):
     headers = list(re.finditer(r"(?m)^\[package\][ \t]*(?:#[^\r\n]*)?(\r?\n)", raw))
     require(len(headers) == 1, "expected one ordinary [package] header")
     header, = headers
+    require(raw.endswith("\n"), "manifest missing final newline")
     value = floor.removesuffix(".0")
     new = raw[:header.end()] + f'rust-version = "{value}"' + header[1] + raw[header.end():]
     pkg["rust-version"] = value
@@ -105,6 +107,7 @@ def diagnose_crate(manifest, floor, before, after, out):
     require(not any((p / "Cargo.toml").exists() for p in root.parents),
             "nested package needs workspace review")
     files = inventory(root)
+    require(not any(k.endswith("/Cargo.toml") for k in files), "nested packages unsupported")
     require("Cargo.lock" in files, "commit or generate a Cargo.lock first")
     raw = manifest.read_bytes().decode()
     candidate = manifest_patch(raw, floor)
@@ -125,9 +128,14 @@ def diagnose_crate(manifest, floor, before, after, out):
 
     def cargo(label, pin, crate, action):
         extra = ("--", "-D", "warnings") if action == "clippy" else ()
+        # Cargo's JSON mode does not cover output from executed test binaries.
+        fmt = () if action == "test" else ("--message-format=json",)
         data, status = run(label, pin, crate, "cargo", action, "--offline", "--locked",
-                           "--all-targets", "--message-format=json", "--target-dir",
+                           "--all-targets", *fmt, "--target-dir",
                            str(crate.parent / ("build-" + label)), *extra)
+        if action == "test":
+            require(status == 0, f"{label} tests failed, inspect {out / 'logs' / pin}")
+            return []
         errors = parse_cargo(data, status)
         if errors and label not in {"original-after", "suggestion-floor"}:
             raise ValueError(f"{label} failed, inspect {out / 'logs' / pin}")
@@ -193,10 +201,8 @@ def diagnose_crate(manifest, floor, before, after, out):
         require(inventory(root) == files, "original checkout changed")
         patch = "".join(difflib.unified_diff(raw.splitlines(True), candidate.splitlines(True),
                                              "a/Cargo.toml", "b/Cargo.toml"))
-        require(raw.endswith("\n"), "manifest missing final newline")
         path = out / "candidate.patch"
-        path.write_bytes(patch.encode())
-        record.update(status="validated_candidate", patch_sha256=_sha(path))
+        record.update(status="validated_candidate", patch_sha256=hashlib.sha256(patch.encode()).hexdigest())
         summary = (f"{code} at {name}:{line}:{col}\n"
                    f"Warnings denied passed on {before} and failed on {after}.\n"
                    f"Clippy suggested {replacement!r}. That edit passed Clippy on {after} "
@@ -205,5 +211,6 @@ def diagnose_crate(manifest, floor, before, after, out):
                    f"on {floor} and {after}. Review candidate.patch. Checkout unchanged.\n")
         (out / "diagnosis.txt").write_text(summary)
         save()
+        path.write_bytes(patch.encode())
         print(summary, end="")
         return 0

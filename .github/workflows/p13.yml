@@ -31,6 +31,7 @@ jobs:
           path: v0.5.7
           persist-credentials: false
       - run: python3 -m unittest discover -s integrations/tests
+      - run: python3 -m unittest discover -s integrations/diagnosis
       - name: Install archived releases
         run: |
           for pin in 1.86.0 1.87.0 1.89.0 1.90.0; do
@@ -48,8 +49,14 @@ jobs:
           rust-semantic-compat diagnose crate/Cargo.toml --floor 1.86.0 --before 1.89.0 --after 1.90.0 --out diagnosis
           cat diagnosis/candidate.patch
           diff -r crate p12-evidence/work/exposed
-          cd crate
-          git apply --check --no-index ../diagnosis/candidate.patch
+          git apply --check --directory=crate diagnosis/candidate.patch
+      - name: Inspect incomplete diagnostics
+        if: failure()
+        run: |
+          if test -f diagnosis/diagnosis.json; then
+            tail -100 diagnosis/diagnosis.json
+            for file in diagnosis/logs/*/*.stdout.txt; do echo "$file"; tail -c 500 "$file"; done
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
