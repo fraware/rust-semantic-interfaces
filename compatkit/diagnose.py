@@ -1,0 +1,209 @@
+"""Conservative MSRV diagnosis for one new, directly editable Clippy site."""
+from __future__ import annotations
+
+import difflib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import tempfile
+import tomllib
+
+from .runner import _execute, _sha
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def inventory(root):
+    """Fingerprint a standalone source tree, excluding top-level build and VCS state."""
+    result = {}
+    for folder, dirs, files in os.walk(root, onerror=_raise):
+        here = Path(folder)
+        if here == root:
+            dirs[:] = [d for d in dirs if d not in {".git", "target"}]
+        for name in dirs + files:
+            p = here / name
+            require(not p.is_symlink(), f"symlink outside supported scope: {p}")
+        for name in files:
+            p = here / name
+            require(p.is_file(), f"non-regular input: {p}")
+            result[p.relative_to(root).as_posix()] = _sha(p)
+    return result
+
+
+def _raise(error):
+    raise error
+
+
+def manifest_patch(raw, floor):
+    """Make one insertion and require that its TOML meaning is exactly the policy."""
+    old = tomllib.loads(raw)
+    pkg = old.get("package")
+    require(isinstance(pkg, dict) and "workspace" not in old and "workspace" not in pkg,
+            "only standalone packages are supported")
+    require("rust-version" not in pkg, "existing rust-version policy needs manual review")
+    headers = list(re.finditer(r"(?m)^\[package\][ \t]*(?:#[^\r\n]*)?(\r?\n)", raw))
+    require(len(headers) == 1, "expected one ordinary [package] header")
+    header, = headers
+    value = floor.removesuffix(".0")
+    new = raw[:header.end()] + f'rust-version = "{value}"' + header[1] + raw[header.end():]
+    pkg["rust-version"] = value
+    require(tomllib.loads(new) == old, "manifest change exceeded policy")
+    return new
+
+
+def parse_cargo(raw, exit_code):
+    """Separate completed builds from crashes, malformed streams and setup failures."""
+    events = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    require(events and all(isinstance(e, dict) for e in events), "invalid Cargo stream")
+    final = [e for e in events if e.get("reason") == "build-finished"]
+    require(exit_code in (0, 101) and len(final) == 1
+            and final[0].get("success") is (exit_code == 0), "incomplete Cargo build")
+    errors = [e["message"] for e in events if e.get("reason") == "compiler-message"
+              and e["message"]["level"] == "error"]
+    require(bool(errors) == bool(exit_code), "unclassified Cargo outcome")
+    if not errors:
+        require(any(e.get("reason") == "compiler-artifact" for e in events), "missing artifact")
+    return errors
+
+
+def single_edit(errors, files):
+    """Deduplicate repeated target compilations and reject multipart suggestions."""
+    edits = set()
+    for error in errors:
+        code = (error.get("code") or {}).get("code", "")
+        require(code.startswith("clippy::"), f"unexpected diagnostic {code}")
+        primary, = [s for s in error["spans"] if s["is_primary"]]
+        change, = [s for child in error["children"] for s in child["spans"]
+                   if s.get("suggested_replacement") is not None]
+        name = primary["file_name"]
+        require(name in files and name.endswith(".rs") and change["file_name"] == name
+                and not primary.get("expansion") and not change.get("expansion")
+                and change.get("suggestion_applicability") == "MachineApplicable",
+                "need a direct machine-applicable local Rust edit")
+        edits.add((code, name, primary["line_start"], primary["column_start"],
+                   change["byte_start"], change["byte_end"], change["suggested_replacement"]))
+    require(len(edits) == 1, "expected exactly one distinct new Clippy edit")
+    return edits.pop()
+
+
+def diagnose_crate(manifest, floor, before, after, out):
+    """Run native checks on isolated copies. Publish a patch only after validation."""
+    pins = (floor, before, after)
+    require(all(re.fullmatch(r"[1-9]\d*\.\d+\.\d+", p) for p in pins), "use X.Y.Z releases")
+    versions = [tuple(map(int, p.split("."))) for p in pins]
+    require(versions[0] <= versions[1] < versions[2], "expected floor <= before < after")
+    manifest = manifest.resolve(strict=True)
+    root = manifest.parent
+    out = out.resolve()
+    require(manifest.name == "Cargo.toml" and not out.is_relative_to(root),
+            "supply Cargo.toml and a new output directory outside the package")
+    require(not any((p / "Cargo.toml").exists() for p in root.parents),
+            "nested package needs workspace review")
+    files = inventory(root)
+    require("Cargo.lock" in files, "commit or generate a Cargo.lock first")
+    raw = manifest.read_bytes().decode()
+    candidate = manifest_patch(raw, floor)
+    out.mkdir(parents=True)
+    record = dict(schema_version=1, inputs=files, floor=floor, before=before, after=after,
+                  commits={}, commands={}, status="incomplete")
+
+    def save():
+        (out / "diagnosis.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+
+    def run(label, pin, crate, *command):
+        env = dict(os.environ, RUSTUP_TOOLCHAIN=pin, CARGO_TERM_COLOR="never")
+        result = _execute(command, cwd=crate, env=env, output=out / "logs" / pin / label, timeout=180)
+        record["commands"][label] = dict(result, toolchain=pin)
+        save()
+        require(not result["timed_out"] and not result["spawn_error"], f"{label} failed to run")
+        return (out / result["stdout"]).read_bytes(), result["exit_code"]
+
+    def cargo(label, pin, crate, action):
+        extra = ("--", "-D", "warnings") if action == "clippy" else ()
+        data, status = run(label, pin, crate, "cargo", action, "--offline", "--locked",
+                           "--all-targets", "--message-format=json", "--target-dir",
+                           str(crate.parent / ("build-" + label)), *extra)
+        errors = parse_cargo(data, status)
+        if errors and label not in {"original-after", "suggestion-floor"}:
+            raise ValueError(f"{label} failed, inspect {out / 'logs' / pin}")
+        return errors
+
+    save()
+    with tempfile.TemporaryDirectory(prefix="compat-diagnose-") as tmp:
+        def copy(name):
+            dest = Path(tmp) / name
+            for key in files:
+                (dest / key).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(root / key, dest / key)
+            require(inventory(dest) == files, "source changed during copy")
+            return dest
+
+        original = copy("original")
+        for pin in dict.fromkeys(pins):
+            data, rc = run("identity-" + pin, pin, original, "rustc", "-vV")
+            ident = data.decode()
+            sha, = re.findall(r"(?m)^commit-hash: ([0-9a-f]{40})$", ident)
+            require(rc == 0 and "release: " + pin in ident.splitlines(), "compiler identity mismatch")
+            record["commits"][pin] = sha
+        require(len(set(record["commits"].values())) == len(set(pins)), "duplicate compiler")
+        cargo("original-floor", floor, original, "test")
+        cargo("original-before", before, original, "clippy")
+        errors = cargo("original-after", after, original, "clippy")
+        require(inventory(original) == files, "baseline input drift")
+        if not errors:
+            record["status"] = "no_new_failure"
+            save()
+            print("Both Clippy runs passed. No repair proposed.")
+            return 1
+        code, name, line, col, start, end, replacement = single_edit(errors, files)
+        record.update(lint=code, file=name, line=line, column=col, suggestion=replacement)
+        suggested = copy("suggestion")
+        src = suggested / name
+        data = src.read_bytes()
+        require(0 <= start < end <= len(data), "invalid Rust span")
+        src.write_bytes(data[:start] + replacement.encode() + data[end:])
+        edited = inventory(suggested)
+        cargo("suggestion-after", after, suggested, "clippy")
+        rejected = cargo("suggestion-floor", floor, suggested, "check")
+        require(inventory(suggested) == edited, "suggestion input drift")
+        if not rejected:
+            record["status"] = "suggestion_compiles_at_floor"
+            save()
+            print(f"{code} at {name}:{line}:{col}. Suggestion compiled on {floor}. No MSRV patch.")
+            return 1
+        for error in rejected:
+            require((error.get("code") or {}).get("code") in {"E0658", "E0599", "E0425", "E0432"}
+                    and any(s["is_primary"] and s["file_name"] == name
+                            and start <= s["byte_start"] < start + len(replacement.encode())
+                            for s in error["spans"]), "floor failure outside suggestion")
+        codes = sorted({e["code"]["code"] for e in rejected})
+        record["floor_errors"] = codes
+        repaired = copy("policy")
+        (repaired / "Cargo.toml").write_bytes(candidate.encode())
+        expected = dict(files, **{"Cargo.toml": _sha(repaired / "Cargo.toml")})
+        for label, pin, action in (("floor", floor, "test"), ("before", before, "clippy"),
+                                   ("after", after, "clippy"), ("new-tests", after, "test")):
+            cargo("policy-" + label, pin, repaired, action)
+            require(inventory(repaired) == expected, "repair input drift")
+        require(inventory(root) == files, "original checkout changed")
+        patch = "".join(difflib.unified_diff(raw.splitlines(True), candidate.splitlines(True),
+                                             "a/Cargo.toml", "b/Cargo.toml"))
+        require(raw.endswith("\n"), "manifest missing final newline")
+        path = out / "candidate.patch"
+        path.write_bytes(patch.encode())
+        record.update(status="validated_candidate", patch_sha256=_sha(path))
+        summary = (f"{code} at {name}:{line}:{col}\n"
+                   f"Warnings denied passed on {before} and failed on {after}.\n"
+                   f"Clippy suggested {replacement!r}. That edit passed Clippy on {after} "
+                   f"and failed on Rust {floor} with {', '.join(codes)}.\n"
+                   f"Declaring the supplied Rust floor passed both Clippy checks and cargo test "
+                   f"on {floor} and {after}. Review candidate.patch. Checkout unchanged.\n")
+        (out / "diagnosis.txt").write_text(summary)
+        save()
+        print(summary, end="")
+        return 0

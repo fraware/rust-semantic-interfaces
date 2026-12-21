@@ -26,7 +26,19 @@ def main(argv: list[str] | None = None) -> int:
         "verify", help="independently reparse an existing report's original logs"
     )
     verify.add_argument("report_dir", type=Path)
+    diagnose = commands.add_parser("diagnose", help="test a new Clippy finding against a Rust floor")
+    diagnose.add_argument("manifest", type=Path, help="trusted standalone Cargo.toml")
+    for option in ("floor", "before", "after"):
+        diagnose.add_argument("--" + option, required=True, help="installed stable release X.Y.Z")
+    diagnose.add_argument("--out", type=Path, required=True, help="new directory outside the crate")
     args = parser.parse_args(argv)
+    if args.action == "diagnose":
+        from .diagnose import diagnose_crate
+        try:
+            return diagnose_crate(args.manifest, args.floor, args.before, args.after, args.out)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"diagnosis incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "verify":
         try:
             result = verify_evidence(args.report_dir)
