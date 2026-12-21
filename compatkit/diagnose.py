@@ -79,9 +79,12 @@ def single_edit(errors, files):
     for error in errors:
         code = (error.get("code") or {}).get("code", "")
         require(code.startswith("clippy::"), f"unexpected diagnostic {code}")
-        primary, = [s for s in error["spans"] if s["is_primary"]]
-        change, = [s for child in error["children"] for s in child["spans"]
+        sites = [s for s in error["spans"] if s["is_primary"]]
+        changes = [s for child in error["children"] for s in child["spans"]
                    if s.get("suggested_replacement") is not None]
+        require(len(sites) == 1 and len(changes) == 1,
+                f"{code} needs a single primary site and a single replacement")
+        primary, change = sites[0], changes[0]
         name = primary["file_name"]
         require(name in files and name.endswith(".rs") and change["file_name"] == name
                 and not primary.get("expansion") and not change.get("expansion")
@@ -124,6 +127,7 @@ def diagnose_crate(manifest, floor, before, after, out):
         record["commands"][label] = dict(result, toolchain=pin)
         save()
         require(not result["timed_out"] and not result["spawn_error"], f"{label} failed to run")
+        require(result["stdout_bytes"] <= 64 * 1024 * 1024, f"{label} output exceeds 64 MiB")
         return (out / result["stdout"]).read_bytes(), result["exit_code"]
 
     def cargo(label, pin, crate, action):

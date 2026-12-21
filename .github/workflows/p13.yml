@@ -30,6 +30,7 @@ jobs:
           ref: 19778ac598607fba7cfcfefa0cea3417e23ca5c0
           path: v0.5.7
           persist-credentials: false
+      - run: python3 -m unittest discover -s compatkit/tests
       - run: python3 -m unittest discover -s integrations/tests
       - run: python3 -m unittest discover -s integrations/diagnosis
       - name: Install archived releases
@@ -50,6 +51,8 @@ jobs:
           cat diagnosis/candidate.patch
           diff -r crate p12-evidence/work/exposed
           git apply --check --directory=crate diagnosis/candidate.patch
+      - name: Compare with a scripted native repair
+        run: python3 integrations/diagnosis/compare.py
       - name: Inspect incomplete diagnostics
         if: failure()
         run: |
