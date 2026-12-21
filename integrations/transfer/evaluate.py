@@ -1,6 +1,7 @@
 """P14 historical transfer. Uses the installed CLI only, never its Python APIs."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -86,9 +87,14 @@ class Row:
         for error in errors:
             code = (error.get("code") or {}).get("code", "")
             primary = [s for s in error["spans"] if s["is_primary"]]
+            # Older rustc appends a spanless error count. It is not a second source site.
+            if (not primary and not code and not error["spans"]
+                    and re.fullmatch(r"aborting due to (?:[0-9]+ )?previous errors?", error["message"])):
+                continue
             require(primary, label + " unlocated diagnostic")
             for span in primary:
                 sites.add((code, span["file_name"], span["line_start"], span["column_start"]))
+        require(bool(sites) == bool(errors), label + ' missing primary errors')
         return sorted(sites)
 
     def gates(self, root, tag):
@@ -131,6 +137,7 @@ class Row:
         self.result.update(exit=p.returncode, message=p.stderr.decode().strip())
         require(inventory(self.original) == self.files, "input changed")
         self.report = json.loads((output / "diagnosis.json").read_text())
+        self.result["recorded_lint"] = self.report.get("lint")
         self.result.update(status=self.report["status"], patch=(output / "candidate.patch").exists())
 
     def autofix(self):
