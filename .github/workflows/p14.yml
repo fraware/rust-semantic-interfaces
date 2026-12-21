@@ -36,6 +36,8 @@ jobs:
           done
       - name: Collect native and frozen outcomes
         run: python3 integrations/transfer/evaluate.py
+      - name: Reconcile intake, original streams and support controls
+        run: python3 integrations/transfer/audit.py p14-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
