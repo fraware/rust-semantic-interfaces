@@ -288,3 +288,68 @@ or ambiguous edits, changed test names, failed baselines, inconsistent
 repeats and unsupported output. Use standard libtest output with unique
 test names across targets. Ignored tests and doctests provide no coverage.
 Write assertions for the intended behavior. See [P16](../docs/P16.md).
+
+## Review existing Cargo diagnostics
+
+Use a complete Cargo Clippy --message-format=json stdout stream. The
+review command runs offline. It produces review.json and a Rust driver
+per flagged site in a new directory. It never evaluates source from
+the diagnostic. The following example reuses P17 evidence.
+
+```bash
+python3 -m zipfile -e evidence/p17/repeat-downstream-0-17444600177.zip /tmp/p18-input
+python3 -m compatkit review-edits /tmp/p18-input/diagnosis-1.90.0.out --out /tmp/p18-review
+```
+
+Exit 1 requests review. Exit 2 indicates a failed build, unsupported
+suggestion in scope or invalid input. Exit 0 means no flagged sites in
+scope. Always inspect unmodeled lints. Coverage is limited to direct,
+single-line, single-replacement MachineApplicable suggestions for
+manual_is_multiple_of, manual_div_ceil, clone_on_copy and
+manual_dangling_ptr. A literal control only addresses zero division.
+The command makes no minimum-Rust-version or global safety determination.
+
+### Run a driver
+
+Provide the same trusted adapter on both revisions. It defines
+`fn sample(x: u64, y: u64) -> i128` and includes the generated driver
+at file scope. For instance, for a project exposing a Boolean predicate,
+the adapter calls the actual predicate and converts its result to i128.
+For the archived DataProf example the two project expressions are shown
+below as a standalone demonstration. The id selects the one flagged site.
+
+```bash
+set -eu
+d=/tmp/p18-review
+site=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["findings"][0]["id"])' "$d/review.json")
+echo 'fn sample(x:u64,y:u64)->i128 { (x % y == 0) as i128 }' > "$d/a.rs"
+echo 'fn sample(x:u64,y:u64)->i128 { x.is_multiple_of(y) as i128 }' > "$d/b.rs"
+for side in a b; do
+  cat "$d/$site.rs" >> "$d/$side.rs"
+  rustc +1.90.0 --edition=2021 -C overflow-checks=yes "$d/$side.rs" -o "$d/$side"
+done
+"$d/a" > "$d/a1"
+"$d/b" > "$d/b1"
+"$d/b" > "$d/b2"
+"$d/a" > "$d/a2"
+python3 -m compatkit compare-edits "$d/review.json" "$site" "$d/a1" "$d/b1" "$d/b2" "$d/a2"
+```
+
+Expect exit 1 and two changed inputs. For full, previously recorded
+DataProf observations run `python3 integrations/p18/reuse.py` from the
+repository root. That path needs no Rust installation.
+
+The adapter should use the project's type width, preserve control flow
+and report a relevant scalar. Use x for the numerator or repetition count
+and y for a variable divisor. Use the actual divisor for fixed arithmetic.
+For cloning, return an observed effect such as a counter. For resource IDs
+return the numeric value and never dereference the pointer. Reject inputs
+outside the contract or document exploratory inputs separately.
+
+Comparison requires four successful invocations and clean driver stdout.
+Use identical compiler settings and unwinding panics. The comparison
+checks site IDs, ordered inputs and repeated values. Exit 0 means sampled
+agreement, 1 means a difference and 2 means incomplete evidence or a
+failed underlying build. The caller owns source binding, toolchain
+identity, successful process exits and input validity. A site ID cannot
+authenticate an adapter or its output. See [P18 results](../docs/P18.md).

@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P18 | Offline edit review
+
+[Results](docs/P18.md) · [Run it](compatkit/README.md#review-existing-cargo-diagnostics) · [Evidence](evidence/p18/)
+
+The offline command reuses Cargo diagnostic streams. Generated Rust
+checks distinguished seven observed changes from four matches in
+selected reductions. All four controls triggered review. Keep native
+CI and use targeted checks where the expected behavior is known.
+
 ## P17 | Full downstream comparison
 
 [Decision and measured costs](docs/P17.md) · [Protocol](docs/P17_PROTOCOL.md) · [Evidence](evidence/p17/)
