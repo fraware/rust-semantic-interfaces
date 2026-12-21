@@ -25,3 +25,12 @@ Keep a separate count of historical regressions evidenced by upstream sources.
 Report all denominators and machine costs through decision or refusal.
 Configuration and interpretation labor are unmeasured. Keep native CI.
 Stop any proposed rollout if a supported contract violation goes unreported.
+
+## Evaluator correction after run 50823607354
+
+Seven rows were scored. Four exact-source checks failed because Clippy's
+span consumed a surrounding pair of parentheses in front of a cast.
+Retain the first archive. Repeat all slots allowing only the registered
+span or that same span enclosed by one pair of parentheses, require exact
+diagnostic substitution and compile the actual Cargo-edited bytes.
+Freeze product, inputs, controls and expected observations unchanged.

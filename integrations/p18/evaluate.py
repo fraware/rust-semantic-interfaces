@@ -56,7 +56,13 @@ def measure(root, case):
     run("native", "diagnostic", "cargo", PIN, "clippy", *flags, "--message-format=json")
     run("native", "fix", "cargo", PIN, "clippy", *flags, "--fix", "--allow-no-vcs", "--allow-dirty")
     (log / "actual.rs").write_bytes(src.read_bytes())
-    original, edited = source("before"), source("after")
+    original, edited = source("before"), src.read_text()
+    # Clippy sometimes consumes the surrounding pair of parentheses in the span.
+    # Require exact replacement of that span and execute the actual edited bytes.
+    allowed_sources = {source("after")}
+    if "(EDIT)" in case["body"]:
+        allowed_sources.add(original.replace("(" + case["before"] + ")", case["after"], 1))
+    require(edited in allowed_sources, "different automatic edit")
     for key, code in (("original", original), ("edited", edited)):
         (log / (key + ".rs")).write_text(code)
         (root / "ordinary.rs").write_text(code + "fn main(){ assert!(" + case["normal"] + "); }\n")
@@ -70,10 +76,11 @@ def measure(root, case):
     data = json.loads((report / "review.json").read_text())
     findings = data["findings"]
     require(data["build_success"] and rc != 2, "incomplete scan")
-    require(src.read_text() == edited, "different automatic edit")
     require(len(findings) == 1, "expected exactly one modeled site")
     item, = findings
-    require(item["original"] == case["before"] and item["suggested"] == case["after"],
+    require(item["original"] in (case["before"], "(" + case["before"] + ")")
+            and item["suggested"] == case["after"]
+            and original.replace(item["original"], item["suggested"], 1) == edited,
             "diagnostic differs from registered replacement")
     site = item["id"]
     alerted = item["status"] == "review"
