@@ -16,6 +16,15 @@ semantic regressions, missing capabilities and infrastructure failures. A
 separate verifier checks the archived report, and native-tool pilots also
 independently reparse their original compiler/verifier diagnostics.
 
+## Current developer workflow
+
+[P13](P13.md) automates diagnosis and candidate validation for a single
+new Clippy edit in a standalone package. The historical repair passed
+independent patch application and tests on four releases. The command
+added 0.372 s median machine time in the first four-pair comparison.
+Prioritize first-exposure repair measurement on unseen cases. Keep the
+earlier P12 diagnosis-only protocol separate.
+
 ## Start here
 
 Read [Compatibility Kit installation and report format](../compatkit/README.md)

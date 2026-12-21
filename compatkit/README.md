@@ -212,3 +212,45 @@ These commands supplement the core package's independently implemented
 report/log consistency check. They accept only the two registered P10 native
 tool formats and verify the source-case results; they are not general-purpose
 third-party tool plugins installed with the core Python wheel.
+
+## Diagnose a Clippy upgrade against a supported Rust version
+
+Use a **trusted standalone crate** with a Cargo.lock and no existing
+rust-version. Install the exact Rust releases with rustup and include Clippy
+on the two comparison releases. Cache dependencies with cargo fetch --locked.
+For example, from a parent directory after installing the CLI:
+
+```bash
+rust-semantic-compat diagnose crate/Cargo.toml \
+  --floor 1.86.0 --before 1.89.0 --after 1.90.0 --out diagnosis
+```
+
+Choose the minimum version from your support policy. The command tests one
+candidate for that policy. It never searches for the oldest working compiler.
+Use a new output directory outside the package. Source copies omit top-level
+target and .git. Cargo runs offline and locked with default features on the
+host. Builds and tests execute code with your permissions. Use an isolated
+environment for sensitive sources. Review logs and filenames before sharing.
+
+| Exit | Interpretation |
+|---|---|
+| 0 | A candidate passed. Inspect diagnosis.txt and candidate.patch. |
+| 1 | No new failure or the suggested edit compiled on the supplied minimum. |
+| 2 | Unsupported layout, ambiguous evidence or incomplete checks. Inspect stderr and the retained logs. |
+
+The supported case has one new local machine-applicable edit. A clean
+before run, a failing after run, a successful suggested edit on the newer
+Clippy and a compiler error at that edit on the minimum version are all
+necessary. The tool then tests a manifest-only change against both Clippy
+releases and runs cargo test --all-targets on the minimum and newer release.
+Apply a reviewed patch from the crate root with git apply after checking it:
+
+```bash
+git apply --check ../diagnosis/candidate.patch
+```
+
+Diagnosis uses its own diagnosis.json and original command streams. The
+existing verify command accepts check reports only. A passing command covers
+the configured host and targets. Cargo test also succeeds for crates with
+zero tests. Keep normal CI for dependencies, features, documentation and
+other platforms. See [P13 scope and results](../docs/P13.md).

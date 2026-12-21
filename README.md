@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P13 | Diagnose a Clippy upgrade and test a repair
+
+[Command guide](compatkit/README.md#diagnose-a-clippy-upgrade-against-a-supported-rust-version) · [Results and limits](docs/P13.md) · [CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50785536110)
+
+The installed diagnose command tests a single Clippy suggestion against a
+maintainer-supplied minimum Rust version. On the P12 case it reproduced
+E0658 and generated a tested Cargo.toml patch. Human time savings are open.
+
 ## P12 | A lint fix that breaks Rust 1.86
 
 [Historical replay and costs](docs/P12_RESULTS.md) · [Passing CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50782175240)
