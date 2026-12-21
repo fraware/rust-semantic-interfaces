@@ -22,8 +22,12 @@ independently reparse their original compiler/verifier diagnostics.
 new Clippy edit in a standalone package. The historical repair passed
 independent patch application and tests on four releases. The command
 added 0.372 s median machine time in the first four-pair comparison.
-Prioritize first-exposure repair measurement on unseen cases. Keep the
-earlier P12 diagnosis-only protocol separate.
+
+[P14](P14.md) supersedes the adoption decision. Frozen P13 produced zero
+patches across four new reductions with working native policy repairs.
+Keep native Clippy and minimum-version builds. Prioritize robust handling
+of compiler summaries and multi-span edits. Recheck on new cases after
+regression testing. Defer first-exposure repair timing until transfer improves.
 
 ## Start here
 
@@ -94,8 +98,8 @@ established.
 a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
-data or end-to-end labor estimate exists. Prioritize this decision over
-further adapter expansion.
+data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
+alone. The P14 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

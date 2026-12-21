@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P14 | Frozen transfer result
+
+[Evaluation and decision](docs/P14.md) · [Protocol](docs/P14_PROTOCOL.md) · [Preserved evidence](evidence/p14/github-actions-artifact-17433266219.zip)
+
+P13 returned **zero patches for four confirmed repair opportunities** in
+reduced examples from new downstream projects. Two blocked on compiler
+summaries and two on multipart suggestions. Keep native CI. The single-case
+P13 result below is historical. No maintainer time saving has been measured.
+
 ## P13 | Diagnose a Clippy upgrade and test a repair
 
 [Command guide](compatkit/README.md#diagnose-a-clippy-upgrade-against-a-supported-rust-version) · [Results and limits](docs/P13.md) · [CI](https://github.com/fraware/rust-semantic-interfaces/actions/runs/50785536110)
