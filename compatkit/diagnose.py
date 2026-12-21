@@ -170,6 +170,18 @@ def diagnose_crate(manifest, floor, before, after, out):
             return 1
         code, name, line, col, start, end, replacement = single_edit(errors, files)
         record.update(lint=code, file=name, line=line, column=col, suggestion=replacement)
+        registered = {}
+        for pin in (before, after):
+            data, rc = run("registry-" + pin, pin, original, "clippy-driver", "-W", "help")
+            names = {cols[0].replace("-", "_") for row in data.decode().splitlines()
+                     if len(cols := row.split()) >= 3 and cols[0].startswith("clippy::")
+                     and cols[1] in {"allow", "warn", "deny", "forbid"}}
+            require(rc == 0 and "clippy::len_zero" in names, "unrecognized driver registry")
+            registered[pin] = code in names
+        require(registered[after], "diagnostic absent from current driver registry")
+        record["registered"] = registered
+        transition = ("The lint was registered on both releases." if registered[before] else
+                      f"The lint was absent from the {before} registry and present on {after}.")
         suggested = copy("suggestion")
         src = suggested / name
         data = src.read_bytes()
@@ -193,7 +205,7 @@ def diagnose_crate(manifest, floor, before, after, out):
         record["floor_errors"] = codes
         repaired = copy("policy")
         (repaired / "Cargo.toml").write_bytes(candidate.encode())
-        expected = dict(files, **{"Cargo.toml": _sha(repaired / "Cargo.toml")})
+        expected = {**files, "Cargo.toml": _sha(repaired / "Cargo.toml")}
         for label, pin, action in (("floor", floor, "test"), ("before", before, "clippy"),
                                    ("after", after, "clippy"), ("new-tests", after, "test")):
             cargo("policy-" + label, pin, repaired, action)
@@ -204,7 +216,8 @@ def diagnose_crate(manifest, floor, before, after, out):
         path = out / "candidate.patch"
         record.update(status="validated_candidate", patch_sha256=hashlib.sha256(patch.encode()).hexdigest())
         summary = (f"{code} at {name}:{line}:{col}\n"
-                   f"Warnings denied passed on {before} and failed on {after}.\n"
+                   f"Clippy with warnings denied passed on {before} and failed on {after}.\n"
+                   f"{transition}\n"
                    f"Clippy suggested {replacement!r}. That edit passed Clippy on {after} "
                    f"and failed on Rust {floor} with {', '.join(codes)}.\n"
                    f"Declaring the supplied Rust floor passed both Clippy checks and cargo test "

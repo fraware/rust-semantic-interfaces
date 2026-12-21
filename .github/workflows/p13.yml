@@ -46,7 +46,7 @@ jobs:
           cp -r p12-evidence/work/exposed crate
       - name: Diagnose from the source alone
         run: |
-          rust-semantic-compat diagnose crate/Cargo.toml --floor 1.86.0 --before 1.89.0 --after 1.90.0 --out diagnosis
+          python3 integrations/diagnosis/accept.py
           cat diagnosis/candidate.patch
           diff -r crate p12-evidence/work/exposed
           git apply --check --directory=crate diagnosis/candidate.patch
