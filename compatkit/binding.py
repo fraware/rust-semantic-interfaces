@@ -1,5 +1,6 @@
 """Emit an ordinary Rust unit test from a scalar contract. Never run the source."""
 import json
+import math
 from pathlib import Path
 import re
 
@@ -12,11 +13,17 @@ def literal(value):
         return "true" if value else "false"
     if type(value) is int and -(2**127) <= value < 2**128:
         return str(value)
+    if isinstance(value, dict) and set(value) == {"f64"}:
+        number = value["f64"]
+        require(type(number) in (float, int) and
+                (type(number) is float or abs(number) <= 2**53) and math.isfinite(number),
+                "expected a finite binary64 value")
+        return repr(float(number)) + "f64"
     if value is None:
         return "None"
     if isinstance(value, dict) and set(value) == {"some"} and type(value["some"]) in (int, bool):
         return "Some(" + literal(value["some"]) + ")"
-    raise ValueError("expected integer, Boolean, null or a scalar some value")
+    raise ValueError("expected integer, Boolean, tagged f64, null or a scalar some value")
 
 
 def unique_keys(items):
