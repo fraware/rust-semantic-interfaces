@@ -65,35 +65,115 @@ def parse_cargo(raw, exit_code):
     final = [e for e in events if e.get("reason") == "build-finished"]
     require(exit_code in (0, 101) and len(final) == 1
             and final[0].get("success") is (exit_code == 0), "incomplete Cargo build")
-    errors = [e["message"] for e in events if e.get("reason") == "compiler-message"
-              and e["message"]["level"] == "error"]
+    errors = _source_errors(events)
     require(bool(errors) == bool(exit_code), "unclassified Cargo outcome")
     if not errors:
         require(any(e.get("reason") == "compiler-artifact" for e in events), "missing artifact")
     return errors
 
 
+def _source_errors(events):
+    """Match legacy abort counts to prior errors of the same Cargo target."""
+    pending = {}
+    errors = []
+    for event in events:
+        if event.get("reason") != "compiler-message":
+            continue
+        msg = event["message"]
+        require(isinstance(msg, dict), "invalid Cargo diagnostic")
+        if msg["level"] != "error":
+            continue
+        key = (event.get("package_id"), json.dumps(event.get("target"), sort_keys=True))
+        abort = re.fullmatch(r"aborting due to (?:(1 )?previous error|([2-9]|[1-9]\d+) previous errors)",
+                             msg.get("message", ""))
+        if abort:
+            count = int(abort[2] or 1)
+            require(msg.get("code", False) is None and msg.get("spans") == []
+                    and msg.get("children") == [] and key[0] and event.get("target")
+                    and pending.get(key, 0) >= count, "unmatched compiler summary")
+            pending[key] -= count
+            continue
+        require(msg.get("spans") and isinstance(msg.get("code"), dict),
+                "unclassified compiler error")
+        pending[key] = pending.get(key, 0) + 1
+        errors.append(msg)
+    return errors
+
+
+def _bounds(span):
+    lo, hi = span["byte_start"], span["byte_end"]
+    require(type(lo) is int and type(hi) is int and 0 <= lo < hi, "invalid source span")
+    return lo, hi
+
+
 def single_edit(errors, files):
-    """Deduplicate repeated target compilations and reject multipart suggestions."""
+    """Accept one suggestion child at one site, deduplicating identical target builds."""
     edits = set()
     for error in errors:
         code = (error.get("code") or {}).get("code", "")
         require(code.startswith("clippy::"), f"unexpected diagnostic {code}")
-        sites = [s for s in error["spans"] if s["is_primary"]]
-        changes = [s for child in error["children"] for s in child["spans"]
-                   if s.get("suggested_replacement") is not None]
-        require(len(sites) == 1 and len(changes) == 1,
-                f"{code} needs a single primary site and a single replacement")
-        primary, change = sites[0], changes[0]
+        sites = [s for s in error["spans"] if s["is_primary"] is True]
+        groups = [[s for s in child["spans"] if s.get("suggested_replacement") is not None]
+                  for child in error["children"]]
+        groups = [g for g in groups if g]
+        require(len(sites) == 1 and len(groups) == 1, f"{code} needs one site and one suggestion")
+        primary = sites[0]
         name = primary["file_name"]
-        require(name in files and name.endswith(".rs") and change["file_name"] == name
-                and not primary.get("expansion") and not change.get("expansion")
-                and change.get("suggestion_applicability") == "MachineApplicable",
-                "need a direct machine-applicable local Rust edit")
-        edits.add((code, name, primary["line_start"], primary["column_start"],
-                   change["byte_start"], change["byte_end"], change["suggested_replacement"]))
+        lo, hi = _bounds(primary)
+        require(name in files and name.endswith(".rs") and not primary.get("expansion"),
+                "expected direct local Rust source")
+        parts = []
+        cursor = lo
+        for change in sorted(groups[0], key=_bounds):
+            start, end = _bounds(change)
+            replacement = change["suggested_replacement"]
+            require(change["file_name"] == name and not change.get("expansion")
+                    and change.get("suggestion_applicability") == "MachineApplicable"
+                    and isinstance(replacement, str) and cursor <= start < end <= hi,
+                    "ambiguous, overlapping or out-of-site replacement")
+            parts.append((start, end, replacement))
+            cursor = end
+        edits.add((code, name, primary["line_start"], primary["column_start"], lo, hi, tuple(parts)))
     require(len(edits) == 1, "expected exactly one distinct new Clippy edit")
     return edits.pop()
+
+
+def apply_parts(data, lo, hi, parts):
+    """Use original UTF-8 byte offsets, retaining output intervals for attribution."""
+    require(0 <= lo < hi <= len(data), "invalid primary extent")
+    cursor = lo
+    buf = bytearray(data[:lo])
+    ranges = []
+    for start, end, replacement in parts:
+        require(cursor <= start < end <= hi, "invalid edit ordering")
+        data[cursor:start].decode()
+        data[start:end].decode()
+        buf.extend(data[cursor:start])
+        left = len(buf)
+        buf.extend(replacement.encode())
+        if len(buf) > left:
+            ranges.append((left, len(buf)))
+        cursor = end
+    data[cursor:hi].decode()
+    buf.extend(data[cursor:hi])
+    result = bytes(buf) + data[hi:]
+    require(result != data, "empty change")
+    return result, (lo, len(buf)), ranges
+
+
+def verify_floor(errors, name, site, ranges):
+    """Each primary span must intersect a replacement in the transformed expression."""
+    for error in errors:
+        require((error.get("code") or {}).get("code") in {"E0658", "E0599", "E0425", "E0432"},
+                "unexpected floor error code")
+        spans = [s for s in error["spans"] if s["is_primary"] is True]
+        require(spans, "missing floor location")
+        for span in spans:
+            start, end = _bounds(span)
+            require(span["file_name"] == name and not span.get("expansion")
+                    and site[0] <= start < end <= site[1]
+                    and any(start < b and a < end for a, b in ranges),
+                    "floor failure outside suggestion")
 
 
 def diagnose_crate(manifest, floor, before, after, out):
@@ -172,8 +252,11 @@ def diagnose_crate(manifest, floor, before, after, out):
             save()
             print("Both Clippy runs passed. No repair proposed.")
             return 1
-        code, name, line, col, start, end, replacement = single_edit(errors, files)
-        record.update(lint=code, file=name, line=line, column=col, suggestion=replacement)
+        code, name, line, col, lo, hi, parts = single_edit(errors, files)
+        changed, site, ranges = apply_parts((original / name).read_bytes(), lo, hi, parts)
+        replacement = changed[site[0]:site[1]].decode()
+        record.update(lint=code, file=name, line=line, column=col, suggestion=replacement,
+                      edits=parts, replacement_ranges=ranges, edited_sha256=hashlib.sha256(changed).hexdigest())
         registered = {}
         for pin in (before, after):
             data, rc = run("registry-" + pin, pin, original, "clippy-driver", "-W", "help")
@@ -188,9 +271,7 @@ def diagnose_crate(manifest, floor, before, after, out):
                       f"The lint was absent from the {before} registry and present on {after}.")
         suggested = copy("suggestion")
         src = suggested / name
-        data = src.read_bytes()
-        require(0 <= start < end <= len(data), "invalid Rust span")
-        src.write_bytes(data[:start] + replacement.encode() + data[end:])
+        src.write_bytes(changed)
         edited = inventory(suggested)
         cargo("suggestion-after", after, suggested, "clippy")
         rejected = cargo("suggestion-floor", floor, suggested, "check")
@@ -200,11 +281,7 @@ def diagnose_crate(manifest, floor, before, after, out):
             save()
             print(f"{code} at {name}:{line}:{col}. Suggestion compiled on {floor}. No MSRV patch.")
             return 1
-        for error in rejected:
-            require((error.get("code") or {}).get("code") in {"E0658", "E0599", "E0425", "E0432"}
-                    and any(s["is_primary"] and s["file_name"] == name
-                            and start <= s["byte_start"] < start + len(replacement.encode())
-                            for s in error["spans"]), "floor failure outside suggestion")
+        verify_floor(rejected, name, site, ranges)
         codes = sorted({e["code"]["code"] for e in rejected})
         record["floor_errors"] = codes
         repaired = copy("policy")
