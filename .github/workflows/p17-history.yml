@@ -1,0 +1,35 @@
+name: P17 DataProf historical suite
+on:
+  push:
+    branches: [review/p17-downstream]
+    paths:
+      - '.github/workflows/p17-history.yml'
+      - 'integrations/p17/history.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [rev, fix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 integrations/p17/history.py ${{ matrix.case }}
+        timeout-minutes: 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-${{ matrix.case }}
+          path: results/
+          if-no-files-found: error

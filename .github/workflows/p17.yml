@@ -1,15 +1,17 @@
 name: P17 downstream maintenance
 on:
   push:
-    branches: [review/p17-downstream, review/project-reference]
+    branches: [review/p17-downstream]
     paths:
       - '.github/workflows/p17.yml'
-      - 'integrations/p17/**'
+      - 'integrations/p17/run.py'
+      - 'integrations/p17/cases.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   compare:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[history-only]')
     strategy:
       fail-fast: false
       matrix:
