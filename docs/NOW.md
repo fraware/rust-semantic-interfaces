@@ -28,9 +28,10 @@ recovered those four and validated two of four new cases. Treat diagnosis
 as an optional second opinion. Keep both minimum-version builds and behavior
 tests. [P16](P16.md) recovered both misses and added matched behavior
 tests. The frozen command detected all three observed assertion changes
-in four selected examples. One produced no edit. Prioritize a comparison
-against native Cargo using existing downstream tests and measured human
-effort through a correct decision.
+in four selected examples. One produced no edit. [P17](P17.md) tested three full repositories.
+Native Cargo completed two decisions. The frozen kit completed none.
+Keep native CI as the default. Prioritize using existing build evidence
+and testing explicit boundary contracts. Measure human effort separately.
 No product change to rustc or its public surface was needed.
 
 ## Start here
@@ -103,7 +104,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P16 decision governs further product work.
+alone. The P17 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

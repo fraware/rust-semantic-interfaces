@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P17 | Full downstream comparison
+
+[Decision and measured costs](docs/P17.md) · [Protocol](docs/P17_PROTOCOL.md) · [Evidence](evidence/p17/)
+
+Keep native Cargo and Clippy as the default. Native checks completed
+two of three decisions. The frozen check-fix command completed none.
+All three edits broke Rust 1.86 builds. DataProf's 130 tests passed
+across a change in zero-interval behavior.
+
 ## P16 | Testing automatic edits
 
 [Results and replay](docs/P16.md) · [Run check-fix](compatkit/README.md#test-an-automatic-edit)
