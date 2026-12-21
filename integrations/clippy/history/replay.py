@@ -100,7 +100,7 @@ def prepare():
 def compile_source(name, pin, fails):
     proc, _ = run(name + "-" + pin, ["rustc", "--crate-name", "median", "--crate-type=lib",
                    "--edition=2021", "--emit=metadata", "--error-format=json",
-                   str(OUT / (name + ".rs")), "-o", os.devnull], pin, (1,) if fails else (0,))
+                   str(OUT / (name + ".rs")), "-o", str(OUT / "test.rmeta")], pin, (1,) if fails else (0,))
     errors = [json.loads(line) for line in proc.stderr.splitlines()]
     codes = [d["code"]["code"] for d in errors if d.get("code") and d["level"] == "error"]
     print(name, pin, codes, flush=True)

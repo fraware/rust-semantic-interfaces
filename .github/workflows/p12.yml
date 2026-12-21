@@ -31,8 +31,10 @@ jobs:
       - name: Install archived releases
         run: |
           for pin in 1.86.0 1.87.0 1.89.0 1.90.0; do
-            rustup toolchain install "$pin" --profile minimal -c clippy
+            rustup toolchain install "$pin" --profile minimal -c clippy &
+            pids+=("$!")
           done
+          for pid in "${pids[@]}"; do wait "$pid"; done
       - run: python3 integrations/clippy/history/replay.py
       - uses: actions/upload-artifact@v4
         if: always()
