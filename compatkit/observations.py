@@ -27,13 +27,37 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def classify(name, original):
-    """Suppress only literal positive divisors in a simple modulo comparison."""
+def classify(name, original, prefix=""):
+    """Identify narrow single-line controls. Never infer facts across arbitrary statements."""
+    expr = original.strip()
+    if expr.startswith("(") and expr.endswith(")"):
+        expr = expr[1:-1].strip()
+    uint = r"u(?:8|16|32|64|128|size)"
+    ident = r"[A-Za-z_][A-Za-z0-9_]*"
+    number = r"([0-9][0-9_]*)(?:" + uint + r")?"
     if name == "manual_is_multiple_of":
-        literal = re.fullmatch(r"[^%\n]+%\s*([0-9][0-9_]*)(?:u(?:8|16|32|64|128|size))?"
-                               r"\s*(?:==|!=)\s*0", original)
+        literal = re.fullmatch(r"[^%\n]+%\s*" + number + r"\s*(?:==|!=)\s*0", expr)
         if literal and int(literal[1].replace("_", "")) > 0:
             return "literal_control"
+        match = re.fullmatch(ident + r"\s*%\s*(" + ident + r")\s*(?:==|!=)\s*0", expr)
+        if match:
+            divisor = match[1]
+            # Require a primitive binding and an adjacent guard in the same expression.
+            binding = rf"let\s+{divisor}\s*=\s*{ident}\s+as\s+{uint}\s*;\s*"
+            guard = rf"(?:{divisor}\s*==\s*0\s*\|\||{divisor}\s*!=\s*0\s*&&)\s*"
+            simple = rf"(?:let\s+{ident}\s*=\s*{ident}\s+as\s+{uint}\s*;\s*)?"
+            if re.fullmatch(r"\s*" + simple + binding + r"(?:if\s+|\(\s*)" + guard, prefix):
+                return "guard_control"
+            declaration = rf"\s*const\s+{divisor}\s*:\s*{uint}\s*=\s*" + number + r"\s*;\s*"
+            constant = re.fullmatch(declaration + simple + rf"(?:if\s+|\(\s*)?(?:{ident}\s*!=\s*0\s*&&\s*)?",
+                                    prefix)
+            if constant and int(constant[1].replace("_", "")) > 0:
+                return "constant_control"
+    if name == "clone_on_copy":
+        clone = re.fullmatch(r"(" + ident + r")\.clone\(\)", expr)
+        if clone and re.fullmatch(rf"\s*let\s+{clone[1]}\s*:\s*{uint}\s*=\s*{number}\s*;\s*"
+                                  rf"let\s+{ident}\s*=\s*", prefix):
+            return "primitive_control"
     return RULES[name][0]
 
 
@@ -60,8 +84,8 @@ def finding(event, name):
     require(0 <= start < end <= len(line), "invalid source extent")
     original = line[start:end]
     require(len(original.encode()) == span["byte_end"] - span["byte_start"], "span width mismatch")
-    risk = classify(name, original)
-    row.update(status="control" if risk == "literal_control" else "review",
+    risk = classify(name, original, line[:start])
+    row.update(status="control" if risk.endswith("_control") else "review",
                risk=risk, original=original, suggested=span["suggested_replacement"])
     if row["status"] == "review":
         row.update(question=RULES[name][1], inputs=RULES[name][2])

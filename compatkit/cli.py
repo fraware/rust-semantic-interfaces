@@ -43,7 +43,18 @@ def main(argv: list[str] | None = None) -> int:
     pair.add_argument("report", type=Path)
     pair.add_argument("site")
     pair.add_argument("streams", type=Path, nargs=4)
+    binding = commands.add_parser("bind-tests", help="emit a Rust unit test from a scalar contract")
+    binding.add_argument("source", type=Path)
+    binding.add_argument("contract", type=Path)
+    binding.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.action == "bind-tests":
+        from .binding import bind
+        try:
+            return bind(args.source, args.contract, args.out)
+        except (OSError, ValueError, RecursionError) as exc:
+            print(f"binding incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action in ("review-edits", "compare-edits"):
         from .observations import compare, scan as review
         try:
