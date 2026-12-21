@@ -135,7 +135,7 @@ def direct(i):
                 print(pin, case, proc.returncode, errors, sites, flush=True)
             expected = pin == VERSIONS[1] and case == "exposed"
             check(bool(proc.returncode) == bool(errors), "unclassified native failure")
-            check(errors <= ({LINT} if expected else {"unknown_lints"}
+            check(errors == ({LINT} if expected else {"unknown_lints"}
                              if (pin, case) == (VERSIONS[0], "fixed") else set()), errors)
             check([(p, n) for p, n, _ in sites] == ([("src/lib.rs", 6)] if expected else []), sites)
             findings[("r" + pin.replace(".", "-"), case)] = sites
@@ -157,6 +157,26 @@ def kit(i):
             check(case["status"] == ("semantic_regression" if hit else "pass"), case)
     return cost + verify + replay, {(r["variant"], r["case"]): {
         (s["file"], s["line"], s["column"]) for s in r["sites"]} for r in rows}
+
+
+def capability_check():
+    """Repeat outside the timing series with explicit registry enforcement."""
+    plan = json.loads((WORK / "plan.json").read_text())
+    for case in plan["cases"]:
+        case["argv"].insert(2, "--require-lint")
+    strict = WORK / "strict.json"
+    strict.write_text(json.dumps(plan, indent=2))
+    out = OUT / "strict"
+    run("strict-check", [PY, "-m", "compatkit", "check", str(strict), "--out", str(out)], codes=(1,))
+    run("strict-verify", [PY, "-m", "compatkit", "verify", str(out)])
+    audit, _ = run("strict-audit", [PY, "integrations/native_audit.py", "clippy", str(out)])
+    report = json.loads((out / "report.json").read_text())
+    statuses = [[c["status"] for c in arm["cases"]] for arm in report["variants"]]
+    print("strict", statuses, flush=True)
+    check(statuses == [["coverage_gap"] * 3, ["semantic_regression", "pass", "pass"]], statuses)
+    rows = json.loads(audit.stdout)["clippy_findings"]
+    check([r["registered"] for r in rows] == [False] * 3 + [True] * 3, rows)
+    check(rows[3]["sites"][0]["line"] == 6, rows)
 
 
 def main():
@@ -185,6 +205,7 @@ def main():
         check("n.is_multiple_of(2)" in fixed, fixed)
         compile_source("autofix", "1.86.0", True)
         compile_source("autofix", "1.87.0", False)
+    capability_check()
 
 
 if __name__ == "__main__":

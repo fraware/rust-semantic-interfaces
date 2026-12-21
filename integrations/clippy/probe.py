@@ -110,13 +110,38 @@ def _arguments(argv: list[str], working_dir: Path) -> tuple[Path, str]:
     return manifest, lint
 
 
+def registered(help_text: str, lint: str) -> bool:
+    """Check individual lint rows in clippy-driver -W help, excluding groups."""
+    names = {cols[0].replace("-", "_") for line in help_text.splitlines()
+             if len(cols := line.split()) >= 3 and cols[0].startswith("clippy::")
+             and cols[1] in {"allow", "warn", "deny", "forbid"}}
+    if "clippy::len_zero" not in names:
+        raise ValueError("unrecognized Clippy lint registry")
+    return lint in names
+
+
 def main(argv: list[str]) -> int:
+    strict = argv[:1] == ["--require-lint"]
+    if strict:
+        argv = argv[1:]
     working_dir = Path(__file__).resolve().parent
     try:
         crate, lint = _arguments(argv, working_dir)
     except (OSError, ValueError) as exc:
         print(f"invalid Clippy consumer request: {exc}", file=sys.stderr)
         return 2
+    if strict:
+        try:
+            proc = subprocess.run(["clippy-driver", "-W", "help"], capture_output=True,
+                                  text=True, timeout=30, check=True)
+            print("CLIPPY_REGISTRY " + json.dumps(proc.stdout), file=sys.stderr)
+            if not registered(proc.stdout, lint):
+                print(json.dumps({"schema_version": 1, "decisions": {},
+                                  "unsupported": [lint + ".present", lint + ".count"]}))
+                return 0
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"failed to read Clippy registry: {exc}", file=sys.stderr)
+            return 3
     with tempfile.TemporaryDirectory(prefix="rust-compat-clippy-") as target:
         args = [
             "cargo", "clippy",

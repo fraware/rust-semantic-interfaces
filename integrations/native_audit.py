@@ -59,6 +59,23 @@ def _registered_lint(argv: Any) -> str:
     raise NativeEvidenceError("unknown Clippy probe invocation")
 
 
+def _available(stderr: str, code: str) -> bool:
+    """Check individual lint rows in the archived driver help independently."""
+    first, sep, rest = stderr.partition("\n")
+    prefix = "CLIPPY_REGISTRY "
+    if not sep or not first.startswith(prefix) or prefix in rest:
+        raise NativeEvidenceError("missing or ambiguous driver output")
+    registry = json.loads(first[len(prefix):])
+    if not isinstance(registry, str):
+        raise NativeEvidenceError("invalid driver output")
+    names = re.findall(r"(?m)^[ \t]*(clippy::[a-z0-9_-]+)[ \t]+"
+                       r"(?:allow|warn|deny|forbid)[ \t]+\S", registry)
+    normalized = {name.replace("-", "_") for name in names}
+    if "clippy::len_zero" not in normalized:
+        raise NativeEvidenceError("unrecognized lint registry")
+    return code in normalized
+
+
 def _sites(stderr: str, lint: str) -> set[tuple[str, str, int, int]]:
     """Retain package and primary location for diagnosis across compiler pins."""
     if not CLIPPY.fullmatch(lint):
@@ -215,11 +232,23 @@ def native_replay(kind: str, directory: Path) -> dict[str, Any]:
                 raise NativeEvidenceError("original native tool stderr SHA-256 does not match report")
             stderr = data.decode("utf-8", "replace")
             if kind == "clippy":
-                code = _registered_lint(case["execution"].get("argv"))
-                sites = _sites(stderr, code)
-                expected = _decisions(code, sites)
+                argv = case["execution"].get("argv")
+                strict = isinstance(argv, list) and argv[2:3] == ["--require-lint"]
+                code = _registered_lint(argv[:2] + argv[3:] if strict else argv)
+                available = _available(stderr, code) if strict else None
+                if available is False:
+                    if (case.get("unsupported") != [code + ".present", code + ".count"]
+                            or case.get("status") != "coverage_gap"
+                            or stderr.partition("\n")[2].strip()):
+                        raise NativeEvidenceError("incorrect unavailable lint evidence")
+                    sites, expected = set(), {}
+                else:
+                    if case.get("unsupported"):
+                        raise NativeEvidenceError("unexpected unsupported keys")
+                    sites = _sites(stderr, code)
+                    expected = _decisions(code, sites)
                 findings.append({
-                    "variant": variant_id, "case": case_id, "lint": code,
+                    "variant": variant_id, "case": case_id, "lint": code, "registered": available,
                     "sites": [dict(package=p, file=f, line=line, column=col)
                               for p, f, line, col in sorted(sites)],
                 })

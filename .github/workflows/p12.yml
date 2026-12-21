@@ -28,6 +28,7 @@ jobs:
           ref: 19778ac598607fba7cfcfefa0cea3417e23ca5c0
           path: v0.5.7
           persist-credentials: false
+      - run: python3 -m unittest discover -s integrations/tests
       - name: Install archived releases
         run: |
           for pin in 1.86.0 1.87.0 1.89.0 1.90.0; do
