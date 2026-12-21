@@ -31,7 +31,19 @@ def main(argv: list[str] | None = None) -> int:
     for option in ("floor", "before", "after"):
         diagnose.add_argument("--" + option, required=True, help="installed stable release X.Y.Z")
     diagnose.add_argument("--out", type=Path, required=True, help="new directory outside the crate")
+    fix = commands.add_parser("check-fix", help="compare tests before and after Cargo Clippy --fix")
+    fix.add_argument("manifest", type=Path)
+    fix.add_argument("--toolchain", required=True)
+    fix.add_argument("--lint", required=True)
+    fix.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.action == "check-fix":
+        from .behavior import check_fix
+        try:
+            return check_fix(args.manifest, args.toolchain, args.lint, args.out)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"comparison incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "diagnose":
         from .diagnose import diagnose_crate
         try:

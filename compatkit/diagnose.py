@@ -11,6 +11,7 @@ import shutil
 import tempfile
 import tomllib
 
+from .behavior import matched
 from .runner import _execute, _sha
 
 
@@ -93,16 +94,16 @@ def _source_errors(events):
                     and pending.get(key, 0) >= count, "unmatched compiler summary")
             pending[key] -= count
             continue
-        require(msg.get("spans") and isinstance(msg.get("code"), dict),
+        require(msg.get("spans") and (isinstance(msg.get("code"), dict) or msg.get("code", False) is None),
                 "unclassified compiler error")
         pending[key] = pending.get(key, 0) + 1
         errors.append(msg)
     return errors
 
 
-def _bounds(span):
+def _bounds(span, insertion=False):
     lo, hi = span["byte_start"], span["byte_end"]
-    require(type(lo) is int and type(hi) is int and 0 <= lo < hi, "invalid source span")
+    require(type(lo) is int and type(hi) is int and 0 <= lo <= hi and (insertion or lo < hi), "invalid source span")
     return lo, hi
 
 
@@ -124,15 +125,21 @@ def single_edit(errors, files):
                 "expected direct local Rust source")
         parts = []
         cursor = lo
-        for change in sorted(groups[0], key=_bounds):
-            start, end = _bounds(change)
+        for change in sorted(groups[0], key=lambda part: _bounds(part, True)):
+            start, end = _bounds(change, True)
             replacement = change["suggested_replacement"]
             require(change["file_name"] == name and not change.get("expansion")
                     and change.get("suggestion_applicability") == "MachineApplicable"
-                    and isinstance(replacement, str) and cursor <= start < end <= hi,
+                    and isinstance(replacement, str) and cursor <= start <= end
+                    and (start < end or replacement and parts and parts[0][:2] == (lo, hi)
+                         and change.get('line_end') == primary['line_start'])
+                    and (end <= hi or change.get("line_end") == primary.get("line_start")
+                         and parts and parts[0][:2] == (lo, hi))
+                    and (not parts or start > parts[-1][0]),
                     "ambiguous, overlapping or out-of-site replacement")
             parts.append((start, end, replacement))
             cursor = end
+        hi = max(hi, cursor)
         edits.add((code, name, primary["line_start"], primary["column_start"], lo, hi, tuple(parts)))
     require(len(edits) == 1, "expected exactly one distinct new Clippy edit")
     return edits.pop()
@@ -145,7 +152,7 @@ def apply_parts(data, lo, hi, parts):
     buf = bytearray(data[:lo])
     ranges = []
     for start, end, replacement in parts:
-        require(cursor <= start < end <= hi, "invalid edit ordering")
+        require(cursor <= start <= end <= hi, "invalid edit ordering")
         data[cursor:start].decode()
         data[start:end].decode()
         buf.extend(data[cursor:start])
@@ -161,10 +168,15 @@ def apply_parts(data, lo, hi, parts):
     return result, (lo, len(buf)), ranges
 
 
-def verify_floor(errors, name, site, ranges):
+def verify_floor(errors, name, site, ranges, changed=b""):
     """Each primary span must intersect a replacement in the transformed expression."""
     for error in errors:
-        require((error.get("code") or {}).get("code") in {"E0658", "E0599", "E0425", "E0432"},
+        code = (error.get("code") or {}).get("code")
+        literal = changed[site[0]:site[1]]
+        syntax = (error.get("code", False) is None and literal.startswith(b'c"')
+                  and (error.get("message") == "prefix `c` is unknown" or
+                       error.get("message", "").startswith("expected ") and "found" in error["message"]))
+        require(syntax or code in {"E0658", "E0599", "E0425", "E0432"},
                 "unexpected floor error code")
         spans = [s for s in error["spans"] if s["is_primary"] is True]
         require(spans, "missing floor location")
@@ -274,15 +286,23 @@ def diagnose_crate(manifest, floor, before, after, out):
         src.write_bytes(changed)
         edited = inventory(suggested)
         cargo("suggestion-after", after, suggested, "clippy")
+        behavior = matched(run, original, suggested, after, Path(tmp))
+        record["behavior"] = behavior
+        print(f"Suggested edit on {after}: {behavior['status']} {behavior['failed']}")
+        save()
         rejected = cargo("suggestion-floor", floor, suggested, "check")
         require(inventory(suggested) == edited, "suggestion input drift")
         if not rejected:
+            if behavior["status"] == "regression":
+                record["status"] = "behavior_regression"
+                save()
+                return 1
             record["status"] = "suggestion_compiles_at_floor"
             save()
             print(f"{code} at {name}:{line}:{col}. Suggestion compiled on {floor}. No MSRV patch.")
             return 1
-        verify_floor(rejected, name, site, ranges)
-        codes = sorted({e["code"]["code"] for e in rejected})
+        verify_floor(rejected, name, site, ranges, changed)
+        codes = sorted({(e["code"] or {}).get("code", "") for e in rejected})
         record["floor_errors"] = codes
         repaired = copy("policy")
         (repaired / "Cargo.toml").write_bytes(candidate.encode())
@@ -300,7 +320,8 @@ def diagnose_crate(manifest, floor, before, after, out):
                    f"Clippy with warnings denied passed on {before} and failed on {after}.\n"
                    f"{transition}\n"
                    f"Clippy suggested {replacement!r}. That edit passed Clippy on {after} "
-                   f"and failed on Rust {floor} with {', '.join(codes)}.\n"
+                   f"and failed on Rust {floor} with {', '.join(c or 'uncoded syntax error' for c in codes)}.\n"
+                   f"Suggested edit tests on {after}: {behavior['status']} {behavior['failed']}\n"
                    f"Declaring the supplied Rust floor passed both Clippy checks and cargo test "
                    f"on {floor} and {after}. Review candidate.patch. Checkout unchanged.\n")
         (out / "diagnosis.txt").write_text(summary)

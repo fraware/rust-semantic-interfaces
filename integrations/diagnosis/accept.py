@@ -38,12 +38,15 @@ def verify_files(root):
     expected.update({"registry-" + OLD: 0, "registry-" + NEW: 0})
     for release in (FLOOR, OLD, NEW):
         expected["identity-" + release] = 0
+    expected.update({"behavior-" + name: 0 for name in
+                     ("original-1", "suggested-1", "suggested-2", "original-2")})
+    check(data["behavior"]["status"] == "no_tests", "empty suite misclassified")
     check(set(expected) == set(data["commands"]), "unexpected command inventory")
     for key, result in data["commands"].items():
         check(result["exit_code"] == expected[key] and not result["timed_out"], key)
         for channel in ("stdout", "stderr"):
             check(digest(root / result[channel]) == result[channel + "_sha256"], key)
-    print("Verified 14 commands, 28 streams, source inventory, site and patch digest.")
+    print("Verified 18 commands, 36 streams, source inventory, site and patch digest.")
 
 
 def exercise(root, floor, out, code, status):
