@@ -2,6 +2,16 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P15 | Tested minimum-version repairs
+
+[Results](docs/P15.md) · [Frozen protocol](docs/P15_PROTOCOL.md) · [Run the command](compatkit/README.md#diagnose-a-clippy-upgrade-against-a-supported-rust-version)
+
+The revised command recovered all four known repairs. It produced two
+independently validated patches on four new downstream reductions, including
+one of three new lint families. Keep native tests. An automatic edit compiled
+on a supported release and changed a tested resource ID from 1 to 2.
+Human time savings remain unmeasured.
+
 ## P14 | Frozen transfer result
 
 [Evaluation and decision](docs/P14.md) · [Protocol](docs/P14_PROTOCOL.md) · [Preserved evidence](evidence/p14/github-actions-artifact-17433266219.zip)

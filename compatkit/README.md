@@ -238,7 +238,18 @@ environment for sensitive sources. Review logs and filenames before sharing.
 | 1 | No new failure or the suggested edit compiled on the supplied minimum. |
 | 2 | Unsupported layout, ambiguous evidence or incomplete checks. Inspect stderr and the retained logs. |
 
-The supported case has one new local machine-applicable edit. A clean
+One machine-applicable suggestion may coordinate several replacements
+in a single Rust file. All edits must consume nonempty, non-overlapping
+source spans inside the primary diagnostic. Insertions, alternatives and
+multiple independent findings lead to refusal. The source copy receives
+the suggestion only for testing. The proposed patch changes Cargo.toml.
+
+**Compilation is only one check.** The CLI does not run behavior tests
+on the suggested source edit. Check the original and modified behavior
+separately, even when the suggestion compiles on the minimum version.
+See the [P15 resource-ID case](../docs/P15.md).
+
+A clean
 before run, a failing after run, a successful suggested edit on the newer
 Clippy and a compiler error at that edit on the minimum version are all
 necessary. The tool then tests a manifest-only change against both Clippy
