@@ -179,6 +179,34 @@ def capability_check():
     check(rows[3]["sites"][0]["line"] == 6, rows)
 
 
+def validate_repair():
+    """Exercise the minimum-version control and both participant views."""
+    from trial import packets
+
+    root = WORK / "msrv"
+    run("floor", ["cargo", "check", "--locked", "--offline", "--manifest-path",
+                  str(root / "Cargo.toml"), "--target-dir", str(OUT / "target")], "1.86.0")
+    shutil.rmtree(OUT / "target")
+    src = OUT / "median_tests.rs"
+    src.write_text((root / "src/lib.rs").read_text() + """
+#[test]
+fn central_values() {
+    assert_eq!(median_in_place(&mut [3., 1., 2.]), 2.);
+    assert_eq!(median_in_place(&mut [4., 1., 3., 2.]), 2.5);
+}
+""")
+    with tempfile.TemporaryDirectory() as tmp:
+        binary = str(Path(tmp) / "tests")
+        run("build-tests", ["rustc", "--edition=2021", "--test", str(src), "-o", binary], "1.86.0")
+        run("run-tests", [binary])
+    views = packets(OUT)
+    check(views["augmented"].startswith(views["native"]), "different shared evidence")
+    check("coverage_gap" in views["augmented"] and "coverage_gap" not in views["native"],
+          "trial packet contamination")
+    check(LINT in views["native"], "missing native warning")
+    print("Minimum Cargo check, odd/even smoke tests and trial packets passed.")
+
+
 def main():
     prepare()
     for name in REVS:
@@ -206,6 +234,7 @@ def main():
         compile_source("autofix", "1.86.0", True)
         compile_source("autofix", "1.87.0", False)
     capability_check()
+    validate_repair()
 
 
 if __name__ == "__main__":
