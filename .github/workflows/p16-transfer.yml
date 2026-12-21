@@ -3,6 +3,8 @@ on:
   push:
     branches: [review/p16-behavior, review/project-reference]
     paths:
+      - 'evidence/p16/**'
+      - 'integrations/p16/compare.py'
       - '.github/workflows/p16-transfer.yml'
       - 'integrations/p16/cases.json'
       - 'integrations/p16/transfer.py'
@@ -25,10 +27,15 @@ jobs:
       - name: Install frozen package and pinned releases
         run: |
           test "$(git -C frozen rev-parse HEAD)" = "eaac6e3225c9900bb3b79ded62250de620d516d6"
-          git diff --no-index frozen/compatkit/diagnose.py compatkit/diagnose.py
+          git -C frozen diff --exit-code HEAD -- compatkit
           python3 -m pip install ./frozen --no-build-isolation
           rustup toolchain install 1.90.0 --profile minimal -c clippy
       - run: python3 integrations/p16/transfer.py
+      - name: Compare with preserved observations
+        run: |
+          sha256sum --check evidence/p16/SHA256SUMS
+          python3 -m zipfile -e evidence/p16/transfer-17439129942.zip first
+          python3 integrations/p16/compare.py first p16-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

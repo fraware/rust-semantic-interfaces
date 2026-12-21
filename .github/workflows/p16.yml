@@ -3,6 +3,8 @@ on:
   push:
     branches: [review/p16-behavior, review/project-reference]
     paths:
+      - 'evidence/p16/**'
+      - 'integrations/p16/compare.py'
       - '.github/workflows/p16.yml'
       - 'integrations/p16/recovery.py'
       - 'compatkit/behavior.py'
@@ -33,6 +35,11 @@ jobs:
         run: python3 -m integrations.p15.transfer
       - run: python3 integrations/p15/audit.py p15-evidence
       - run: python3 integrations/p16/recovery.py
+      - name: Compare with preserved observations
+        run: |
+          sha256sum --check evidence/p16/SHA256SUMS
+          python3 -m zipfile -e evidence/p16/recovery-17440202859.zip first
+          python3 integrations/transfer/compare.py first p15-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
