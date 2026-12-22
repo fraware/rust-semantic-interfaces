@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         pin: [nightly-2026-11-23, nightly-2026-12-18]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: consumer-${{ matrix.pin }}
+          name: paired-${{ matrix.pin }}
           path: |
             results/
             !results/**/observe
