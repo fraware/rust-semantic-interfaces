@@ -1,0 +1,30 @@
+name: P25 factor
+on:
+  push:
+    branches: [review/p25-proof-dependencies]
+    paths: ['integrations/p25/factor.py','.github/workflows/p25-factor.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [features]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          cargo install --locked kani-verifier --version "=0.58.0" >results/install.log 2>&1
+          kani setup >results/setup.log 2>&1
+          rustc +nightly-2025-01-07 -vV >results/compiler.out
+          python3 integrations/p25/factor.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factor-${{ matrix.case }}
+          path: results/
