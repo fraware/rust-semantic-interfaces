@@ -1,6 +1,6 @@
 # Rust semantic interfaces — current project state
 
-**21 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
+**22 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
 
 ## North Star
 
@@ -17,6 +17,12 @@ separate verifier checks the archived report, and native-tool pilots also
 independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
+
+[P23](P23.md) compares local calls on identical source by declaration,
+body and instantiation. It catches intermediate provider changes. Both
+targeted native checks and the observer resolved 24/24 revised generated
+cases. No human sessions have run. Keep the observer experimental and
+use [first-exposure scoring](P23_SESSIONS.md) before any adoption claim.
 
 [P22](P22.md) queries rustc directly on pinned nightlies. Keep Cargo
 and Clippy as the default. The private observer joins source to static
@@ -125,7 +131,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P22 decision governs further product work.
+alone. The P23 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

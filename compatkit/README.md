@@ -519,3 +519,38 @@ compilers, selected targets and explicit behavior. For Cargo see the
 [disposable wrapper](../integrations/p22/repositories.py) and
 [assessment](../docs/P22.md). The optional context experiment has a
 separate output schema and does not feed this command.
+
+
+## Compare instantiated calls
+
+From the repository root, using Python 3.11+ with a fresh temporary directory,
+replay trusted [P23](../docs/P23.md) captures without installing rustc.
+
+```bash
+python3 integrations/p23/audit.py
+work=$(mktemp -d)
+for date in 03-01 04-01 05-01 06-01 07-15; do
+  python3 -m zipfile -e "evidence/p23/mono-nightly-2025-$date.zip" "$work/$date"
+done
+python3 -m compatkit.identity "$work"/*/fixed
+```
+
+Supply directories in chronological order. Each must contain case.rs,
+capture.json and calls.tsv. Read every adjacent edge. A valid comparison
+returns 0 for matches only, 1 for known changes and 2 when any edge is
+unknown, including this example. Require valid JSON output before reading a
+status as a comparison. Invalid inputs can also exit nonzero. The CLI
+checks source and observation hashes. Confirm provenance and configuration
+separately. A match does not certify behavior.
+
+For fresh capture in a trusted, disposable Linux checkout with rustup,
+Python and GNU nm, run the following once with no results directory.
+
+```bash
+python3 integrations/p23/history.py nightly-2025-05-01
+python3 -m compatkit.identity results/fixed results/changed
+```
+
+This installs private compiler components and runs the fixture. The second
+comparison intentionally changes a cfg flag on one compiler. See the report
+for scope and the separate five-compiler experiment.

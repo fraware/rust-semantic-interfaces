@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P23 | Instantiated calls across compiler histories
+
+[Evidence and decision](docs/P23.md) · [Replay captures](compatkit/README.md#compare-instantiated-calls)
+
+Five compiler snapshots exposed two file-lock provider changes. Targeted
+native checks matched the observer on the revised machine trial and both
+Kani pins. Keep native checks as the default. Human benefit remains open.
+
 ## P22 | Direct compiler observations
 
 [Results and decision](docs/P22.md) · [Run the observer](compatkit/README.md#inspect-a-compiler-selected-call-directly)
