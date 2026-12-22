@@ -72,6 +72,10 @@ impl<'tcx> Body<'_, 'tcx> {
             ty::Uint(ty::UintTy::U32) => "u32".into(),
             ty::Uint(ty::UintTy::U64) => "u64".into(),
             ty::Uint(ty::UintTy::Usize) => "usize".into(),
+            ty::Array(element, length) => match length.try_to_target_usize(self.tcx) {
+                Some(n) => format!("array({};{n})", self.key(element)),
+                None => "?".into(),
+            },
             ty::Bool => "bool".into(),
             ty::Tuple(args) if args.is_empty() => "unit".into(),
             _ => "?".into(),
