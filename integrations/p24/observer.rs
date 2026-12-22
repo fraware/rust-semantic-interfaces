@@ -7,7 +7,7 @@ extern crate rustc_middle;
 extern crate rustc_span;
 
 use rustc_driver::{Callbacks, Compilation};
-use rustc_hir::{def::{DefKind, DefId}, intravisit::{self, Visitor}, Expr, ExprKind};
+use rustc_hir::{def::DefKind, def_id::DefId, intravisit::{self, Visitor}, Expr, ExprKind};
 use rustc_middle::ty::{self, TyCtxt, TypeckResults, TypingEnv, Instance};
 use std::io::{BufWriter, Write};
 

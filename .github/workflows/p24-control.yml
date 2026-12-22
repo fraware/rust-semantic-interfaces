@@ -2,7 +2,7 @@ name: P24 control
 on:
   push:
     branches: [review/p24-correspondence]
-    paths: ['.github/workflows/p24-control.yml', 'integrations/p24/control.py']
+    paths: ['integrations/p24/observer.rs', '.github/workflows/p24-control.yml', 'integrations/p24/control.py']
 permissions:
   contents: read
 jobs:
