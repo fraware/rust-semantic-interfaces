@@ -1,6 +1,6 @@
 """Independent intervention and production range tests for the Hifitime replay."""
 from runner import Trial, OUT, Path, tempfile
-from generate import inventory, observe
+from generate import inventory, observe, functions
 import re
 import sys
 
@@ -34,6 +34,12 @@ with tempfile.TemporaryDirectory() as tmp:
     path = t.base/"src/epoch/kani_verif.rs"
     data = path.read_bytes()
     spec = inventory(data)[name]
+    # A range test is common to all candidates only when every bound agrees.
+    for _,model in spec["stubs"]:
+        expressions = {tuple(re.findall(r"kani::assume\([^;]+\)",n.text.decode()))
+                       for n in functions(data)[model]}
+        bounds, = expressions
+        spec["assumptions"][model] = list(bounds)
     # Fail on model entry, before any model-specific assumptions.
     patch = observe(data,name).replace(b'kani::cover!(true, "P26 stub_',b'kani::assert(false, "P26 stub_')
     path.write_bytes(patch)

@@ -16,7 +16,8 @@ with tempfile.TemporaryDirectory() as tmp:
     args = ["prlimit","--as=9500000000","--","cargo","kani","--lib","-Z","function-contracts",
             "-Z","loop-contracts","-Z","stubbing","--harness",name,"--keep-temps"]
     t.call("definitions","git","grep","-A14","-E","fn (to_duration_since_j1900|inner_g|delta_et_tai|leap_seconds)\\(","--","src/epoch")
-    for tag in ("observed","removed","original","contract"):
+    for tag in ("original","observed","contract","removed"):
+        path.write_bytes(data)
         if tag=="observed":
             path.write_bytes(observe(data,name))
         if tag=="removed":
@@ -25,7 +26,8 @@ with tempfile.TemporaryDirectory() as tmp:
             path.write_bytes(data[:start]+b"#[kani::proof]\n    "+data[pos:])
         t.call(tag+"-patch","git","diff","--",path)
         if tag=="contract":
-            path.write_bytes(data)
             args[args.index(name)] = "kani_harness_Epoch_from_duration"
-        t.call(tag,*args,timeout=100)
+        elif tag=="removed":
+            args[args.index("kani_harness_Epoch_from_duration")] = name
+        t.call(tag,*args,timeout=160)
         t.snapshot(tag)

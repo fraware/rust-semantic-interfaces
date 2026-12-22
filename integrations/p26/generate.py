@@ -51,7 +51,7 @@ def inventory(data):
             assumptions = {}
             for fn in [name]+[m.split("::")[-1] for _,m in stubs]:
                 for item in funcs.get(fn,[]):
-                    if item.parent == node.parent:
+                    if item.parent == node.parent and len(funcs[fn])==1:
                         assumptions[fn] = [c.text.decode() for c in walk(item)
                             if c.type=="call_expression" and c.child_by_field_name("function").text==b"kani::assume"]
             result[name] = dict(attributes=attrs,stubs=stubs,assumptions=assumptions)
@@ -66,9 +66,10 @@ def observe(data, harness, value=None):
     for _,path in spec["stubs"]:
         name = path.split("::")[-1]
         root, = funcs[harness]
-        node, = [n for n in funcs[name] if n.parent == root.parent]
-        i = node.child_by_field_name("body").start_byte+1
-        edits[i] = f'\n kani::cover!(true, "P26 {name}");\n'.encode()
+        for node in funcs[name]:
+            i = node.child_by_field_name("body").start_byte+1
+            suffix = "" if len(funcs[name])==1 else f" at {node.start_byte}"
+            edits[i] = f'\n kani::cover!(true, "P26 {name}{suffix}");\n'.encode()
     if not edits:
         raise ValueError("no local model")
     end = root.child_by_field_name("body").end_byte - 1
