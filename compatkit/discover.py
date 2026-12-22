@@ -45,14 +45,17 @@ def callers(reverse, start):
     return sorted(reached)
 
 
-def compare(left, right, before=None, after=None):
+def compare(left, right, before=None, after=None, *, fixed_source=False):
     """A same-family result confers no proof reuse or implementation equivalence."""
     reverse = defaultdict(set)
     sides = []
     for records in (left,right):
         grouped = defaultdict(list)
         for r in records:
-            grouped[r["caller"], r["name"]].append(r)
+            key = (r["caller"], r["name"])
+            if fixed_source:
+                key += (r["file"], r["line"], r["column"])
+            grouped[key].append(r)
             if "?" not in r["body"] + r["caller"]:
                 reverse[r["body"]].add(r["caller"])
         sides.append(grouped)
@@ -60,7 +63,7 @@ def compare(left, right, before=None, after=None):
     counts = Counter()
     changes = []
     for site in sorted(set(a) | set(b)):
-        caller, name = site
+        caller, name = site[:2]
         if not a[site] or not b[site]:
             status = "unpaired"
         elif len(a[site]) != 1 or len(b[site]) != 1:
@@ -109,9 +112,11 @@ if __name__ == "__main__":
     parser.add_argument("right", type=Path)
     parser.add_argument("--locks", type=Path, nargs=2)
     parser.add_argument('--tests', type=Path, help='native libtest --list output for one flat test crate')
+    parser.add_argument("--fixed-source", action="store_true",
+                        help="also join by position, only for independently verified identical trees")
     args = parser.parse_args()
     locks = [packages(p) for p in args.locks] if args.locks else []
-    report = compare(read(args.left), read(args.right), *locks)
+    report = compare(read(args.left), read(args.right), *locks, fixed_source=args.fixed_source)
     if args.tests:
         report["candidate_tests"] = affected_tests(report, args.tests.read_text())
     print(json.dumps(report, indent=2))
