@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P24](P24.md) discovers external call changes without a method allowlist.
+DotSlash and hld kept passing their tests while the original fs2 target
+stopped receiving calls. Retain native diagnostics and targeted checks.
+Treat the observer as an investigation aid. [Independent human
+evaluation](P24_SESSIONS.md) has not yet run.
+
 [P23](P23.md) compares local calls on identical source by declaration,
 body and instantiation. It catches intermediate provider changes. Both
 targeted native checks and the observer resolved 24/24 revised generated
@@ -131,7 +137,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P23 decision governs further product work.
+alone. The P24 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

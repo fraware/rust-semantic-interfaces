@@ -554,3 +554,42 @@ python3 -m compatkit.identity results/fixed results/changed
 This installs private compiler components and runs the fixture. The second
 comparison intentionally changes a cfg flag on one compiler. See the report
 for scope and the separate five-compiler experiment.
+
+
+## Discover external call changes
+
+Run from the project root on Python 3.11+. The [P24 report](../docs/P24.md)
+defines the supported compiler pins, family comparison and limitations.
+This command requires no method list or target oracle.
+
+```bash
+python3 integrations/p24/audit.py
+work=$(mktemp -d)
+for z in evidence/p24/control-*.zip; do
+  python3 -m zipfile -e "$z" "$work"
+done
+python3 -m compatkit.discover "$work"/*/v1-original.tsv --fixed-source \
+  --tests "$work"/nightly-2025-05-01/v1-original-roots.out
+```
+
+Look for target_change, then inspect candidate_tests. The latter is a
+partial reverse call graph intersected with a flat native libtest listing.
+The CLI reports JSON and returns zero on successful analysis, even with
+changes. It does not certify compatibility. Omit --fixed-source for edited
+trees. Use it only after confirming identical sources and file coordinates.
+
+For the dependency revision and edit experiment, run the following.
+
+```bash
+python3 -m zipfile -e evidence/p24/registry-releases.zip "$work"
+p="$work/nightly-2025-05-01"
+python3 -m compatkit.discover "$p/old-plain.tsv" "$p/new-edited.tsv" \
+  --locks "$p/old.lock" "$p/new.lock"
+```
+
+Lockfiles enable package review under conventional crate naming. Unpaired,
+ambiguous and unsupported sites need separate inspection. To collect fresh
+data run python3 integrations/p24/replay.py hld or substitute dotslash
+in a fresh disposable Ubuntu 24.04 checkout with rustup and network access.
+This downloads, builds and executes third-party Rust code. Use trusted
+revisions only. Verify commands.json exits and both captures before comparing.

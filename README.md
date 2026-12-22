@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P24 | Discovering changes across crates
+
+[Results and limits](docs/P24.md) · [Run discovery](compatkit/README.md#discover-external-call-changes)
+
+Two downstream suites exercised file-lock calls 29 times while all 101
+tests passed. A compiler transition bypassed the dependency implementation
+on every observed execution. Upstream qualifications restored it.
+Native MIR confirmed both changes. Maintainer time savings remain open.
+
 ## P23 | Instantiated calls across compiler histories
 
 [Evidence and decision](docs/P23.md) · [Replay captures](compatkit/README.md#compare-instantiated-calls)
