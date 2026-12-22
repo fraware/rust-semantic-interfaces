@@ -92,6 +92,8 @@ def replay(case, tmp):
         save()
         return
     run("install-parser", sys.executable, "-m", "pip", "install", "-r", HERE/"requirements.txt", cwd=HERE)
+    import site
+    site.addsitedir(site.getusersitepackages())
     sys.path.insert(0, str(PLANNER.parent))
     from repository import calls
     method = case["method"]
