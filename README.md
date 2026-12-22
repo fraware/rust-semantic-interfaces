@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P26 | Does a passing proof still exercise its models?
+
+[Findings and reproduction](docs/P26.md) · [Inspect a proof](compatkit/README.md#inspect-kani-model-reach)
+
+Three Hifitime models became unreachable after an intentional input change.
+Two Cobalt proofs demonstrate why an aggregate witness can miss partial
+reach. Native Kani and the kit tied on two external witness additions.
+
 ## P25 | When a passing Kani proof stops exercising its model
 
 [Evidence and limits](docs/P25.md) · [Check required covers](compatkit/README.md#check-a-kani-model-obligation)

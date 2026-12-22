@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P26](P26.md) identifies three redundant models after Hifitime narrowed a
+proof to TAI. Cobalt demonstrates expected partial reach. The two paired
+external tasks tied native Kani. Use [the offline reader](../compatkit/README.md#inspect-kani-model-reach)
+to inspect one harness. Keep human maintenance savings and compiler changes
+open pending independent evidence.
+
 [P25](P25.md) demonstrated loss of model reach in passing Kani harnesses.
 Use [a required native cover](../compatkit/README.md#check-a-kani-model-obligation)
 and a production property without the stub. The fixtures are controlled.

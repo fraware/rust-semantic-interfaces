@@ -647,3 +647,31 @@ Inspect its diff. It is not a Rust parser and cannot establish that the
 replacement is faithful. Keep an unmodified production check as well.
 
 [Study, limitations and measurements](../docs/P25.md)
+
+
+## Inspect Kani model reach
+
+The [P26 research integration](../docs/P26.md) reads one Kani 0.68.0
+regular-output proof, its actual exit code, the corresponding metadata and
+a source inventory. From the repository root, try the archived Cobalt example.
+
+~~~sh
+d=$(mktemp -d)
+python3 -m zipfile -e evidence/p26/real-browser.zip "$d"
+python3 integrations/p26/readproof.py --harness populated_back_keeps_cursor_in_range \
+  --log "$d/0-zero.out" --exit-code 0 --inventory "$d/inventory.json" \
+  --metadata "$d/0-original-0.json"
+~~~
+
+The example uses the unmodified harness metadata to check the instrumented
+run's binding list. For your own logs supply matching metadata, the actual
+exit status and either an inventory or --source with the unmodified harness
+file and integrations/p21/requirements.txt installed. Use unique short names.
+Trust the provenance of these inputs separately. The command checks consistency
+of the binding names. It cannot authenticate which build produced them.
+
+Exit zero means the reader recovered a verified harness. Inspect each edge
+separately. An unobserved model has no matching probe. A satisfied cover
+only witnesses at least one path. Exit one means unresolved or incomplete
+verification and two means input or binding error. This research reader is
+not installed with the v0.1 package.
