@@ -42,10 +42,16 @@ def replay(case, tmp):
         run("install-"+side, "rustup", "toolchain", "install", case[side], "--profile", "minimal",
             "--component", "clippy")
         run("identity-"+side, "rustc", "+"+case[side], "-vV")
-    run("init", "git", "init")
-    run("fetch", "git", "fetch", "--depth=2", "https://github.com/"+case["repo"]+".git", case["fix"])
-    run("checkout", "git", "checkout", "--detach", case["rev"])
-    require(run("head", "git", "rev-parse", "HEAD").stdout.decode().strip() == case["rev"], "head")
+    if case.get("fixture"):
+        (checkout/"src").mkdir()
+        (checkout/"src/lib.rs").write_bytes((HERE/"fixture.rs").read_bytes())
+        (checkout/"Cargo.toml").write_text('[package]\nname="fixture"\nversion="0.1.0"\nedition="2021"\n')
+        run("init", "git", "init")
+    else:
+        run("init", "git", "init")
+        run("fetch", "git", "fetch", "--depth=2", "https://github.com/"+case["repo"]+".git", case["fix"])
+        run("checkout", "git", "checkout", "--detach", case["rev"])
+        require(run("head", "git", "rev-parse", "HEAD").stdout.decode().strip() == case["rev"], "head")
     run("deps", "cargo", "+"+case["old"], "fetch", cwd=root)
     lock = next(p/"Cargo.lock" for p in (root, *root.parents) if (p/"Cargo.lock").exists())
     (OUT / "Cargo.lock").write_bytes(lock.read_bytes())
