@@ -45,6 +45,6 @@ def fluids(t):
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as tmp:
         if sys.argv[1]=="browser":
-            cobalt(Trial(Path(tmp),"BandarLabs/Cobalt","0eb00fc17f0dae739b77432d873828c2ce74da6f"))
+            cobalt(Trial(Path(tmp),"BandarLabs/Cobalt","0eb00fc17f0dae739b77432d873828c2ce74da6f",single=True))
         else:
             fluids(Trial(Path(tmp),"tpt-solutions/tpt-fluids","af421607bb2817545400e95708081006c6356501"))

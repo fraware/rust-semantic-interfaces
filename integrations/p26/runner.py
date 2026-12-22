@@ -11,7 +11,7 @@ OUT = Path("results").resolve()
 
 
 class Trial:
-    def __init__(self, base, repo, commit):
+    def __init__(self, base, repo, commit, *, single=False):
         self.base = base
         self.events = []
         self.call("init","git","init",check=True)
@@ -19,7 +19,7 @@ class Trial:
         self.parent = self.call("parent","git","rev-parse",commit+"^",check=True).strip()
         self.fix = commit
         self.call("diff","git","diff",self.parent,self.fix,check=True)
-        self.checkout("origin",self.parent)
+        self.checkout("origin",commit if single else self.parent)
         self.call("fetch_deps","cargo","fetch",check=True,timeout=420)
         self.lock = (self.base/"Cargo.lock").read_bytes()
         (OUT/"Cargo.lock").write_bytes(self.lock)
