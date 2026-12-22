@@ -1,0 +1,13 @@
+diff --git a/kernel/src/model.rs b/kernel/src/model.rs
+index 923b18d..82d1083 100644
+--- a/kernel/src/model.rs
++++ b/kernel/src/model.rs
+@@ -263,7 +263,7 @@ pub fn decode_row(buf: &mut &[u8]) -> Result<Row> {
+     let payload = take(buf, payload_len as usize)?.to_vec();
+     let op = match op_tag {
+         1 => Op::Put(payload),
+-        2 => Op::Delete,
++        2 if payload.is_empty() => Op::Delete,
+         _ => return Err(KernelError::TruncatedRow),
+     };
+     Ok(Row { class, id, ts, op })
