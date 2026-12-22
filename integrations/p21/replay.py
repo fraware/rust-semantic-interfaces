@@ -143,6 +143,29 @@ def replay(case, tmp):
 
     for arm in ([native, kit] if case["native_first"] else [kit, native]):
         arm()
+    if case.get("identity"):
+        sys.path.insert(0, str(HERE.parents[1]))
+        from infer import infer
+        t = time.perf_counter()
+        try:
+            slot, variants = infer(lock.parent, (OUT/"base-mir-old.out").read_text(),
+                                   old, new, method, "preserve")
+            summary["slot"] = slot
+        except ValueError as exc:
+            summary["unresolved"] = str(exc)
+            variants = {}
+        summary["infer_seconds"] = time.perf_counter()-t
+        for kind, variant in variants.items():
+            attempt("slot-"+kind, variant.encode())
+            if summary["attempts"]["slot-"+kind]["validated"]:
+                break
+    if case.get("migration"):
+        run("switch", "git", "checkout", "--detach", case["fix"])
+        run("migration-deps", "cargo", "+"+case["new"], "fetch", "--locked", cwd=root)
+        (OUT/"migration.lock").write_bytes(lock.read_bytes())
+        summary["migration"] = {s: test("migration", s) for s in ("old", "new")}
+        migrated = observe("migration", "new")
+        summary["migration_targets"] = calls(migrated, method) if migrated else None
     summary["status"] = "collected"
     save()
 
