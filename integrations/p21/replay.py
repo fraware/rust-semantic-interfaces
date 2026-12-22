@@ -113,7 +113,9 @@ def replay(case, tmp):
     def attempt(mode, patch):
         record = summary["attempts"][mode] = {"validated": False}
         (OUT / (mode+".diff")).write_bytes(patch)
-        if run(mode+"-apply", "git", "apply", "-", stdin=patch, check=False).returncode:
+        prefix = lock.parent.relative_to(checkout)
+        opts = ["--directory="+str(prefix)] if mode != "native" and prefix.parts else []
+        if run(mode+"-apply", "git", "apply", *opts, "-", stdin=patch, check=False).returncode:
             return
         try:
             targets = {}
@@ -127,7 +129,7 @@ def replay(case, tmp):
                     b"test result: ok. 0 passed" not in (OUT/(mode+"-test-"+s+".out")).read_bytes()
                     for s in ("old", "new"))
         finally:
-            run(mode+"-undo", "git", "apply", "-R", "-", stdin=patch)
+            run(mode+"-undo", "git", "apply", *opts, "-R", "-", stdin=patch)
             save()
 
     def native():
