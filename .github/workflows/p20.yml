@@ -1,0 +1,32 @@
+name: P20 method resolution
+on:
+  push:
+    branches: [review/p20-resolution]
+    paths:
+      - '.github/workflows/p20.yml'
+      - 'integrations/p20/evaluate.py'
+      - 'integrations/p20/cases.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cat > probe.rs <<'EOF'
+          trait Check { fn is_multiple_of(self, y:u32)->bool; }
+          impl Check for u32 { fn is_multiple_of(self,_:u32)->bool {false} }
+          fn observe(x:u32)->bool { x.is_multiple_of(2) }
+          fn main(){println!("{}",observe(4))}
+          EOF
+          for pin in 1.86.0 1.87.0; do
+            rustup toolchain install "$pin" --profile minimal
+            rustc +"$pin" --edition=2021 --emit=mir,link probe.rs
+            cat probe.mir
+            ./probe
+          done
