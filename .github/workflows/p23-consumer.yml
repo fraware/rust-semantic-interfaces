@@ -1,4 +1,4 @@
-name: P23 consumer
+name: P23 focused policy
 on:
   push:
     branches: [review/p23-identity]
@@ -17,11 +17,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 integrations/p23/consumer.py ${{ matrix.pin }}
+      - run: python3 integrations/p23/consumer.py ${{ matrix.pin }} --focused
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: paired-${{ matrix.pin }}
+          name: focused-${{ matrix.pin }}
           path: |
             results/
             !results/**/observe

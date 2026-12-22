@@ -10,11 +10,12 @@ from build import workdir, build_env
 from probe import extract_verdict
 
 pin = sys.argv[1]
+strict = "--focused" in sys.argv
 os.environ["RUSTUP_TOOLCHAIN"] = pin
 t = Trial(OUT,pin)
 t.setup(consumer=True)
 src = OUT/"case.rs"
-shutil.copyfile(HERE/"consumer.rs", src)
+shutil.copyfile(HERE/("focused.rs" if strict else "consumer.rs"), src)
 rows = t.capture(OUT,"evaluate")
 (OUT/"observe").unlink()
 labels = ("reference","same","equivalent","different")
@@ -41,7 +42,10 @@ env["PATH"] = str(target/"scripts")+os.pathsep+env["PATH"]
 results = {}
 for label in labels:
     info = {}
-    for prop in ("broad","exact"):
+    props = ["broad","exact"]
+    if strict:
+        props.append("policy")
+    for prop in props:
         name = prop+"_"+label
         p = t.run(name,target/"scripts/kani",src,"--harness",name,"--exact","--output-format=regular",
                   cwd=target,env=env,check=False,timeout=210)
@@ -50,5 +54,9 @@ for label in labels:
     info["identity"] = gate[label]
     info["kani_with_policy"] = info["broad"] == "SUCCESSFUL" and gate[label] == "match"
     info["clippy_with_policy"] = next(r["rc"] for r in t.records if r["label"]=="clippy")==0 and gate[label]=="match"
+    if strict:
+        info["triggered"] = gate[label] != "match"
+        info["selective_accept"] = (info["broad"] == "SUCCESSFUL" and
+            (not info["triggered"] or info["policy"] == "SUCCESSFUL"))
     results[label] = info
     (OUT/"decisions.json").write_text(json.dumps(results,indent=2))
