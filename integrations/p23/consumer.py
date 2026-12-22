@@ -21,7 +21,7 @@ rows = t.capture(OUT,"evaluate")
 labels = ("reference","same","equivalent","different")
 records = {}
 for label in labels:
-    offset = src.read_bytes().index(b"Hub.evaluate", src.read_bytes().index(("fn "+label+"()").encode()))+4
+    offset = src.read_bytes().index(b"Hub.evaluate", src.read_bytes().index(("fn "+label+"(").encode()))+4
     records[label], = [v for site,v in rows.items() if site[0]==offset]
 gate = {k: decision(records["reference"],v) for k,v in records.items()}
 (OUT/"gate.json").write_text(json.dumps(gate,indent=2))
