@@ -18,6 +18,11 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P20](P20.md) found a real change of method target in ironbarrel
+despite 18 passing library tests on each release. Keep native diagnostics
+and tests as the default. Use [registered resolution checks](../compatkit/README.md#check-a-registered-method-call)
+only when preserving a particular trait matters. No labor saving has been measured.
+
 [P13](P13.md) automates diagnosis and candidate validation for a single
 new Clippy edit in a standalone package. The historical repair passed
 independent patch application and tests on four releases. The command
@@ -110,7 +115,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P19 decision governs further product work.
+alone. The P20 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

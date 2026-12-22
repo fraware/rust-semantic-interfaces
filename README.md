@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P20 | Method resolution
+
+[Evidence and adoption decision](docs/P20.md) · [Run a check](compatkit/README.md#check-a-registered-method-call)
+
+Rust 1.89 changed the method selected at a file-lock call in ironbarrel.
+All 18 library tests passed on both releases. The kit can check a registered
+call and validate a qualification on both toolchains.
+
 ## P19 | Matched native tests
 
 [Results and decision](docs/P19.md) · [Generate a test](compatkit/README.md#generate-a-native-unit-test) · [Historical compiler repair](integrations/p19/qualify.patch)

@@ -399,3 +399,40 @@ primitive divisor and a simple clone of an explicitly typed unsigned
 literal. Controls stay in review.json. The rules assume ordinary primitive
 semantics. They establish neither full control-flow facts nor correctness
 outside the modeled risk. Keep native diagnostics and boundary tests.
+
+## Check a registered method call
+
+Install the CLI as above. Save this trusted example as `probe.rs` with
+LF line endings and a final newline.
+
+```rust
+trait Check { fn is_multiple_of(self, y:u32)->bool; }
+impl Check for u32 {
+    fn is_multiple_of(self, y:u32)->bool { eprintln!("TRAIT"); self % y != 0 }
+}
+fn observe(x:u32)->bool { x.is_multiple_of(2) }
+fn main() { println!("{}", observe(4)); }
+```
+
+```bash
+rustup toolchain install 1.86.0 --profile minimal
+rustup toolchain install 1.87.0 --profile minimal
+rust-semantic-compat resolve probe.rs --before 1.86.0 --after 1.87.0 \
+  --trait Check --expect false --out review
+```
+
+Use a new output directory. This example intentionally exits 1. Inspect
+`review/resolution.json` and `review/candidate.patch`. The latter changes
+one call to `Check::is_multiple_of(x, 2)`. Nothing edits your source.
+Exit 0 means stable on the supplied observation, 1 means a detected
+difference or a repaired compilation failure, and 2 means incomplete
+evidence or an unsupported case. Check status and patch presence separately.
+
+Only run trusted standalone Rust 2021 programs. Both versions execute
+locally with your privileges. Register one single-line top-level
+`fn observe` like the example, with an identifier receiver and simple
+identifier or integer arguments. Supply the original trait as printed
+in MIR and expected single-line stdout. No Cargo dependencies or modules
+in separate files. The check depends on experimental textual MIR and
+does not establish general equivalence. See [P20](../docs/P20.md) for
+the separate Cargo pilot, controls, and observed limits.
