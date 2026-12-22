@@ -48,7 +48,13 @@ def inventory(data):
                 if m:
                     target,model = m.groups()
                     stubs.append([target.strip(),model])
-            result[name] = dict(attributes=attrs,stubs=stubs)
+            assumptions = {}
+            for fn in [name]+[m.split("::")[-1] for _,m in stubs]:
+                for item in funcs.get(fn,[]):
+                    if item.parent == node.parent:
+                        assumptions[fn] = [c.text.decode() for c in walk(item)
+                            if c.type=="call_expression" and c.child_by_field_name("function").text==b"kani::assume"]
+            result[name] = dict(attributes=attrs,stubs=stubs,assumptions=assumptions)
     return result
 
 
@@ -59,11 +65,14 @@ def observe(data, harness, value=None):
     edits = {}
     for _,path in spec["stubs"]:
         name = path.split("::")[-1]
-        node, = funcs[name]
+        root, = funcs[harness]
+        node, = [n for n in funcs[name] if n.parent == root.parent]
         i = node.child_by_field_name("body").start_byte+1
         edits[i] = f'\n kani::cover!(true, "P26 {name}");\n'.encode()
     if not edits:
         raise ValueError("no local model")
+    end = root.child_by_field_name("body").end_byte - 1
+    edits[end] = b'\n kani::cover!(true, "P26 complete");\n'
     if value is not None:
         # Only one eligible small scalar domain in the source is supported.
         candidates = []
