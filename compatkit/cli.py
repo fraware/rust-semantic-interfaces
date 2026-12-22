@@ -47,7 +47,19 @@ def main(argv: list[str] | None = None) -> int:
     binding.add_argument("source", type=Path)
     binding.add_argument("contract", type=Path)
     binding.add_argument("--out", type=Path, required=True)
+    dispatch = commands.add_parser("resolve", help="compare a registered Rust method call")
+    dispatch.add_argument("source", type=Path)
+    for option in ("before", "after", "trait", "expect"):
+        dispatch.add_argument("--" + option, required=True)
+    dispatch.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.action == "resolve":
+        from .resolution import resolve
+        try:
+            return resolve(args.source, args.before, args.after, args.trait, args.expect, args.out)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"resolution incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "bind-tests":
         from .binding import bind
         try:
