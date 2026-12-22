@@ -8,7 +8,8 @@ impl DivisorPolicy for u8 {
 
 #[cfg_attr(kani, kani::requires(d == 0))]
 #[cfg_attr(kani, kani::ensures(|result| !*result))]
-fn rule(n: u8, d: u8) -> bool { d != 0 && n % d == 0 }
+fn policy(n: u8, d: u8) -> bool { d != 0 && n % d == 0 }
+fn rule(n: u8, d: u8) -> bool { policy(n, d) }
 fn model(_: u8, _: u8) -> bool { false }
 fn tripwire(_: u8, _: u8) -> bool { panic!("entered divisor model") }
 fn dispatch(n: u8) -> bool { n.is_multiple_of(0) }
@@ -34,7 +35,7 @@ fn weak() { let n: u8 = kani::any(); assert!(!dispatch(n) || n == 0); }
 #[cfg(kani)]
 #[kani::proof]
 #[kani::stub(rule, tripwire)]
-fn reach() { assert!(!dispatch(1)); }
+fn reach() { let n: u8 = kani::any(); assert!(!dispatch(n) || n == 0); }
 #[cfg(kani)]
 #[kani::proof]
 fn strict() { assert!(!dispatch(kani::any()), "zero divisor forbidden"); }
@@ -46,11 +47,11 @@ fn fixed() { assert!(!repaired(kani::any())); }
 #[kani::stub(rule, tripwire)]
 fn fixed_reach() { assert!(!repaired(1)); }
 #[cfg(kani)]
-#[kani::proof_for_contract(rule)]
-fn contract() { rule(kani::any(), kani::any()); }
+#[kani::proof_for_contract(policy)]
+fn contract() { policy(kani::any(), kani::any()); }
 #[cfg(kani)]
 #[kani::proof]
-#[kani::stub_verified(rule)]
+#[kani::stub_verified(policy)]
 fn caller_contract() { assert!(!dispatch(kani::any()), "caller lost contract"); }
 
 #[cfg(kani)]
@@ -60,7 +61,7 @@ fn weak_error() { assert!(collapse(kani::any()).is_err()); }
 #[cfg(kani)]
 #[kani::proof]
 #[kani::stub(normalize, error_tripwire)]
-fn reach_error() { assert!(collapse(2).is_err()); }
+fn reach_error() { assert!(collapse(kani::any()).is_err()); }
 #[cfg(kani)]
 #[kani::proof]
 fn strict_error() { assert!(collapse(kani::any()) == Err(1), "error normalization lost"); }
