@@ -1,0 +1,31 @@
+name: P20 native suggestions
+on:
+  push:
+    branches: [review/p20-resolution]
+    paths:
+      - '.github/workflows/p20-suggestions.yml'
+      - 'integrations/p20/suggestions.py'
+      - 'integrations/p20/cases.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          echo '5cf9397749d9700c30ea61b2b9b424def9c8c51b6f08561ed6c84f589ba58dc6  evidence/p20/probes-17519035823.zip' | sha256sum --check
+          for pin in 1.72.0 1.73.0 1.86.0 1.87.0 1.88.0 1.89.0; do
+            rustup toolchain install "$pin" --profile minimal
+          done
+          python3 integrations/p20/suggestions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suggestions
+          path: native-results/
+          if-no-files-found: error
