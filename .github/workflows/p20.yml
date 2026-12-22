@@ -17,16 +17,26 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 61f582911a8014e4762fddf52ae5a8809a25871f
+          path: frozen
+          persist-credentials: false
       - run: |
-          cat > probe.rs <<'EOF'
-          trait Check { fn is_multiple_of(self, y:u32)->bool; }
-          impl Check for u32 { fn is_multiple_of(self,_:u32)->bool {false} }
-          fn observe(x:u32)->bool { x.is_multiple_of(2) }
-          fn main(){println!("{}",observe(4))}
-          EOF
-          for pin in 1.86.0 1.87.0; do
-            rustup toolchain install "$pin" --profile minimal
-            rustc +"$pin" --edition=2021 --emit=mir,link probe.rs
-            cat probe.mir
-            ./probe
+          test "$(git -C frozen rev-parse HEAD)" = "61f582911a8014e4762fddf52ae5a8809a25871f"
+          python3 -m pip install ./frozen --no-build-isolation
+          for batch in "1.72.0 1.73.0 1.85.0" "1.86.0 1.87.0" "1.88.0 1.89.0"; do
+            pids=()
+            for v in $batch; do
+              rustup toolchain install "$v" --profile minimal &
+              pids+=("$!")
+            done
+            for pid in "${pids[@]}"; do wait "$pid"; done
           done
+          python3 integrations/p20/evaluate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dispatch
+          path: evidence-run/
+          if-no-files-found: error
