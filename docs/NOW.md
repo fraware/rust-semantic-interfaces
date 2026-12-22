@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P25](P25.md) demonstrated loss of model reach in passing Kani harnesses.
+Use [a required native cover](../compatkit/README.md#check-a-kani-model-obligation)
+and a production property without the stub. The fixtures are controlled.
+No downstream stale proof, verifier unsoundness or maintainer-time saving
+has been established. Keep compiler-interface expansion on hold.
+
 [P24](P24.md) discovers external call changes without a method allowlist.
 DotSlash and hld kept passing their tests while the original fs2 target
 stopped receiving calls. Retain native diagnostics and targeted checks.
@@ -137,7 +143,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P24 decision governs further product work.
+alone. The P25 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

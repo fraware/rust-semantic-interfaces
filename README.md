@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P25 | When a passing Kani proof stops exercising its model
+
+[Evidence and limits](docs/P25.md) · [Check required covers](compatkit/README.md#check-a-kani-model-obligation)
+
+Two controlled examples retained successful proofs across three historical
+Kani releases while required model coverage disappeared. Production checks
+also caught four changes hidden by a stable replacement. Keep a named
+reachability check and a separate property on the real implementation.
+
 ## P24 | Discovering changes across crates
 
 [Results and limits](docs/P24.md) · [Run discovery](compatkit/README.md#discover-external-call-changes)

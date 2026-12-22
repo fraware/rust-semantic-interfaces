@@ -593,3 +593,57 @@ data run python3 integrations/p24/replay.py hld or substitute dotslash
 in a fresh disposable Ubuntu 24.04 checkout with rustup and network access.
 This downloads, builds and executes third-party Rust code. Use trusted
 revisions only. Verify commands.json exits and both captures before comparing.
+
+
+## Check a Kani model obligation
+
+P25 supplies a repository-local gate for a single stock Kani harness
+with regular output. Add a unique kani::cover!(true, "P25 divisor reached")
+inside the model body when the policy requires at least one reachable
+invocation. A caller may require several distinct labels. Preserve both
+streams of the completed command and its actual exit code. The policy
+must be registered independently of the current output.
+
+Replay the two recorded versions using Python 3.11+ at the project root.
+
+```bash
+python3 integrations/p25/audit.py
+work=$(mktemp -d)
+for v in 0.58.0 0.65.0; do
+  python3 -m zipfile -e "evidence/p25/contract-$v.zip" "$work/$v"
+  p="$work/$v/coverage"
+  python3 integrations/p25/check.py weak "$p/weak.out" "$p/weak.err" \
+    --exit-code 0 --require "P25 divisor reached"
+done
+```
+
+The recorded exit codes for both weak harnesses are zero. The first
+gate accepts. The second returns 1 for a missing required cover while
+the original proof remains successful. The gate returns 2 for invalid
+inputs or unsupported evidence it detects. Any nonzero gate exit blocks
+acceptance. The parser targets P25 regular-format logs with one harness
+and a final completion line. It assumes trusted, complete evidence.
+Use a tracked expected label, check the exact harness, and acknowledge
+deliberate changes to the specification during review.
+
+A second option generates a disposable sensitivity probe for the simple
+one-line, free-function stub syntax in the example.
+
+```bash
+python3 -m compatkit.modelprobe integrations/p25/case.rs weak "$work/probe.rs"
+```
+
+Run the original and the probe separately with the same Kani release
+and flags. In the archived setup the invocation for the probe is
+
+```bash
+kani "$work/probe.rs" -Z stubbing -Z function-contracts --harness weak --exact --output-format=regular
+```
+
+An explicit P25_entered_model counterexample is evidence of reach.
+A compiler failure is inconclusive. A passing probe calls for review.
+This generator is a narrow text transformation on trusted fixtures.
+Inspect its diff. It is not a Rust parser and cannot establish that the
+replacement is faithful. Keep an unmodified production check as well.
+
+[Study, limitations and measurements](../docs/P25.md)
