@@ -23,6 +23,7 @@ struct Body<'a, 'tcx> {
     tcx: TyCtxt<'tcx>,
     types: &'tcx TypeckResults<'tcx>,
     env: TypingEnv<'tcx>,
+    parent: Option<(Args<'tcx>, Span)>,
     methods: &'a [String],
     out: &'a mut BufWriter<std::fs::File>,
 }
@@ -109,31 +110,50 @@ impl<'tcx> Body<'_, 'tcx> {
         if !matches!(tcx.def_kind(def), DefKind::AssocFn | DefKind::Fn) { return }
         let name = tcx.item_name(def).to_string();
         if !self.methods.iter().any(|m| m == &name) { return; }
-        let (dispatch, selected, inst) = match Instance::try_resolve(tcx, self.env, def, args) {
+        // Follow at most one call into a local generic function. Only
+        // instantiate when its actual arguments are concrete local ADTs.
+        let args = match self.parent {
+            Some((outer, _)) => ty::EarlyBinder::bind(args).instantiate(tcx, outer),
+            None => args,
+        };
+        let concrete = !args.is_empty() && args.iter().all(|arg|
+            arg.as_type().is_some_and(|t| matches!(t.kind(),
+                ty::Adt(d, nested) if nested.is_empty() && d.did().is_local())));
+        let env = if concrete { TypingEnv::fully_monomorphized() } else { self.env };
+        let (dispatch, selected, inst) = match Instance::try_resolve(tcx, env, def, args) {
             Ok(Some(i)) => match i.def {
                 ty::InstanceKind::Item(id) => ("item", self.anchor(id), self.arguments(i.args)),
                 _ => ("indirect", "?".into(), "?".into()),
             },
             _ => ("deferred", "?".into(), "?".into()),
         };
-        let mut row = self.location(span.source_callsite()).to_vec();
+        let site = self.parent.map_or(span, |(_, call)| call);
+        let mut row = self.location(site.source_callsite()).to_vec();
         row.extend(self.location(span));
         row.extend([name, self.anchor(def), dispatch.into(), selected, self.arguments(args),
                     inst, self.key(self.types.expr_ty(expr))]);
         writeln!(self.out, "{}", row.iter().map(|s| escape(s)).collect::<Vec<_>>().join("\t")).unwrap();
+        if self.parent.is_none() && concrete && tcx.def_kind(def) == DefKind::Fn
+            && def.is_local() && dispatch == "item" && !span.from_expansion() {
+            let owner = def.expect_local();
+            let body = tcx.hir_body_owned_by(owner);
+            Body { tcx, types: tcx.typeck(owner), env: TypingEnv::non_body_analysis(tcx, owner),
+                   parent: Some((args, span)), methods: self.methods, out: self.out }
+                .visit_expr(body.value);
+        }
     }
 }
 
 impl Callbacks for Observer {
     fn after_analysis<'tcx>(&mut self, _: &interface::Compiler, tcx: TyCtxt<'tcx>) -> Compilation {
-        let path = std::env::var_os("P23_OUTPUT").expect("set P22_OUTPUT to a fresh file");
+        let path = std::env::var_os("P23_OUTPUT").expect("set P23_OUTPUT to a fresh file");
         let mut out = BufWriter::new(std::fs::File::create_new(path).unwrap());
         writeln!(out, "file\tlo\thi\torigin\tstart\tend\tmethod\tdeclaration\tdispatch\tbody\targs\tinstance\tresult").unwrap();
         let methods: Vec<_> = std::env::var("P23_METHODS").unwrap().split(',').map(str::to_owned).collect();
         for owner in tcx.hir_body_owners() {
             let body = tcx.hir_body_owned_by(owner);
             Body { tcx, types: tcx.typeck(owner), env: TypingEnv::non_body_analysis(tcx, owner),
-                   methods: &methods, out: &mut out }.visit_expr(body.value);
+                   parent: None, methods: &methods, out: &mut out }.visit_expr(body.value);
         }
         out.flush().unwrap();
         Compilation::Continue
