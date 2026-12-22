@@ -38,7 +38,11 @@ events = []
 
 def run(key, label, *argv, flags=""):
     start = time.monotonic()
-    p = subprocess.run(argv,cwd=project,env=dict(os.environ,RUSTFLAGS=flags),capture_output=True,timeout=300)
+    env = dict(os.environ,CARGO_TARGET_DIR=str(project/("build-"+key)))
+    env.pop("RUSTFLAGS",None)
+    if flags:
+        env["RUSTFLAGS"] = flags
+    p = subprocess.run(argv,cwd=project,env=env,capture_output=True,timeout=300)
     events.append(dict(key=key,label=label,argv=list(argv),flags=flags,rc=p.returncode,seconds=time.monotonic()-start))
     (OUT/"commands.json").write_text(json.dumps(events,indent=2))
     (OUT/key/(label+".out")).write_bytes(p.stdout)
@@ -73,7 +77,9 @@ with tempfile.TemporaryDirectory() as tmp:
         flags = "--cfg=alternate" if key=="config" else ""
         (project/"adapter/src/lib.rs").write_text(adapter)
         (project/"adapter/leaf/src/lib.rs").write_text(leaf)
-        for src in list(project.glob("**/src/*.rs"))+list(project.glob("**/Cargo.toml")):
+        for src in (project/"src/lib.rs",project/"src/main.rs",project/"Cargo.toml",
+                    project/"adapter/src/lib.rs",project/"adapter/Cargo.toml",
+                    project/"adapter/leaf/src/lib.rs",project/"adapter/leaf/Cargo.toml"):
             if "target" in src.relative_to(project).parts:
                 continue
             dst = OUT/key/src.relative_to(project)
@@ -81,6 +87,10 @@ with tempfile.TemporaryDirectory() as tmp:
             dst.write_bytes(src.read_bytes())
         run(key,"native","cargo","run","--offline","--quiet",flags=flags).check_returncode()
         run(key,"test","cargo","test","--offline","--lib",flags=flags).check_returncode()
+        (OUT/key/"Cargo.lock").write_bytes((project/"Cargo.lock").read_bytes())
+        for part,path in (("subject","."),("adapter","adapter"),("leaf","adapter/leaf")):
+            run(key,part,"cargo","rustc","--offline","--manifest-path",path+"/Cargo.toml",
+                "--lib","--","--emit=mir="+str(OUT/key/(part+".mir")),flags=flags).check_returncode()
         for harness in ("modeled","deployed"):
             run(key,harness,"cargo","kani","--lib","-Z","stubbing","--harness",harness,
                 "--output-format=regular",flags=flags)
