@@ -1,0 +1,24 @@
+{
+  "munio": {
+    "repo": "anattix/munio",
+    "commit": "e652f3e90a9e2e470b53fcb665e563d97e788f3e",
+    "args": [
+      "-p",
+      "munio-store-local",
+      "--lib"
+    ],
+    "harness": "kani_validate_confined_file_name_blocks_traversal_and_reserved",
+    "label": "confined file name reaches acceptance"
+  },
+  "stake": {
+    "repo": "dcccrypto/percolator-stake",
+    "commit": "1c2de5b5d02783d3702445521da20e89eb08bef6",
+    "args": [
+      "--manifest-path",
+      "kani-proofs/Cargo.toml",
+      "--lib"
+    ],
+    "harness": "proof_first_depositor_exact",
+    "label": "COVER: first-depositor full-roundtrip exact path is reachable"
+  }
+}
