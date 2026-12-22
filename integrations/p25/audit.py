@@ -102,9 +102,70 @@ def history(root):
         if folder=="legacy-redis":
             require(rows["newer"]["rc"]==101 and any("!: FromRedisValue" in m["message"]
                      for m in diagnostics(path/"newer.out")),folder)
-            cases["same_lock_newer_check"] = "E0277"
+            errors = [m["spans"][0] for m in diagnostics(path/"newer.out")
+                      if "!: FromRedisValue" in m["message"]]
+            require(sorted(s["line_start"] for s in errors if
+                           s["file_name"].endswith("redis-0.23.3/src/script.rs"))==[150,176],folder)
+            cases["same_lock_newer_check"] = "dependency redis-0.23.3 E0277"
         summary[folder] = dict(parent=parent,repair=repair,lock=digest(path/"Cargo.lock"),cases=cases)
     return summary
+
+
+def matched(root):
+    path = root/"matched-redis"
+    events = commands(path)
+    require('name = "redis"\nversion = "0.23.5"' in (path/"Cargo.lock").read_text(),"redis version")
+    result = dict(lock=digest(path/"Cargo.lock"))
+    for pin,compiler in (("nightly-2025-08-06",PINS["0.65.0"][1]),
+                         ("nightly-2026-11-23","137d1d49458b73b7b85d2c1599d8730886d65e47")):
+        require(compiler in (path/(pin+"-version.out")).read_text(),pin)
+        for stage,sha in (("parent","1eacd8a8b2229bd7cebb65476f6d254bcd69fa5b"),
+                          ("repair","219296f65bcc02fc650bd3346c2ea70614fc6b39")):
+            key = pin+"-"+stage
+            require((path/(key+"-head.out")).read_text().strip()==sha,key)
+            failed = pin=="nightly-2026-11-23" and stage=="parent"
+            require(events[key]["rc"]==(101 if failed else 0),key)
+            messages = list(diagnostics(path/(key+".out")))
+            lines = sorted(m["spans"][0]["line_start"] for m in messages if
+                           "!: FromRedisValue" in m["message"] and m["code"]["code"]=="E0277"
+                           and m["spans"][0]["file_name"]=="payjoin-directory/src/db.rs")
+            require(lines==([41,42,78] if failed else []),key)
+            warned = any((m["code"] or {}).get("code")=="dependency_on_unit_never_type_fallback"
+                         for m in messages)
+            require(warned==(stage=="parent" and not failed),key)
+            result[key] = dict(failed=failed,lines=lines,warned=warned)
+    return result
+
+
+def ablation(summary):
+    """Report within-family paired detection counts against executable observations."""
+    def score(pairs):
+        counts = {}
+        for actual,alerts in pairs:
+            for field,flag in alerts.items():
+                values = counts.setdefault(field,dict(hit=0,miss=0,false_alarm=0,quiet=0))
+                kind = ("hit" if flag else "miss") if actual else ("false_alarm" if flag else "quiet")
+                values[kind] += 1
+        return counts
+
+    crossed = []
+    versions = list(summary["versions"].values())
+    for before,after in zip(versions,versions[1:]):
+        for key in ("weak","weak_error"):
+            x,y = (r["observations"][key] for r in (before,after))
+            a,b = (r["contracts"]["coverage"][key] for r in (before,after))
+            crossed.append((x["discrepancies"]!=y["discrepancies"],dict(
+                broad=x["verdict"]!=y["verdict"], target=x["target"]!=y["target"],
+                required_cover=a["accept"]!=b["accept"], sensitivity=x["model_reached"]!=y["model_reached"],
+                strict=x["strict"]!=y["strict"])))
+    stable = summary["stable"]["variants"]
+    base = stable["base"]
+    changes = [(v["output"]!=base["output"],dict(
+        modeled=v["modeled"]!=base["modeled"], caller_mir="subject" in v["changed_mir"],
+        immediate_mir="adapter" in v["changed_mir"], all_mir=bool(v["changed_mir"]),
+        all_source=bool(v["changed_source"]), flags=v["flags"]!=base["flags"],
+        deployed=v["deployed"]!=base["deployed"])) for k,v in stable.items() if k!="base"]
+    return dict(consecutive=score(crossed),stable=score(changes))
 
 
 def contract(path, baseline):
@@ -142,13 +203,13 @@ def contract(path, baseline):
 
 def audit(root):
     manifest = json.loads((DATA/"manifest.json").read_text())
-    require(len(manifest)==14 and set(manifest)=={p.stem for p in DATA.glob("*.zip")},"inventory")
+    require(len(manifest)==15 and set(manifest)=={p.stem for p in DATA.glob("*.zip")},"inventory")
     for name,row in manifest.items():
         archive = DATA/(name+".zip")
         require(digest(archive)==row["sha256"],name)
         with zipfile.ZipFile(archive) as z:
             z.extractall(root/name)
-    summary = {"versions":{}, "factor":{}, "stable":stable(root), "history":history(root)}
+    summary = {"versions":{}, "factor":{}, "stable":stable(root), "history":history(root),"matched":matched(root)}
     totals = {}
     for i,(release,(pin,sha)) in enumerate(PINS.items()):
         path = root/("proofs-"+release)
@@ -178,6 +239,7 @@ def audit(root):
         require("Failed to find contract closure" in (path/(harness+".err")).read_text(),release)
     require("multiple input filenames" in (root/"initial-stable-cargo/base/modeled.err").read_text(),
             "initial flags failure")
+    summary["ablation"] = ablation(summary)
     return summary
 
 

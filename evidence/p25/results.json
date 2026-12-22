@@ -1,4 +1,82 @@
 {
+  "ablation": {
+    "consecutive": {
+      "broad": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 2,
+        "quiet": 2
+      },
+      "required_cover": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "sensitivity": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "strict": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "target": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      }
+    },
+    "stable": {
+      "all_mir": {
+        "false_alarm": 1,
+        "hit": 4,
+        "miss": 0,
+        "quiet": 0
+      },
+      "all_source": {
+        "false_alarm": 1,
+        "hit": 3,
+        "miss": 1,
+        "quiet": 0
+      },
+      "caller_mir": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 4,
+        "quiet": 1
+      },
+      "deployed": {
+        "false_alarm": 0,
+        "hit": 4,
+        "miss": 0,
+        "quiet": 1
+      },
+      "flags": {
+        "false_alarm": 0,
+        "hit": 1,
+        "miss": 3,
+        "quiet": 1
+      },
+      "immediate_mir": {
+        "false_alarm": 0,
+        "hit": 3,
+        "miss": 1,
+        "quiet": 1
+      },
+      "modeled": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 4,
+        "quiet": 1
+      }
+    }
+  },
   "factor": {
     "both": {
       "contract": {
@@ -663,11 +741,38 @@
           "build": "passed",
           "codes": []
         },
-        "same_lock_newer_check": "E0277"
+        "same_lock_newer_check": "dependency redis-0.23.3 E0277"
       },
       "lock": "39c6fff4407266cf4830cd2d3c31aaef6cbbbf19030cfd00d2bea405f3239af4",
       "parent": "1eacd8a8b2229bd7cebb65476f6d254bcd69fa5b",
       "repair": "219296f65bcc02fc650bd3346c2ea70614fc6b39"
+    }
+  },
+  "matched": {
+    "lock": "ddc4e51757c02deec34297f52637ed00d3ccb9d9ac117881a683e0ecfe83e045",
+    "nightly-2025-08-06-parent": {
+      "failed": false,
+      "lines": [],
+      "warned": true
+    },
+    "nightly-2025-08-06-repair": {
+      "failed": false,
+      "lines": [],
+      "warned": false
+    },
+    "nightly-2026-11-23-parent": {
+      "failed": true,
+      "lines": [
+        41,
+        42,
+        78
+      ],
+      "warned": false
+    },
+    "nightly-2026-11-23-repair": {
+      "failed": false,
+      "lines": [],
+      "warned": false
     }
   },
   "seconds": {

@@ -68,5 +68,10 @@
     "run": 51028937535,
     "artifact": 17533323221,
     "sha256": "2312ee47c44615ef904ce518e5ce1041682f8adb43e10053cea10116fc74da50"
+  },
+  "matched-redis": {
+    "run": 51029648411,
+    "artifact": 17533604074,
+    "sha256": "ff187fe4b6de1dda5815c8b4a6cbdfcb5017d50ea032bebdb34c61f56dc3c4b9"
   }
 }
