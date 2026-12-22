@@ -1,0 +1,20 @@
+name: P21 binding controls
+on:
+  push:
+    branches: [review/p21-binding, review/project-reference]
+    paths:
+      - 'compatkit/repository.py'
+      - 'integrations/p21/test_binding.py'
+      - '.github/workflows/p21.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          python3 -m unittest discover -s integrations/p21
