@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P27 | A counterexample beyond a repaired Kani proof
+
+[Historical evidence and limits](docs/P27.md) · [Offline results](evidence/p27/results.json)
+
+A historical Logical-DB decoder accepted 19 bytes and reproduced 18.
+A local candidate passed separate bounded acceptance and rejection checks.
+The study also recovered nine Hifitime input classes and measured evidence
+reuse in both execution orders. Human maintenance savings remain untested.
+
 ## P26 | Does a passing proof still exercise its models?
 
 [Findings and reproduction](docs/P26.md) · [Inspect a proof](compatkit/README.md#inspect-kani-model-reach)

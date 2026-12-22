@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P27](P27.md) found an accepted-prefix mismatch outside the repaired
+Logical-DB harness. Inspect the [candidate](../integrations/p27/strict-delete.patch)
+as a historical experiment. Run `python3 integrations/p27/audit.py` from
+the root to recheck the evidence. The compiler interface stays frozen.
+A blinded, independently held maintenance study remains open.
+
 [P26](P26.md) identifies three redundant models after Hifitime narrowed a
 proof to TAI. Cobalt demonstrates expected partial reach. The two paired
 external tasks tied native Kani. Use [the offline reader](../compatkit/README.md#inspect-kani-model-reach)
