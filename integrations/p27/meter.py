@@ -5,9 +5,8 @@ from infer import instrument
 import sys
 import hashlib
 
-with tempfile.TemporaryDirectory() as tmp:
+def run(tmp, mode, projection):
     t = Trial(Path(tmp),*EDM)
-    mode = sys.argv[1]
     t.checkout(mode,t.parent if mode=="old" else t.fix)
     name = "verify_meter_spent" if mode=="old" else "verify_meter_roll"
     file = t.base/"crates/edm-core/src/quota.rs"
@@ -21,8 +20,15 @@ with tempfile.TemporaryDirectory() as tmp:
     t.call("suite","cargo","test","--lib")
     args = ["prlimit","--as=8500000000","--","cargo","kani","--lib","-Z","function-contracts",
             "--default-unwind","3","--harness",name]
-    t.call("original",*args,timeout=80)
-    path.write_bytes(instrument(instrument(data,name),"roll"))
+    projected = data
+    if projection:
+        marker = b"#[kani::proof_for_contract(Meter::spent)]"
+        if data.count(marker)!=1:
+            raise ValueError("unexpected proof shape")
+        projected = data.replace(marker,b"#[kani::proof]")
+    else:
+        t.call("original",*args,timeout=80)
+    path.write_bytes(instrument(instrument(projected,name),"roll"))
     t.call("patch","git","diff","--no-index",file,path)
     t.call("observed",*args,timeout=80)
     needle = b"if over {"
@@ -30,3 +36,12 @@ with tempfile.TemporaryDirectory() as tmp:
         raise ValueError("ambiguous branch")
     path.write_bytes(data.replace(needle,needle+b'\n eprintln!("P27 period reset");'))
     t.call("native","cargo","test","--lib","the_allowance_is_spent_and_comes_back_after_its_period","--","--nocapture")
+
+
+def main(projection=False):
+    with tempfile.TemporaryDirectory() as tmp:
+        run(tmp,sys.argv[1],projection)
+
+
+if __name__=="__main__":
+    main()

@@ -99,7 +99,7 @@ ARGS = ["prlimit","--as=9500000000","--","cargo","kani","--lib","-Z","function-c
         "-Z","loop-contracts","-Z","stubbing","--harness",NAME,"--keep-temps"]
 
 
-def run(t, era):
+def run(t, era, *, reverse=False):
     t.log_rev = t.parent if era=="old" else t.fix
     t.checkout(era,t.log_rev)
     folder = t.base/"src/epoch"
@@ -109,7 +109,8 @@ def run(t, era):
     plan["prior"] = reuse(t,era,plan)
     plan["pending"] = sorted(plan["arms"].keys()-plan["prior"].keys())
     (OUT/"plan.json").write_text(json.dumps(plan,indent=2))
-    for mode,variants in [("delta",plan["pending"]),("full",sorted(plan["arms"]))]:
+    trials = [("delta",plan["pending"]),("full",sorted(plan["arms"]))]
+    for mode,variants in (reversed(trials) if reverse else trials):
         if not variants:
             continue
         lines = [f'kani::cover!({plan["receiver"]}.{plan["field"]} == {v}, "P27 {v}");' for v in variants]
@@ -120,6 +121,10 @@ def run(t, era):
         path.write_bytes(data)
 
 
-if __name__=="__main__":
+def main(reverse=False):
     with tempfile.TemporaryDirectory() as tmp:
-        run(Trial(Path(tmp),"nyx-space/hifitime",REV),sys.argv[1])
+        run(Trial(Path(tmp),"nyx-space/hifitime",REV),sys.argv[1],reverse=reverse)
+
+
+if __name__=="__main__":
+    main()

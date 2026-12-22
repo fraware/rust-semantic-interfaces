@@ -11,7 +11,7 @@ DB = ("Logical-Works-Inc/logical-DB","2bb4dc4564ff7aed7393ca7dbb4c3333513aca85")
 EDM = ("pranavo72bex/Easy-Download-Manager","3d5299e4dc27624ee61ffd5989c137f744410b00")
 
 
-def run(t, project, era):
+def run(t, project, era, bounded):
     t.checkout(era, t.parent if era=="old" else t.fix)
     db = project=="db"
     src = t.base/("kernel/src/verify.rs" if db else "crates/edm-core/src/quota.rs")
@@ -22,16 +22,27 @@ def run(t, project, era):
     args = ["cargo","kani","-p",package,"--lib","--output-format=regular"]
     if not db:
         args += ["-Z","function-contracts","--default-unwind","3"]
+    if bounded:
+        args = ["prlimit","--as=8500000000","--",*args]
+    limit = 165 if bounded else 140
     data = src.read_bytes()
     production = impl.read_bytes()
-    t.call("original",*args,"--harness",name,timeout=140)
+    t.call("original",*args,"--harness",name,timeout=limit)
     t.snapshot("original")
     src.write_bytes(instrument(data,name))
     if not db:
         src.write_bytes(instrument(src.read_bytes(),"roll"))
     t.call("patch","git","diff","--",src,check=True)
-    t.call("observed",*args,"--harness",name,timeout=140)
+    t.call("observed",*args,"--harness",name,timeout=limit)
     src.write_bytes(data)
+    if bounded and not db:
+        needle = b"if over {"
+        if data.count(needle)!=1:
+            raise ValueError("roll branch ambiguous")
+        src.write_bytes(data.replace(needle, needle+b'\n eprintln!("P27 period reset");'))
+        t.call("roll-native","cargo","test","--lib","-p",package,
+               "the_allowance_is_spent_and_comes_back_after_its_period","--","--nocapture",timeout=300)
+        src.write_bytes(data)
     if db:
         impl.write_bytes(production+Path(__file__).with_name("boundary.rs").read_bytes())
         log = t.call("native","cargo","test","--lib","-p",package,"p27_roundtrip","--","--nocapture",timeout=300)
@@ -62,7 +73,11 @@ fn p27_replay() {
     t.snapshot("final")
 
 
-if __name__=="__main__":
+def main(bounded=False):
     project,era = sys.argv[1].split("-")
     with tempfile.TemporaryDirectory() as tmp:
-        run(Trial(Path(tmp),*(DB if project=="db" else EDM)),project,era)
+        run(Trial(Path(tmp),*(DB if project=="db" else EDM)),project,era,bounded)
+
+
+if __name__=="__main__":
+    main()
