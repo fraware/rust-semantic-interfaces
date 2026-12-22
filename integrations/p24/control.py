@@ -57,9 +57,10 @@ def control(pin):
                   HERE/(rev+".rs"),"-o","libprovider.rlib")
             for edit in ("original","edited","qualified"):
                 name = rev+"-"+edit
-                args = ["--edition=2021","--extern","provider=libprovider.rlib",
+                args = ["--edition=2021","--crate-name=consumer","--extern","provider=libprovider.rlib",
                         "--test",HERE/(edit+".rs"),"-o","suite"]
                 t.run(name+"-native","rustc",*args)
+                t.run(name+"-roots","./suite","--list")
                 t.run(name+"-tests","./suite","--skip","obligation")
                 t.run(name+"-oracle","./suite","obligation",check=False)
                 t.run(name+"-capture",t.driver,"--sysroot",t.root,*args,
