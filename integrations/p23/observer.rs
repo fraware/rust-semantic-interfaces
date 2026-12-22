@@ -113,6 +113,14 @@ impl<'tcx> Body<'_, 'tcx> {
         // Follow at most one call into a local generic function. Only
         // instantiate when its actual arguments are concrete local ADTs.
         let args = match self.parent {
+            #[cfg(modern)]
+            Some((outer, _)) => match tcx.try_instantiate_and_normalize_erasing_regions(
+                outer, TypingEnv::fully_monomorphized(), ty::EarlyBinder::bind(tcx, args)
+            ) {
+                Ok(normalized) => normalized,
+                Err(_) => return,
+            },
+            #[cfg(not(modern))]
             Some((outer, _)) => ty::EarlyBinder::bind(args).instantiate(tcx, outer),
             None => args,
         };
