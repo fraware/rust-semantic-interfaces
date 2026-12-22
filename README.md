@@ -2,6 +2,15 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P22 | Direct compiler observations
+
+[Results and decision](docs/P22.md) · [Run the observer](compatkit/README.md#inspect-a-compiler-selected-call-directly)
+
+A real file-lock call selected the same method on two nightly endpoints
+and a different method in between. The observer generated the upstream
+qualification. A separate inherited-method counterexample limits what
+matching body identity establishes. Keep the adapter experimental.
+
 ## P21 | Repository binding and maintenance cost
 
 [Results](docs/P21.md) · [Experimental planner](compatkit/README.md#plan-repository-qualifications)

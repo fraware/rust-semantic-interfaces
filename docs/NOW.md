@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P22](P22.md) queries rustc directly on pinned nightlies. Keep Cargo
+and Clippy as the default. The private observer joins source to static
+selection and generated a working file-lock repair. Equal body paths
+can miss a change of instantiated trait. No end-to-end labor saving
+has been established.
+
 [P21](P21.md) tested automatic binding on historical Cargo libraries.
 Keep automatic edits experimental. Prefer native diagnostics, require
 an explicit preservation or migration decision, and validate both versions.
@@ -119,7 +125,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P21 decision governs further product work.
+alone. The P22 decision governs further product work.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

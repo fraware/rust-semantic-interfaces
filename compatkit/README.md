@@ -474,3 +474,48 @@ patches. Test each candidate in a fresh tree. Require both builds, compare
 the selected callees, rerun behavioral tests and inspect side effects,
 unused imports and lint results. A successful build alone is insufficient.
 See [P21](../docs/P21.md) for known misses and the experimental replay.
+
+## Inspect a compiler-selected call directly
+
+This research adapter requires a pinned nightly with private compiler
+libraries on x86-64 Linux. Run only on trusted code. From the repository
+root with Python 3.11+ and rustup, use a fresh working directory.
+
+```bash
+set -eu
+out=$(mktemp -d)
+echo "$out"
+for date in 2025-05-01 2025-07-15; do
+  pin=nightly-$date
+  rustup toolchain install "$pin" --profile minimal -c rustc-dev -c llvm-tools-preview
+  root=$(rustc +"$pin" --print sysroot)
+  rustc +"$pin" --edition=2021 integrations/p22/observer.rs -L "$root/lib" -o "$out/$date"
+  LD_LIBRARY_PATH="$root/lib" P22_OUTPUT="$out/$date.tsv" \
+    "$out/$date" --sysroot "$root" --edition=2021 --crate-type lib \
+    --emit=metadata -o "$out/$date.rmeta" integrations/p22/development.rs
+done
+rc=0
+python3 -m compatkit.direct --before "$out/2025-05-01.tsv" \
+  --after "$out/2025-07-15.tsv" --method choose --root . --out "$out/report" || rc=$?
+test "$rc" = 2
+cat "$out/report/report.json"
+```
+
+The comparison deliberately exits 2 because generic and virtual calls
+lack a concrete static selection. Inspect `$out/report/report.json`.
+Exit 1 reports a target difference. Exit 0 means matching observed
+targets under this projection. Indeterminate evidence takes priority.
+Neither an equal body nor matching output establishes semantic equivalence.
+The compiler driver may leave partial files on failure. Supply only
+successful observations of the same source, features and target. Record
+compiler identities and source hashes separately. Builds execute project
+code and dependencies. Treat evidence as private.
+
+The default policy requests review. For tentative qualifications install
+`integrations/p21/requirements.txt` and supply `--policy preserve`. The
+command only writes review diffs. A trait qualification cannot reliably
+restore a different receiver type. Validate in a fresh checkout with both
+compilers, selected targets and explicit behavior. For Cargo see the
+[disposable wrapper](../integrations/p22/repositories.py) and
+[assessment](../docs/P22.md). The optional context experiment has a
+separate output schema and does not feed this command.
