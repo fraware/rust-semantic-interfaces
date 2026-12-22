@@ -436,3 +436,41 @@ in MIR and expected single-line stdout. No Cargo dependencies or modules
 in separate files. The check depends on experimental textual MIR and
 does not establish general equivalence. See [P20](../docs/P20.md) for
 the separate Cargo pilot, controls, and observed limits.
+
+## Plan repository qualifications
+
+For a trusted Cargo library in a disposable checkout, install the optional
+syntax parser. Capture the old build's Cargo JSON stdout and the library
+MIR from each successful build. Keep the checkout, features, lockfile,
+working directory and target platform fixed. Use clean, separate target
+directories. Do not select a dependency MIR file.
+
+```bash
+python3 -m pip install -r integrations/p21/requirements.txt
+cargo +1.88.0 rustc --locked --lib --target-dir /tmp/before \
+  --message-format=json -- --emit=mir > before.jsonl
+cargo +1.89.0 rustc --locked --lib --target-dir /tmp/after \
+  --message-format=json -- --emit=mir > after.jsonl
+```
+
+Set `OLD_MIR` and `NEW_MIR` to the corresponding library files under
+each target's `debug/deps`. Run from the workspace root with the kit installed.
+
+```bash
+python3 -m compatkit.repository --root . --method unlock --policy preserve \
+  --messages before.jsonl --before "$OLD_MIR" --after "$NEW_MIR" --out plan
+```
+
+Use a new directory. Review `plan/plan.json`. Exit 2 indicates a review
+case. Exit 0 means the planner reached a decision, which may be to validate
+a migration. Only `preserve` requests candidates. The default `review`
+and explicit `migrate` leave the source alone. If a repeatable compiler
+error prevents new MIR, replace `--after "$NEW_MIR"` with `--build-failed`.
+Never use this for missing files, installation failures or timeouts.
+
+This offline command trusts supplied evidence. Verify it came from the
+exact source you are editing. It does not authenticate logs or apply
+patches. Test each candidate in a fresh tree. Require both builds, compare
+the selected callees, rerun behavioral tests and inspect side effects,
+unused imports and lint results. A successful build alone is insufficient.
+See [P21](../docs/P21.md) for known misses and the experimental replay.

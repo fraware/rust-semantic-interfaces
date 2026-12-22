@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P21 | Repository binding and maintenance cost
+
+[Results](docs/P21.md) · [Experimental planner](compatkit/README.md#plan-repository-qualifications)
+
+Native Cargo and Clippy remain the default. The frozen planner handled
+a complex synthetic example but missed historical repairs. See the
+separate experiments on recovering missing identity information.
+
 ## P20 | Method resolution
 
 [Evidence and adoption decision](docs/P20.md) · [Run a check](compatkit/README.md#check-a-registered-method-call)

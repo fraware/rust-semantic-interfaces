@@ -1,0 +1,22 @@
+name: P21 audit
+on:
+  push:
+    branches: [review/p21-binding, review/project-reference]
+    paths:
+      - 'integrations/p21/**'
+      - 'evidence/p21/**'
+      - 'compatkit/repository.py'
+      - '.github/workflows/p21-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          python3 -m unittest discover -s integrations/p21
+          python3 integrations/p21/audit.py
