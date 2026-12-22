@@ -89,11 +89,29 @@ def compare(left, right, before=None, after=None):
     return dict(records=[len(left),len(right)],groups=dict(counts),findings=changes)
 
 
+def affected_tests(report, listing):
+    """Intersect the reverse graph with a native libtest listing, flat free functions only."""
+    registered = {s[:-6] for s in listing.splitlines() if s.endswith(": test")}
+    if not registered:
+        raise ValueError("no test names")
+    reached = set()
+    for item in report["findings"]:
+        for caller in item["review"]:
+            parts = caller.split("/")
+            if len(parts) == 2 and parts[1].startswith("Fn="):
+                reached.add(parts[1][3:])
+    return sorted(registered & reached)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("left", type=Path)
     parser.add_argument("right", type=Path)
     parser.add_argument("--locks", type=Path, nargs=2)
+    parser.add_argument('--tests', type=Path, help='native libtest --list output for one flat test crate')
     args = parser.parse_args()
     locks = [packages(p) for p in args.locks] if args.locks else []
-    print(json.dumps(compare(read(args.left),read(args.right),*locks),indent=2))
+    report = compare(read(args.left), read(args.right), *locks)
+    if args.tests:
+        report["candidate_tests"] = affected_tests(report, args.tests.read_text())
+    print(json.dumps(report, indent=2))
