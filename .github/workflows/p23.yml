@@ -21,7 +21,10 @@ jobs:
           rustup toolchain install "$pin" --profile minimal -c rustc-dev -c llvm-tools-preview
           root=$(rustc +"$pin" --print sysroot)
           export LD_LIBRARY_PATH="$root/lib"
-          rustc +"$pin" --edition=2021 integrations/p23/observer.rs -L "$root/lib" -o observe
+          flags=()
+          if [[ $pin = nightly-2026-* ]]; then flags+=(--cfg modern); fi
+          if [[ $pin = nightly-2026-12-* ]]; then flags+=(--cfg december); fi
+          rustc +"$pin" "${flags[@]}" --edition=2021 integrations/p23/observer.rs -L "$root/lib" -o observe
           cp integrations/p23/development.rs case.rs
           P23_OUTPUT=calls.tsv P23_METHODS=read_id,run ./observe --sysroot "$root" --edition=2021 case.rs
           ./case

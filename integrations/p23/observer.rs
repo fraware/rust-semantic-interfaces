@@ -13,6 +13,10 @@ use rustc_middle::ty::{self, TyCtxt, TypeckResults, TypingEnv, Instance};
 use rustc_span::Span;
 use std::io::{BufWriter, Write};
 
+#[cfg(modern)]
+type Args<'tcx> = ty::GenericArgs<'tcx>;
+#[cfg(not(modern))]
+type Args<'tcx> = ty::GenericArgsRef<'tcx>;
 struct Observer;
 
 struct Body<'a, 'tcx> {
@@ -38,7 +42,11 @@ impl<'tcx> Body<'_, 'tcx> {
     fn location(&self, span: Span) -> [String; 3] {
         let map = self.tcx.sess.source_map();
         let loc = map.lookup_byte_offset(span.lo());
-        [loc.sf.name.prefer_local().to_string(), loc.pos.0.to_string(),
+        #[cfg(modern)]
+        let file = loc.sf.name.prefer_local_unconditionally().to_string();
+        #[cfg(not(modern))]
+        let file = loc.sf.name.prefer_local().to_string();
+        [file, loc.pos.0.to_string(),
          (loc.pos.0 + (span.hi() - span.lo()).0).to_string()]
     }
 
@@ -52,7 +60,11 @@ impl<'tcx> Body<'_, 'tcx> {
     }
 
     fn key(&self, t: ty::Ty<'tcx>) -> String {
-        match *t.kind() {
+        #[cfg(december)]
+        let kind = t.kind();
+        #[cfg(not(december))]
+        let kind = *t.kind();
+        match kind {
             ty::Adt(d, args) => format!("{}[{}]", self.anchor(d.did()), self.arguments(args)),
             ty::Uint(ty::UintTy::U8) => "u8".into(),
             ty::Uint(ty::UintTy::U16) => "u16".into(),
@@ -65,7 +77,7 @@ impl<'tcx> Body<'_, 'tcx> {
         }
     }
 
-    fn arguments(&self, args: ty::GenericArgsRef<'tcx>) -> String {
+    fn arguments(&self, args: Args<'tcx>) -> String {
         args.iter().filter_map(|a| {
             if let Some(t) = a.as_type() { return Some(self.key(t)); }
             a.as_const().map(|c| match c.try_to_target_usize(self.tcx) {
@@ -83,7 +95,13 @@ impl<'tcx> Body<'_, 'tcx> {
                 (id, self.types.node_args(expr.hir_id), segment.ident.span)
             }
             ExprKind::Call(func, _) => {
-                let ty::FnDef(id, args) = *self.types.expr_ty(func).kind() else { return };
+                #[cfg(december)]
+                let kind = self.types.expr_ty(func).kind();
+                #[cfg(not(december))]
+                let kind = *self.types.expr_ty(func).kind();
+                let ty::FnDef(id, args) = kind else { return };
+                #[cfg(modern)]
+                let Some(args) = args.no_bound_vars() else { return };
                 (id, args, func.span)
             }
             _ => return,
@@ -114,7 +132,7 @@ impl Callbacks for Observer {
         let methods: Vec<_> = std::env::var("P23_METHODS").unwrap().split(',').map(str::to_owned).collect();
         for owner in tcx.hir_body_owners() {
             let body = tcx.hir_body_owned_by(owner);
-            Body { tcx, types: tcx.typeck(owner), env: TypingEnv::post_analysis(tcx, owner),
+            Body { tcx, types: tcx.typeck(owner), env: TypingEnv::non_body_analysis(tcx, owner),
                    methods: &methods, out: &mut out }.visit_expr(body.value);
         }
         out.flush().unwrap();
@@ -126,5 +144,8 @@ fn main() {
     // Use directly with --sysroot, or as the innermost rustc wrapper.
     let mut args: Vec<_> = std::env::args().collect();
     if std::env::var_os("P23_WRAPPER").is_some() { args.remove(0); }
+    #[cfg(modern)]
+    rustc_driver::compiler_entrypoint(&args, &mut Observer);
+    #[cfg(not(modern))]
     rustc_driver::run_compiler(&args, &mut Observer);
 }
