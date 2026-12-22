@@ -1,8 +1,8 @@
-name: P23 focused
+name: P23 paired controls
 on:
   push:
     branches: [review/p23-identity]
-    paths: ['integrations/p23/focused.py', '.github/workflows/p23-focused.yml']
+    paths: ['integrations/p23/consumer.rs']
 permissions:
   contents: read
 jobs:
@@ -17,11 +17,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 integrations/p23/consumer.py ${{ matrix.pin }} --focused
+      - run: python3 integrations/p23/consumer.py ${{ matrix.pin }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: focused-${{ matrix.pin }}
+          name: paired-${{ matrix.pin }}
           path: |
             results/
             !results/**/observe
