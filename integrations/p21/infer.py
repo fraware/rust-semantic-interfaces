@@ -35,7 +35,9 @@ def infer(root, messages, old, new, method, policy):
             for child in msg["children"]:
                 if child["level"] == "help":
                     names = re.findall(r"\x60([\w:]+)\(\.\.\.\)\x60", child["message"])
-                    if any(n not in (path, method, path.split("::")[-2]+"::"+method) for n in names):
+                    if any(n != method and n != path and not (
+                            (n.endswith("::"+path) and path.count("::") == 1) or
+                            (path.endswith("::"+n) and n.count("::") == 1)) for n in names):
                         raise ValueError("conflicting help")
             spans.add((s["file_name"], s["byte_start"], s["byte_end"]))
     slot = one(spans)
