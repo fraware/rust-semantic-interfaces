@@ -1,0 +1,32 @@
+name: P20 fs2 benchmark exclusion
+on:
+  push:
+    branches: [review/p20-resolution]
+    paths:
+      - '.github/workflows/p20-recovery.yml'
+      - 'integrations/p20/recovery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1]
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_TERM_COLOR: never
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 integrations/p20/recovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery
+          path: results/
+          if-no-files-found: error
