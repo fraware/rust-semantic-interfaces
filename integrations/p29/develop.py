@@ -13,6 +13,8 @@ if __name__ == "__main__":
     case = json.loads(Path(__file__).with_name("development.json").read_text())[sys.argv[1]]
     with tempfile.TemporaryDirectory() as tmp:
         trial = Trial(Path(tmp), case["repo"], case["commit"], single=True)
+        trial.call("prepared", "git", "diff", "--binary", "--")
+        trial.call("sources", "git", "diff", "--exit-code", "--", ".", ":(exclude)Cargo.lock", check=True)
         inventory = list(discover(trial.base))
         entries = [e for e, _ in inventory]
         (OUT/"inventory.json").write_text(json.dumps(entries, indent=2))

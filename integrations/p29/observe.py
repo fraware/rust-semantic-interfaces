@@ -1,7 +1,6 @@
 """Isolated native probes on disposable Linux runners. No edits to tracked originals survive."""
 import gzip
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -10,6 +9,7 @@ import tempfile
 from derive import digest
 from generate import PARSER, walk
 from runner import OUT
+from refine import guided
 
 
 def classify(out, rc, key, size):
@@ -130,10 +130,22 @@ def execute(trial, inventory):
             if key in results or digest(program.encode()) != entry["program"]:
                 raise ValueError("ambiguous probe identity")
             r = observe(trial, entry, program, tools, wrapper, work)
+            if (r.get("plain") == r.get("traced") and
+                    r.get("plain", {}).get("status") == "missing coverage"):
+                alternate = guided((trial.base/entry["source"]).read_bytes(), entry["inputs"],
+                                   program, r["plain"]["trials"])
+                if alternate:
+                    # Use separate log names while isolating the guided test module.
+                    alt_key = key+"_guided"
+                    alternate = alternate.replace("mod "+key+" {", "mod "+alt_key+" {", 1)
+                    r["guided"] = observe(trial, dict(entry, key=alt_key), alternate, tools, wrapper, work)
+                    print("GUIDED", entry["harness"], r["guided"].get("plain"), flush=True)
             results[key] = r
             print("OBS", entry["harness"], r.get("plain"), r["trace"],
                   [x["function"] for x in r.get("functions", [])][:10], flush=True)
             (OUT/"observations.json").write_text(json.dumps(results, indent=2))
-    trial.call("clean", "git", "diff", "--exit-code", "--", check=True)
+    trial.call("clean", "git", "diff", "--binary", "--", check=True)
+    if (OUT/"clean.out").read_bytes() != (OUT/"prepared.out").read_bytes():
+        raise ValueError("source drift after preparation")
     if (trial.base/"Cargo.lock").read_bytes() != trial.lock:
         raise ValueError("dependency drift")

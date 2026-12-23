@@ -8,6 +8,7 @@ import subprocess
 from generate import attributes, walk
 from obligation import _parse, emit
 from derive import digest
+from refine import helpers
 
 
 def cargo_libraries(root):
@@ -102,6 +103,13 @@ def discover(root):
                     raise ValueError("assertion sites lost")
                 key = "p29_"+digest(f"{rel}:{name}".encode())[:16]
                 program = program.replace("mod p28_auto {", "mod "+key+" {", 1)
+                local = helpers(node)
+                if local:
+                    marker = "    fn run"
+                    if program.count(marker) != 1:
+                        raise ValueError("ambiguous helper insertion")
+                    program = program.replace(marker, "\n".join(local.values())+"\n"+marker, 1)
+                    entry["helpers"] = {k: digest(v.encode()) for k,v in local.items()}
                 entry.update(key=key, inputs=meta["inputs"], program=digest(program.encode()))
             except (ValueError, KeyError) as exc:
                 entry["unresolved"] = str(exc)
