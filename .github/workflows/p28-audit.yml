@@ -1,0 +1,24 @@
+name: P28 evidence and emission
+on:
+  push:
+    branches: [review/p28-obligations, review/project-reference]
+    paths: ['evidence/p28/**', 'integrations/p28/**', 'integrations/p26/generate.py', '.github/workflows/p28-audit.yml', 'docs/P28.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 integrations/p27/audit.py
+          python3 -O integrations/p28/audit.py
+          python3 -m unittest discover -s integrations/p28 -p test_audit.py -v
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          rustc -vV
+          PYTHONPATH=integrations/p26 python3 -m unittest discover -s integrations/p28 -p test_emit.py -v
