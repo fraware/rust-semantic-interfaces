@@ -18,6 +18,10 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.3](P29_3.md) compares constrained generation with the previous sampler
+and a targeted Rust input strategy on known proofs. A separate Mudcrab case
+exercises a conditional helper. No independent labor savings are established.
+
 [P29.2](P29_2.md) adds bounded typed inputs. Downstream gains were
 measured on arrays and mixed scalar draws. Named types and explicit
 vector bounds were tested on controls. Inspect missing assertion hits

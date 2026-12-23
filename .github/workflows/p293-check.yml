@@ -19,3 +19,4 @@ jobs:
           rustc -vV
           python3 -m unittest discover -s integrations/p293 -v
           python3 -O integrations/p292/recheck.py
+          python3 -O integrations/p293/audit.py

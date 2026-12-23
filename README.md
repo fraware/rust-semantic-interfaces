@@ -2,6 +2,13 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.3 | Input constraints and conditional draws
+
+[Comparison and limits](docs/P29_3.md) · [Paired records](evidence/p293/results.json)
+
+The experimental emitter uses supported source restrictions to sample inputs.
+Run `python3 integrations/p293/audit.py` to recheck the archived comparison.
+
 ## P29.2 | Structured input generation
 
 [Supported inputs and replay](docs/P29_2.md) · [Development results](evidence/p292/results.json)

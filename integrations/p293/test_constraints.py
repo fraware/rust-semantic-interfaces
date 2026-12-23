@@ -35,6 +35,21 @@ def run(raw, failure=False):
 
 
 class Constraints(unittest.TestCase):
+    def test_standalone_emitter(self):
+        from emit import emit
+        from derive import digest
+        raw = source("""
+            let bytes: [u8;2] = kani::any();
+            let n: usize = kani::any();
+            kani::assume(n <= bytes.len());
+            assert!(n <= 2);
+        """)
+        meta, test = emit(raw, "check")
+        self.assertEqual(meta["source_sha256"], digest(raw))
+        self.assertEqual(meta["generated"], digest(test.encode()))
+        self.assertEqual(meta["edits"], 1)
+        self.assertIn("if !(n <= bytes.len())",test)
+
     def test_collection(self):
         meta,_,hits = run(source("""
             let data = kani::vec::any_vec::<u8, 7>();
