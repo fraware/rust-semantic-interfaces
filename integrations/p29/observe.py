@@ -111,7 +111,7 @@ def observe(trial, entry, program, tools, wrapper, work):
         host.write_bytes(before)
 
 
-def execute(trial, inventory):
+def execute(trial, inventory, *, retry=True):
     sysroot = Path(trial.call("sysroot", "rustc", "--print", "sysroot", check=True).strip())
     target = re.search(r"^host: (\S+)", (OUT/"compiler.txt").read_text(), re.M)[1]
     tools = sysroot/"lib/rustlib"/target/"bin"
@@ -130,7 +130,7 @@ def execute(trial, inventory):
             if key in results or digest(program.encode()) != entry["program"]:
                 raise ValueError("ambiguous probe identity")
             r = observe(trial, entry, program, tools, wrapper, work)
-            if (r.get("plain") == r.get("traced") and
+            if (retry and r.get("plain") == r.get("traced") and
                     r.get("plain", {}).get("status") == "missing coverage"):
                 alternate = guided((trial.base/entry["source"]).read_bytes(), entry["inputs"],
                                    program, r["plain"]["trials"])

@@ -45,7 +45,7 @@ def sites(node):
     return found
 
 
-def discover(root):
+def discover(root, *, fallback=None):
     packages = cargo_libraries(root)
     files = subprocess.check_output(["git", "ls-files", "-z", "--", "*.rs"],
                                     cwd=root).decode().split("\0")
@@ -98,7 +98,14 @@ def discover(root):
                 entry["host"] = str(host.relative_to(root))
                 if any("stub" in a or "contract" in a or "panic" in a for a in attrs):
                     raise ValueError("nonordinary verification semantics")
-                meta, program = emit(raw, name)
+                try:
+                    meta, program = emit(raw, name)
+                except ValueError as exc:
+                    if fallback is None:
+                        raise
+                    entry["original_error"] = str(exc)
+                    meta, program = fallback(raw, name)
+                    entry["shapes"] = meta["shapes"]
                 if len(meta["assertions"]) != len(entry["sites"]):
                     raise ValueError("assertion sites lost")
                 key = "p29_"+digest(f"{rel}:{name}".encode())[:16]

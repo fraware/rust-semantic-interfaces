@@ -1,0 +1,33 @@
+name: P29.2 structured development
+on:
+  push:
+    branches: [review/p29-structured]
+    paths: ['integrations/p292/domains.py', 'integrations/p292/live.py', '.github/workflows/p292.yml']
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [logical, mudcrab, hiroz, hadris, felis]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          rustup toolchain install nightly-2026-08-21 --profile minimal -c llvm-tools-preview
+          export RUSTUP_TOOLCHAIN=nightly-2026-08-21
+          export CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback
+          rustc -vV >results/compiler.txt
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p26:integrations/p28:integrations/p29
+          python3 integrations/p292/live.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structured-${{ matrix.case }}
+          path: results/
