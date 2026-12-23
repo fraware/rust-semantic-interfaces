@@ -58,14 +58,16 @@ def run(root):
     call(root, "compiler", "rustc", "-vV")
     records = {}
     for label, files in versions.items():
-        data = files["scale.rs"].encode()
-        graph, tests = analyze(data)
-        binaries = {}
-        for key, node in tests.items():
-            tag = label+"-"+key
-            binary = trial(root, tag, single(data, tests, key), "--exact", "tests::"+key)
-            binaries[key] = dict(binary=binary, source=digest(node.text))
-        records[label] = dict(graph=graph, units=binaries)
+        for module in ("scale", "placement"):
+            data = files[module+".rs"].encode()
+            graph, tests = analyze(data)
+            binaries = {}
+            for key, node in tests.items():
+                tag = label+"-"+key
+                # Both standalone modules use the same fixed input filename.
+                binary = trial(root, tag, single(data, tests, key), "--exact", "tests::"+key)
+                binaries[key] = dict(binary=binary, source=digest(node.text))
+            records[label+"-"+module] = dict(graph=graph, units=binaries)
     for mode in MODES:
         data = edit(versions["after"]["scale.rs"], mode).encode() + PROBE
         graph, _ = analyze(data)
