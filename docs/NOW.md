@@ -18,6 +18,11 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.2](P29_2.md) adds bounded typed inputs. Downstream gains were
+measured on arrays and mixed scalar draws. Named types and explicit
+vector bounds were tested on controls. Inspect missing assertion hits
+before interpreting any successful test process.
+
 [P29.1](P29.md) recovered six known source bindings from five development
 checkouts. The offline audit compares ordinary and coverage-enabled runs and
 keeps unsupported harnesses separate. Observed workspace functions are

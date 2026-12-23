@@ -2,6 +2,13 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.2 | Structured input generation
+
+[Supported inputs and replay](docs/P29_2.md) · [Development results](evidence/p292/results.json)
+
+The experimental emitter constructs typed inputs for existing assertions.
+Run `python3 integrations/p292/recheck.py` for the offline audit.
+
 ## P29.1 | Automatic repository binding
 
 [Development results and limits](docs/P29.md) · [Evidence counts](evidence/p29/results.json)

@@ -1,0 +1,120 @@
+{
+  "boolean-felis": {
+    "new": 5,
+    "missing coverage": 3,
+    "sites": 20,
+    "hit": 17,
+    "mapped": 3,
+    "sampled": 2,
+    "prior": 8,
+    "unsupported": 21
+  },
+  "boolean-hadris": {
+    "new": 13,
+    "sampled": 12,
+    "sites": 53,
+    "hit": 52,
+    "mapped": 10,
+    "prior": 9,
+    "unsupported": 13,
+    "command failure": 1,
+    "unparsed": 1
+  },
+  "boolean-hiroz": {
+    "prior": 3
+  },
+  "boolean-logical": {
+    "prior": 3,
+    "unsupported": 2
+  },
+  "boolean-mudcrab": {
+    "new": 3,
+    "sampled": 3,
+    "sites": 4,
+    "hit": 4,
+    "mapped": 3,
+    "unsupported": 15,
+    "prior": 2
+  },
+  "final-felis": {
+    "new": 5,
+    "missing coverage": 3,
+    "sites": 20,
+    "hit": 17,
+    "mapped": 3,
+    "sampled": 2,
+    "prior": 8,
+    "unsupported": 21
+  },
+  "final-hadris": {
+    "new": 13,
+    "sampled": 12,
+    "sites": 53,
+    "hit": 52,
+    "mapped": 10,
+    "prior": 9,
+    "unsupported": 13,
+    "command failure": 1,
+    "unparsed": 1
+  },
+  "final-hiroz": {
+    "prior": 3
+  },
+  "final-logical": {
+    "prior": 3,
+    "unsupported": 2
+  },
+  "final-mudcrab": {
+    "new": 3,
+    "sampled": 3,
+    "sites": 4,
+    "hit": 4,
+    "mapped": 3,
+    "unsupported": 15,
+    "prior": 2
+  },
+  "first-felis": {
+    "new": 5,
+    "missing coverage": 3,
+    "sites": 20,
+    "hit": 17,
+    "mapped": 3,
+    "sampled": 2,
+    "prior": 8,
+    "unsupported": 21
+  },
+  "first-hadris": {
+    "new": 13,
+    "command failure": 2,
+    "sites": 53,
+    "hit": 45,
+    "mapped": 9,
+    "sampled": 11,
+    "prior": 9,
+    "unsupported": 13,
+    "unparsed": 1
+  },
+  "first-hiroz": {
+    "prior": 3
+  },
+  "first-logical": {
+    "prior": 3,
+    "unsupported": 2
+  },
+  "first-mudcrab": {
+    "new": 3,
+    "command failure": 1,
+    "sites": 4,
+    "hit": 3,
+    "mapped": 2,
+    "sampled": 2,
+    "unsupported": 15,
+    "prior": 2
+  },
+  "matched-control": [
+    176,
+    336,
+    139,
+    373
+  ]
+}

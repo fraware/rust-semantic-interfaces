@@ -20,3 +20,4 @@ jobs:
           python3 -m unittest discover -s integrations/p292 -v
           python3 -m unittest discover -s integrations/p29 -v
           python3 -O integrations/p29/checks/audit.py
+          python3 -O integrations/p292/recheck.py
