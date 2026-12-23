@@ -1,0 +1,21 @@
+name: P29.3 constraint checks
+on:
+  push:
+    branches: [review/p29-constraints, review/project-reference]
+    paths: ['integrations/p293/**', 'evidence/p293/**', 'docs/P29_3.md', '.github/workflows/p293-check.yml']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p26:integrations/p28:integrations/p29:integrations/p292
+          rustc -vV
+          python3 -m unittest discover -s integrations/p293 -v
+          python3 -O integrations/p292/recheck.py
