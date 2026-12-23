@@ -1,6 +1,6 @@
 # Rust semantic interfaces — current project state
 
-**22 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
+**23 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
 
 ## North Star
 
@@ -17,6 +17,12 @@ separate verifier checks the archived report, and native-tool pilots also
 independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
+
+[P28](P28.md) recovered the P27 witness from the old verification assertions.
+Two of four frozen external attempts produced runnable tests. Two remained
+unresolved. Later improvements need a fresh sample. Run
+`python3 integrations/p28/audit.py` to check the archived outcomes.
+The emitter is a research utility outside the installed kit.
 
 [P27](P27.md) found an accepted-prefix mismatch outside the repaired
 Logical-DB harness. Inspect the [candidate](../integrations/p27/strict-delete.patch)
@@ -155,7 +161,7 @@ a Clippy 1.89 to 1.90 diagnostic change. Use --require-lint for registry
 evidence. Retain native warnings-as-errors and minimum-version CI.
 [First-exposure evaluation](P12_TRIAL.md) is prepared. No participant
 data or end-to-end labor estimate exists. The P12 pilot measures diagnosis
-alone. The P25 decision governs further product work.
+alone. The [P28 decision](P28.md) retains the compiler freeze and prioritizes independently evaluated obligation generation.
 
 **Stop if the kit adds more maintenance burden than useful diagnostic value.**
 Only expand shared compiler APIs after demonstrating an otherwise unsolvable

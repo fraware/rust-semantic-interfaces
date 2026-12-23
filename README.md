@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P28 | Executable checks derived from verification assertions
+
+[Results and replay instructions](docs/P28.md) · [Archive inventory](evidence/p28/manifest.json)
+
+A generated test recovered the known Logical-DB mismatch. The frozen generator
+ran in two of four additional projects. Later diagnostics remain separate.
+Run `python3 integrations/p28/audit.py` for the offline check.
+
 ## P27 | A counterexample beyond a repaired Kani proof
 
 [Historical evidence and limits](docs/P27.md) · [Offline results](evidence/p27/results.json)
