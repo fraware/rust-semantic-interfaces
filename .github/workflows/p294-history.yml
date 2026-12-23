@@ -1,0 +1,31 @@
+name: P29.4 historical replay
+on:
+  push:
+    branches: [review/p29-dependencies]
+    paths: ['integrations/p294/history.py','.github/workflows/p294-history.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [native, kani]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          if [ "${{ matrix.task }}" = kani ]; then
+            cargo install --locked kani-verifier --version "=0.68.0"
+            kani setup
+          fi
+          python3 integrations/p294/history.py ${{ matrix.task }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ matrix.task }}
+          path: results/
