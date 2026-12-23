@@ -8,11 +8,30 @@ from obligation import _parse
 
 def restrictions(node):
     """Record assumptions and branch predicates separately. Guards are not global facts."""
-    facts = {"assumptions": [], "guards": [], "bytes": []}
-    for item in walk(node.child_by_field_name("body")):
+    facts = {"assumptions": [], "guards": [], "bytes": [], "local": [], "digit_loops": []}
+    body = node.child_by_field_name("body")
+    for item in walk(body):
         if item.type == "call_expression" and item.child_by_field_name("function").text == b"kani::assume":
             args = item.child_by_field_name("arguments")
-            facts["assumptions"].append(args.text[1:-1].decode())
+            expr = args.text[1:-1].decode()
+            if item.parent.type == "expression_statement" and item.parent.parent == body:
+                facts["assumptions"].append(expr)
+            else:
+                facts["local"].append(expr)
+        if item.type == "while_expression":
+            # Restrict the hint to a whole-array loop with literal zero start,
+            # unit stride, a single membership test and no early exit.
+            stmt = item.parent if item.parent.type == "expression_statement" else item
+            previous = stmt.prev_named_sibling
+            if stmt.parent == body and previous and previous.type == "let_declaration":
+                init = re.fullmatch(rb"let\s+mut\s+(\w+)\s*=\s*0;", previous.text)
+                if init:
+                    i = re.escape(init[1].decode())
+                    loop = re.fullmatch(r"while"+i+r"<(\w+)\{kani::assume\((\w+)\["+i+
+                                        r"\]\.is_ascii_digit\(\)\);"+i+r"\+=1;\}",
+                                        re.sub(r"\s+", "", item.text.decode()))
+                    if loop:
+                        facts["digit_loops"].append([loop[2],loop[1]])
         if item.type in ("if_expression", "while_expression", "let_declaration"):
             field = "value" if item.type == "let_declaration" else "condition"
             expr = item.child_by_field_name(field)
@@ -43,14 +62,33 @@ def relations(facts):
     return result
 
 
-def refine(name, ty, original, facts, available):
+def readable(name, ty, plan):
+    """Only take extra length observations on syntactic arrays and Vec fields."""
+    compact = re.sub(r"\s+", "", ty)
+    def paths(path, kind):
+        if kind == "usize":
+            return {path}
+        if kind.startswith(("[", "Vec<")):
+            return {path+".len()"}
+        return set()
+    result = paths(name, compact)
+    items = plan.types.get(compact, [])
+    if len(items) == 1 and items[0].type == "struct_item":
+        fields = items[0].child_by_field_name("body")
+        for field in fields.named_children if fields else []:
+            if field.type == "field_declaration":
+                path = name+"."+field.child_by_field_name("name").text.decode()
+                result.update(paths(path, field.child_by_field_name("type").text.decode()))
+    return result
+
+
+def refine(name, ty, original, facts, available, current):
     """Construct left-to-right. Impossible ranges fall back to the original input."""
     compact = re.sub(r"\s+", "", ty)
     arr = re.fullmatch(r"\[u8;(\w+)\]", compact)
     if arr:
         width = arr[1]
-        digit = any(re.fullmatch(re.escape(name)+r"\[\w+\]\.is_ascii_digit\(\)",
-                                 re.sub(r"\s+", "", s)) for s in facts["assumptions"])
+        digit = [name, width] in facts["digit_loops"]
         if digit:
             return ("::core::array::from_fn(|i| b'0' + "
                     "p29_pick(p29_seed, 1, i, 10) as u8)")
@@ -63,15 +101,19 @@ def refine(name, ty, original, facts, available):
     updates = {}
     for lhs, op, rhs in relations(facts):
         for target, cmp, other in [(lhs,op,rhs), (rhs,{"<":">",">":"<","<=":">=",">=":"<=","==":"=="}[op],lhs)]:
+            if target not in current or target.endswith(".len()"):
+                continue
             if target == name and compact == "usize":
                 dest = "p293_value"
             elif re.fullmatch(re.escape(name)+r"\.\w+", target):
                 dest = "p293_value"+target[len(name):]
             else:
                 continue
-            if other.startswith(name+".") and other.endswith(".len()"):
+            if other in current and other.endswith(".len()"):
                 value = "p293_value"+other[len(name):]
-            elif other.isdecimal() or other.split(".")[0] in available:
+            elif other.isdecimal():
+                value = other+"usize"
+            elif other in available:
                 value = other
             else:
                 continue
@@ -116,14 +158,16 @@ def generate(raw, name, external=None):
     run, = functions(code)["run"]
     draws = [n for n in walk(run) if n.type == "let_declaration" and
              n.child_by_field_name("pattern").text == b"p29_value"]
-    available = set(Plan(tree.root_node, body).constants)
+    plan = Plan(tree.root_node, body)
+    available = set(plan.constants)
     edits = []
     for index,(var,ty,draw) in enumerate(zip(names,meta["inputs"],draws,strict=True)):
         rhs = draw.child_by_field_name("value")
         original = rhs.text.decode()
+        current = readable(var, ty, plan)
         replacement = (external(name, index, ty) if external else
-                       refine(var, ty, original, facts, available))
-        available.add(var)
+                       refine(var, ty, original, facts, available, current))
+        available.update(current)
         if replacement != original:
             edits.append((rhs.start_byte,rhs.end_byte,replacement.encode()))
     for start,end,value in reversed(edits):

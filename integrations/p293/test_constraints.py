@@ -113,9 +113,34 @@ class Constraints(unittest.TestCase):
             with self.assertRaises(ValueError):
                 recover(raw, "check")
 
+    def test_conditional_restriction_stays_local(self):
+        meta,_,hits = run(source("""
+            let values: [u8;2] = kani::any();
+            let n: usize = kani::any();
+            if values[0] == 0 { kani::assume(n < 2); }
+            if n > 2 { assert_ne!(values[0],0); }
+        """))
+        self.assertEqual(meta["facts"]["local"], ["n < 2"])
+        self.assertEqual(meta["edits"], 0)
+        self.assertGreater(hits[0],0)
+
+    def test_partial_loop(self):
+        meta,_,hits = run(source("""
+            let b: [u8;4] = kani::any();
+            let mut j = 0;
+            while j < 2 { kani::assume(b[j].is_ascii_digit()); j += 1; }
+            assert!(true);
+        """))
+        self.assertEqual(meta["edits"],0)
+        self.assertEqual(hits,[0])
+
     def test_preserve_failure(self):
         run(source("""
             let b: [u8;4] = kani::any();
-            kani::assume(b[0].is_ascii_digit());
+            let mut j = 0;
+            while j < 4 {
+                kani::assume(b[j].is_ascii_digit());
+                j += 1;
+            }
             assert!(!b[0].is_ascii_digit());
         """),failure=True)
