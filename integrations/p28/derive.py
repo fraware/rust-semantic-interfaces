@@ -4,6 +4,7 @@ import re
 from generate import functions, attributes, walk
 
 DRAW = re.compile(rb"let\s+(?:mut\s+)?(\w+)\s*:\s*(.*?)\s*=\s*kani::any\(\)\s*;", re.S)
+TURBO = re.compile(rb"let\s+(?:mut\s+)?(\w+)\s*=\s*kani::any::<([^>]+)>\(\)\s*;")
 ASSERT = {b"assert", b"assert_eq", b"assert_ne"}
 
 
@@ -28,7 +29,7 @@ def derive(data, name):
     root = node.child_by_field_name("body")
     changes,draws,assertions = [],[],[]
     for child in walk(root):
-        if child.type=="let_declaration" and (m:=DRAW.fullmatch(child.text)):
+        if child.type=="let_declaration" and (m:=DRAW.fullmatch(child.text) or TURBO.fullmatch(child.text)):
             if child.parent!=root:
                 raise ValueError("conditional draw")
             kind = re.sub(r"\s+","",m[2].decode())
@@ -62,7 +63,8 @@ def derive(data, name):
         n = int(array[1])
         lengths = sorted(set([n]+list(range(1, min(n+8,64)+1))))
         calls = "\n".join(f"visit!({size});" for size in lengths)
-        body = re.sub(rb"\[\s*u8\s*;\s*"+array[1].encode()+rb"\s*\]",b"[u8;P28_N]",body,count=1)
+        if b"any::<" not in root.text or re.search(rb":\s*\[\s*u8\s*;",root.text):
+            body = re.sub(rb"\[\s*u8\s*;\s*"+array[1].encode()+rb"\s*\]",b"[u8;P28_N]",body,count=1)
         signature = "<const P28_N:usize>"
         args = "p28_arg0:[u8;P28_N]"
         exercise = f"if extended {{ {calls} }} else {{ visit!({n}); }}"
