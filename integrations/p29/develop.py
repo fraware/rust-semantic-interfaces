@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from bind import discover
+from observe import execute
 from runner import Trial, OUT
 
 if __name__ == "__main__":
@@ -20,3 +21,4 @@ if __name__ == "__main__":
             if test:
                 print("READY", entry["package"], entry["harness"])
         print("unresolved", collections.Counter(e["unresolved"] for e in entries if "unresolved" in e).most_common(10))
+        execute(trial, inventory)
