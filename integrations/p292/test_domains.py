@@ -95,6 +95,14 @@ class Domains(unittest.TestCase):
         """))
         self.assertRegex(out, r"hits \[[1-9]\d*(, [1-9]\d*){3}\]")
 
+    def test_explicit_vector(self):
+        src = Path(__file__).with_name("control.rs").read_text()
+        meta, out, _ = challenge(src)
+        self.assertEqual(meta["explicit_vec_bounds"], {"1": 3})
+        self.assertRegex(out, r"hits \[[1-9]\d*(, [1-9]\d*){3}\]")
+        with self.assertRaises(ValueError):
+            emit_structured(src.replace("u8, 3>", "u8, 9>").encode(), "property")
+
     def test_negative_control(self):
         _, out, err = challenge(proof("""
             let items = kani::any::<Vec<Option<u8>>>();

@@ -11,6 +11,7 @@ from obligation import _parse, _project
 
 TRIALS = 512
 MAX_LEN = 8
+BOUNDED = re.compile(rb"let\s+(?:mut\s+)?\w+\s*=\s*kani::vec::any_vec::<(.+),\s*(\d+)>\(\)\s*;", re.S)
 TURBO = re.compile(rb"let\s+(?:mut\s+)?\w+\s*=\s*kani::any::<(.+)>\(\)\s*;", re.S)
 
 
@@ -35,7 +36,7 @@ class Plan:
         self.axes += 1
         return f"p29_pick(p29_seed, {self.axes}, {offset}, {n})"
 
-    def value(self, ty, depth=0, offset="0usize", weight=1):
+    def value(self, ty, depth=0, offset="0usize", weight=1, bound=MAX_LEN):
         self.cost += weight
         if depth > 6 or self.cost > 2048:
             raise ValueError("recursive or oversized domain")
@@ -75,12 +76,12 @@ class Plan:
                 elem = arr[1]
             else:
                 self.kind.add("vector")
-                n, elem = MAX_LEN, vec[1]
+                n, elem = bound, vec[1]
             index = f"p29_i{depth}"
             inner = self.value(elem, depth+1, f"({offset} * {n} + {index})", weight*max(n,1))
             if arr:
                 return f"::core::array::from_fn::<_, {n}, _>(|{index}| {inner})"
-            length = self.pick(MAX_LEN+1, offset)
+            length = self.pick(bound+1, offset)
             return f"(0usize..{length}).map(|{index}| {inner}).collect::<::std::vec::Vec<_>>()"
 
         defs = self.types.get(ty, [])
@@ -88,7 +89,9 @@ class Plan:
             raise ValueError("unsupported or ambiguous type "+ty)
         item = defs[0]
         if (item.child_by_field_name("type_parameters") or
-                any(a.startswith(("#[cfg", "#[non_exhaustive")) for a in attributes(item))):
+                any(a.startswith(("#[cfg", "#[non_exhaustive")) and
+                    re.sub(r"\s+", "", a) != "#[cfg_attr(kani,derive(kani::Arbitrary))]"
+                    for a in attributes(item))):
             raise ValueError("conditional or generic type")
 
         def construct(prefix, fields):
@@ -150,23 +153,32 @@ def emit_structured(raw, name):
     if b"p29_" in projected or b"@exercise" in projected:
         raise ValueError("reserved name")
     plan = Plan(tree.root_node, body)
-    edits, types = [], []
+    edits, types, bounds = [], [], {}
     for item in walk(body):
         if item.type != "let_declaration":
             continue
         direct = DRAW.fullmatch(item.text)
         turbo = TURBO.fullmatch(item.text)
-        if not direct and not turbo:
+        bounded = BOUNDED.fullmatch(item.text)
+        if not direct and not turbo and not bounded:
             continue
         if item.parent != body or len(types) >= 8 or any(a.startswith("#[") for a in attributes(item)):
             raise ValueError("conditional or excessive draws")
-        ty = direct[2] if direct else turbo[1]
+        bound = MAX_LEN
+        if bounded:
+            ty = b"Vec<"+bounded[1]+b">"
+            bound = int(bounded[2])
+            if bound > MAX_LEN:
+                raise ValueError("explicit vector bound exceeds sampling limit")
+            bounds[str(len(types))] = bound
+        else:
+            ty = direct[2] if direct else turbo[1]
         value = item.child_by_field_name("value")
         if not value or (direct and value.text != b"kani::any()"):
             raise ValueError("noncanonical initializer")
         types.append(ty.decode())
         # Preserve the type annotation even for turbofish draws.
-        expr = "{ let p29_value: "+types[-1]+" = "+plan.value(types[-1])+"; p29_value }"
+        expr = "{ let p29_value: "+types[-1]+" = "+plan.value(types[-1], bound=bound)+"; p29_value }"
         edits.append((value.start_byte, value.end_byte, expr.encode()))
     if not plan.kind.intersection({"array", "vector", "struct", "enum", "option"}):
         raise ValueError("no structured draw")
@@ -182,5 +194,5 @@ def emit_structured(raw, name):
         raise ValueError("unexpected template")
     test = test.replace(marker, f"for p28_arg0 in 0u16..{TRIALS}")
     test = test.replace("mod p28_auto {", "mod p28_auto {\n    extern crate std;\n    use self::std::println;"+PICK)
-    meta.update(inputs=types, shapes=sorted(plan.kind), trials=TRIALS, generated=digest(test.encode()))
+    meta.update(inputs=types, explicit_vec_bounds=bounds, shapes=sorted(plan.kind), trials=TRIALS, generated=digest(test.encode()))
     return meta, test
