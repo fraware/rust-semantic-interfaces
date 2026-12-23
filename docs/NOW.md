@@ -18,6 +18,10 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.4](P29_4.md) links individual assertions to production changes.
+The historical replay supports diagnostic prioritization. Keep full reruns.
+All three matching binaries came from an unchanged module.
+
 [P29.3](P29_3.md) compares constrained generation with the previous sampler
 and a targeted Rust input strategy on known proofs. A separate Mudcrab case
 exercises a conditional helper. No independent labor savings are established.

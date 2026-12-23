@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.4 | Assertion dependencies
+
+[Historical replay and limitations](docs/P29_4.md) · [Site results](evidence/p294/results.json)
+
+The experimental graph localized the changed assertion in Mudcrab #806.
+The conservative screen added no reuse over unchanged files.
+Run `python3 -O integrations/p294/audit.py` to recheck the archived results.
+
 ## P29.3 | Input constraints and conditional draws
 
 [Comparison and limits](docs/P29_3.md) · [Paired records](evidence/p293/results.json)
