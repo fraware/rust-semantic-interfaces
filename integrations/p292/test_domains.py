@@ -76,6 +76,15 @@ class Domains(unittest.TestCase):
         hits = int(re.search(r"hits \[(\d+)\]",out)[1])
         self.assertTrue(0 < hits < TRIALS)
 
+    def test_boolean_with_array(self):
+        _, out, _ = challenge(proof("""
+            let x: [u8; 3] = kani::any();
+            let flag: bool = kani::any();
+            if flag { assert_eq!(x.len(), 3); }
+            else { assert_eq!(x.len(), 3); }
+        """))
+        self.assertRegex(out, r"hits \[[1-9]\d*, [1-9]\d*\]")
+
     def test_float_bits(self):
         _, out, _ = challenge(proof("""
             let x: [f32; 3] = kani::any();

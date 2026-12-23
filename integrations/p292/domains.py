@@ -48,7 +48,9 @@ class Plan:
             vals = ["0.0", "-0.0", "1.0", "-1.0", "0.5", "2.0"] + [
                 ty+"::"+c for c in ("MIN", "MAX", "MIN_POSITIVE", "NAN", "INFINITY", "NEG_INFINITY")
             ] + [ty+"::from_bits(1)"]
-        elif ty == "bool" or re.fullmatch(r"[iu](8|16|32|64|128|size)", ty):
+        elif ty == "bool":
+            vals = samples(ty)
+        elif re.fullmatch(r"[iu](8|16|32|64|128|size)", ty):
             vals = list(dict.fromkeys(samples(ty)+["4","5","6","9","10","11","12","13","14","17","43","65"]))
         else:
             vals = None
@@ -125,7 +127,7 @@ class Plan:
         return "match "+selector+" { "+", ".join(arms)+" }"
 
 
-# First sweep each marginal range. Later seeds vary the axes independently.
+# First sweep each marginal range. Later seeds mix the axis and element indices.
 # Explicit wrapping arithmetic keeps the schedule identical in debug and release.
 PICK = """
     fn p29_pick(seed: u16, axis: u64, index: usize, n: usize) -> usize {
