@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.1 | Automatic repository binding
+
+[Development results and limits](docs/P29.md) · [Evidence counts](evidence/p29/results.json)
+
+The scanner identifies candidate tests from Cargo repositories. Native runs
+and LLVM coverage distinguish workspace execution from assertion reachability.
+Run `python3 integrations/p29/checks/audit.py` for the offline audit.
+
 ## P28 | Executable checks derived from verification assertions
 
 [Results and replay instructions](docs/P28.md) · [Archive inventory](evidence/p28/manifest.json)

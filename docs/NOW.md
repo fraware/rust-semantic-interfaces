@@ -18,6 +18,12 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.1](P29.md) recovered six known source bindings from five development
+checkouts. The offline audit compares ordinary and coverage-enabled runs and
+keeps unsupported harnesses separate. Observed workspace functions are
+candidates for further investigation. Per-assertion causality, savings over
+native workflows and generalization to unseen projects remain open.
+
 [P28](P28.md) recovered the P27 witness from the old verification assertions.
 Two of four frozen external attempts produced runnable tests. Two remained
 unresolved. Later improvements need a fresh sample. Run

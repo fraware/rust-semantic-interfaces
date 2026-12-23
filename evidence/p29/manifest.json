@@ -1,0 +1,62 @@
+{
+  "first-hiroz": {
+    "run": 51436319035,
+    "commit": "28d7371e4858a5c067653b44611ced7f4bbd1128",
+    "artifact": 17707495854,
+    "sha256": "b87d5dfcb821cb19d37ba6c77216eb4d7b6a4af8dab7211287e861c717328d44"
+  },
+  "first-felis": {
+    "run": 51436319035,
+    "commit": "28d7371e4858a5c067653b44611ced7f4bbd1128",
+    "artifact": 17706272851,
+    "sha256": "83a9db0af6cbac73e7c698eb89685fd7057a19c96fabe65cbc85b954d3b4208a"
+  },
+  "first-hadris": {
+    "run": 51436319035,
+    "commit": "28d7371e4858a5c067653b44611ced7f4bbd1128",
+    "artifact": 17706026993,
+    "sha256": "91e1aa4bbb50863ac89f98ede1a6beb781529ba45c158f15929687f702471162"
+  },
+  "first-logical": {
+    "run": 51436319035,
+    "commit": "28d7371e4858a5c067653b44611ced7f4bbd1128",
+    "artifact": 17705153298,
+    "sha256": "c41dac72f6369e65cd09b7aba1ce0d6b87e21a3f5b4a944dabdbc885ad210af2"
+  },
+  "first-mudcrab": {
+    "run": 51436319035,
+    "commit": "28d7371e4858a5c067653b44611ced7f4bbd1128",
+    "artifact": 17705103082,
+    "sha256": "a56f23446ef6fdd3c1a0dcfc236a73c8898ee792fa32bb87d9e0ec8901913c24"
+  },
+  "revised-hiroz": {
+    "run": 51437499145,
+    "commit": "e0c13bd111fc56449da6c6d153ce314f88b46843",
+    "artifact": 17707920705,
+    "sha256": "817f20f5e5a6714af03f4fb4513ed4c70170afdea488aa176665bacadf31a437"
+  },
+  "revised-mudcrab": {
+    "run": 51437499145,
+    "commit": "e0c13bd111fc56449da6c6d153ce314f88b46843",
+    "artifact": 17707387123,
+    "sha256": "3d7af6cdf210c558d4dc3e6a2970697975b908475960fa2d517808ae0e1f0ec2"
+  },
+  "revised-logical": {
+    "run": 51437499145,
+    "commit": "e0c13bd111fc56449da6c6d153ce314f88b46843",
+    "artifact": 17707147801,
+    "sha256": "979cb91c1ec49e8af2492319ba28b544407020369b5c71588949ee73c3474a86"
+  },
+  "revised-felis": {
+    "run": 51437499145,
+    "commit": "e0c13bd111fc56449da6c6d153ce314f88b46843",
+    "artifact": 17707118969,
+    "sha256": "4aec1aa8fbf044b2a3d1ce7399fb177de5b7c0b15978a40ef4c86651233a4d88"
+  },
+  "revised-hadris": {
+    "run": 51437499145,
+    "commit": "e0c13bd111fc56449da6c6d153ce314f88b46843",
+    "artifact": 17706392966,
+    "sha256": "95679e3071e45f36d3382f6b473480d013c9832f9683dc3635361937e65e31b5"
+  }
+}
