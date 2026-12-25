@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [calendar]
+        task: [joined]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,7 +22,7 @@ jobs:
           cargo install --locked kani-verifier --version "=0.68.0"
           kani setup
           python3 -m pip install -r integrations/p21/requirements.txt
-          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p297/run.py calendar nyx-space/hifitime 2fdc2c949726fef5b0f228a7d320c0de903bed4b
+          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p297/run.py joined nyx-space/hifitime 2fdc2c949726fef5b0f228a7d320c0de903bed4b
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -44,6 +44,7 @@ def emit(case,index):
     for arm,rows in case["rows"].items():
         items = ",".join("("+arguments(case,r)+",)" for r in rows)
         code.append(f'for (i,&({pattern})) in [{items}].iter().enumerate() {{')
+        code.append(f'std::eprintln!("P297_BEGIN {index} {arm} {{}}",i);')
         code.append(f'let ok = std::panic::catch_unwind(|| {{ let _ = {case["name"]}({pattern}); }}).is_ok();')
         code.append(f'std::println!("\\nP297 {index} {arm} {{}} {{}}",i,ok); }}')
     return "\n"+"\n".join(code)+"\n}\n"

@@ -168,6 +168,14 @@ def guards(fn):
         name,op,num = match.groups()
         k = int(num)
         if op=="==":
+            # Equalities that immediately reject a tuple are poor joint seeds.
+            ancestor = node.parent
+            while ancestor and ancestor.type not in ("if_expression","function_item"):
+                ancestor = ancestor.parent
+            if (ancestor and ancestor.type=="if_expression" and
+                    re.match(rb"\{\s*return\s+(?:false|None|Err\b)",
+                             ancestor.child_by_field_name("consequence").text)):
+                continue
             result[name].insert(0,k)
         elif op in (">","<",">=","<="):
             result[name].append(k)

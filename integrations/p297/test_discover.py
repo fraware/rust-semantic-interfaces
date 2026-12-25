@@ -74,3 +74,11 @@ class Tests(unittest.TestCase):
 
     def test_literal_width_and_arity(self):
         self.assertEqual(seeds(["assert!(a(256))","assert!(a(1,2))"],"a",["u8"]),[])
+
+    def test_skip_rejected_equality(self):
+        item = self.examine("""pub fn f(x:i8,y:i8,z:i8) -> Option<i8> {
+            if x == 4 && y == 7 { return Some(z+1); }
+            if x == 0 || y == 0 { return None; }
+            None
+        }""")["candidates"][0]
+        self.assertEqual(item["operations"][0]["guards"],{"x":[4],"y":[7]})
