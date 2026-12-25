@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.5 | Path-sensitive verification
+
+[Historical repairs and timings](docs/P29_5.md) · [Audited results](evidence/p295/results.json)
+
+The experimental probe distinguishes excluded paths from unchanged results.
+Keep full verification enabled. Run `python3 -O integrations/p295/audit.py`
+to recheck the archived comparison.
+
 ## P29.4 | Assertion dependencies
 
 [Historical replay and limitations](docs/P29_4.md) · [Site results](evidence/p294/results.json)

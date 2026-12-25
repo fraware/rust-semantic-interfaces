@@ -1,0 +1,22 @@
+name: P29.5 path checks
+on:
+  push:
+    branches: [review/p29-paths, review/project-reference]
+    paths: ['integrations/p295/**', 'evidence/p295/**', 'docs/P29_5.md', '.github/workflows/p295-check.yml']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p26:integrations/p28:integrations/p29:integrations/p292
+          rustc -vV
+          python3 -m unittest discover -s integrations/p295 -v
+          python3 -O integrations/p294/audit.py
+          python3 -O integrations/p295/audit.py

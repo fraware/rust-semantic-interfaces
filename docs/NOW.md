@@ -1,6 +1,6 @@
 # Rust semantic interfaces — current project state
 
-**23 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
+**25 December 2026 | Private research reference | Current product: Compatibility Kit v0.1**
 
 ## North Star
 
@@ -17,6 +17,11 @@ separate verifier checks the archived report, and native-tool pilots also
 independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
+
+[P29.5](P29_5.md) evaluated two historical production repairs and a
+controlled Kani workload. Selective scheduling reduced proof time in one
+reviewed single-call case. Native tests found that fault faster. No automatic
+proof reuse or compiler change is approved.
 
 [P29.4](P29_4.md) links individual assertions to production changes.
 The historical replay supports diagnostic prioritization. Keep full reruns.
