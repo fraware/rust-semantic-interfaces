@@ -117,6 +117,84 @@ def seeds(assertions,name,types):
     return result[:4]
 
 
+def restrictions(body):
+    """Syntactic evidence only. Preserve literal arguments and preceding
+    top-level integer restrictions on simple variables passed directly.
+    """
+    guards, evidence = defaultdict(list), []
+    for stmt in body.named_children:
+        text = string(stmt)
+        match = re.fullmatch(r"kani::assume\(\s*(\w+)\s*(==|!=|>=|<=|>|<)\s*(-?\d+)\s*\);",text)
+        if match:
+            name,op,number = match.groups()
+            guards[name].append([op,int(number)])
+            continue
+        for call in re.finditer(r"\b(\w+)\s*\(([-\w,\s]+)\)",text):
+            for i,arg in enumerate(call[2].strip().rstrip(",").split(",")):
+                arg = arg.strip()
+                limits = [["==",int(arg)]] if re.fullmatch(r"-?\d+",arg) else guards.get(arg,[])
+                if limits:
+                    evidence.append(dict(call=call[1],index=i,limits=limits.copy(),
+                                         line=stmt.start_point.row+1))
+        if re.search(r"\w+\s*=(?!=)",text):
+            for key in re.findall(r"(\w+)\s*=(?!=)",text):
+                guards.pop(key,None)
+    return evidence
+
+
+def neighbors(facts,types):
+    """Challenge the opposite side of a recorded restriction, within the argument type."""
+    for e in facts:
+        i = e["index"]
+        if i>=len(types):
+            continue
+        lo,hi = bounds(types[i])
+        for op,k in e["limits"]:
+            for v in (k,k-1,k+1):
+                inside = {"==":v==k,"!=":v!=k,">":v>k,">=":v>=k,"<":v<k,"<=":v<=k}
+                if lo<=v<=hi and not inside[op]:
+                    yield i,v
+def guards(fn):
+    """Literal comparison hints, scoped to simple formal parameters."""
+    result = defaultdict(list)
+    params = {string(a.child_by_field_name("pattern")) for a in
+              fn.child_by_field_name("parameters").named_children if a.type=="parameter"}
+    for node in walk(fn.child_by_field_name("body")):
+        if node.type!="binary_expression":
+            continue
+        match = re.fullmatch(r"(\w+)\s*(==|>=|<=|>|<|!=)\s*(-?\d+)",string(node))
+        if not match or match[1] not in params:
+            continue
+        name,op,num = match.groups()
+        k = int(num)
+        if op=="==":
+            result[name].insert(0,k)
+        elif op in (">","<",">=","<="):
+            result[name].append(k)
+    return dict(result)
+
+
+def combined(case):
+    """Join likely guard values, then vary one field to each representation edge.
+    Names shared across callees are heuristic hints, never a proof of binding.
+    """
+    limits = list(map(bounds,case["types"]))
+    for site in case["operations"]:
+        fields = {}
+        for i,name in enumerate(case["parameters"]):
+            lo,hi = limits[i]
+            values = list(dict.fromkeys(v for v in site["guards"].get(name,[]) if lo<=v<=hi))
+            if values:
+                fields[i] = values
+        if len(fields)<2:
+            continue
+        for offset in range(max(map(len,fields.values()))):
+            base = [1]*len(limits)
+            for i,values in fields.items():
+                base[i] = values[offset%len(values)]
+            for i,(lo,hi) in enumerate(limits):
+                for v in (hi,lo):
+                    yield base[:i]+[v]+base[i+1:]
 def discover(root, previous):
     edges, info = defaultdict(set),defaultdict(list)
     candidates, proofs, assertions, skipped = [],{},[],[]
@@ -140,7 +218,7 @@ def discover(root, previous):
             calls = set(CALL.findall(string(body)))
             if any(a.startswith("#[kani::proof") for a in attrs):
                 proofs[f"{path}:{key}:{n.start_point.row+1}"] = dict(
-                    calls=sorted(calls),assumptions=re.findall(r"kani::assume\(([^;]+)\);",string(body)))
+                    calls=sorted(calls),restrictions=restrictions(body),assumptions=re.findall(r"kani::assume\(([^;]+)\);",string(body)))
                 continue
             if "#[test]" in attrs:
                 continue
@@ -150,10 +228,12 @@ def discover(root, previous):
                     if c.type in ("binary_expression","compound_assignment_expr","call_expression")
                     and RISK.search(string(c))]
             info[key].append(dict(file=path,line=n.start_point.row+1,changed=changed,
-                                  arithmetic=sorted(set(risk)),propagation=fields(body)))
+                                  arithmetic=sorted(set(risk)),propagation=fields(body),guards=guards(n)))
             sig = signature(n)
             if sig:
                 candidates.append(dict(path=path,name=sig[0],types=sig[1],key=key,
+                                       parameters=[string(a.child_by_field_name("pattern")) for a in
+                                                   n.child_by_field_name("parameters").named_children],
                                        line=n.start_point.row+1,file_sha=sha(data)))
     covered = {h:reach(p["calls"],edges) for h,p in proofs.items()}
     ranked = []
@@ -161,11 +241,15 @@ def discover(root, previous):
         paths = reach([c["key"]],edges)
         ops = [dict(chain=chain,**site) for k,chain in paths.items() if len(chain)<=4
                for site in info[k] if site["arithmetic"] or site["changed"]]
+        ops.sort(key=lambda o:(not o["changed"],not bool(o["propagation"]),
+                               -len(set(c["parameters"]) & o["guards"].keys()),len(o["chain"])))
         matches = [h for h,r in covered.items() if c["key"] in r]
         literals = seeds(assertions,c["key"],c["types"])
         score = (10*any(o["changed"] for o in ops)+6*any(o["propagation"] for o in ops)
                  +3*bool(ops)+2*bool(literals)+int(not matches))
-        c.update(score=score,proofs=matches,seeds=literals,operations=ops[:24])
+        domains = [dict(harness=h,**e) for h in matches for e in proofs[h]["restrictions"]
+                   if e["call"]==c["key"]]
+        c.update(score=score,proofs=matches,seeds=literals,operations=ops[:24],restrictions=domains)
         ranked.append(c)
     ranked.sort(key=lambda c:(-c["score"],c["path"],c["line"]))
     return dict(candidates=ranked,proofs=proofs,skipped=skipped,assertions=len(assertions))
@@ -184,6 +268,12 @@ def inputs(case,source,draws):
             add(vals)
         constants = []
         if kit:
+            for i,v in neighbors(case["restrictions"],case["types"]):
+                add([1]*i+[v]+[1]*(n-i-1))
+            for row in combined(case):
+                add(row)
+                if len(result)>=20:
+                    break
             for site in case["operations"]:
                 lines = source[site["file"]]
                 for line in site["arithmetic"]:
