@@ -1,0 +1,31 @@
+name: P29.7 reveal
+on:
+  push:
+    branches: [review/p29-obligations]
+    paths: ['.github/workflows/p297-reveal.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"task":"chrono","repo":"chronotope/chrono","revision":"6adaa5240c26fecb7bd9077334a91f8f67f4f3fe"},{"task":"jiff","repo":"BurntSushi/jiff","revision":"afc23a269faadff5fb19bd91f42977db489fb73e"}]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          python3 -m pip install -r integrations/p21/requirements.txt
+          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p297/reveal.py ${{ matrix.task }} ${{ matrix.repo }} ${{ matrix.revision }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-${{ matrix.task }}
+          path: |
+            results/
+            !results/*.rs
+            !results/diff.out
