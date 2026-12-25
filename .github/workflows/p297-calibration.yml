@@ -1,7 +1,7 @@
 name: P29.7 calibration
 on:
   push:
-    branches: [review/p29-revalidation]
+    branches: [review/p29-obligations]
     paths: ['integrations/p297/run.py','.github/workflows/p297-calibration.yml']
 permissions:
   contents: read
