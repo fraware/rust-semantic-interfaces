@@ -88,3 +88,11 @@ class Prior(unittest.TestCase):
             p["raw"] = original.replace(a,b)
             p["sha"] = digest(p["raw"])
             self.assertTrue(self.verdict().startswith("rerun"))
+
+
+class Archive(unittest.TestCase):
+    def test_roundtrip(self):
+        import json
+        from audit import score
+        result = score()
+        self.assertEqual(result,json.loads(json.dumps(result)))

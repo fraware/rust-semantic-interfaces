@@ -82,7 +82,7 @@ def score_run(z, name, commands):
             require(outcomes["new"]=="pass","manual baseline missed "+harness)
         markers = re.findall(r' - Status: (\w+)\s+- Description: "(P296_SITE_\d+)"',
                              records["probe"]["raw"].decode(errors="replace"))
-        rows[harness] = dict(verdicts=outcomes,seconds=times,markers=markers,decision=answer,
+        rows[harness] = dict(verdicts=outcomes,seconds=times,markers=[list(pair) for pair in markers],decision=answer,
                              expensive=outcomes["old"]=="pass" and times["old"]>=10)
     require(rows and all(v>0 for v in (screened,all_new)),"empty schedule")
     return dict(rows=rows,seconds=dict(full=all_new,screen=screened,
