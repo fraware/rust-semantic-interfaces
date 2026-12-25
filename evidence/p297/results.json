@@ -1,0 +1,1153 @@
+{
+  "calendar": {
+    "revision": "2fdc2c949726fef5b0f228a7d320c0de903bed4b",
+    "seconds": {
+      "compiler": 0.01317,
+      "verifier": 0.00533,
+      "init": 0.0039,
+      "fetch": 0.21089,
+      "head": 0.00225,
+      "prev": 0.00227,
+      "strategy": 10.60187,
+      "discovery-test": 23.40633,
+      "replay": 7.50184,
+      "symbolic": 20.79042
+    },
+    "candidates": 2,
+    "proofs": 9,
+    "skipped": [],
+    "analysis_seconds": 0.1651212450000017,
+    "apis": [
+      "Epoch::maybe_from_gregorian_tai",
+      "Epoch::maybe_from_gregorian_utc"
+    ],
+    "replay": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "symbolic": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3215",
+          "epoch::is_gregorian_valid"
+        ],
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "native_runs": {
+      "native": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          }
+        ]
+      },
+      "kit": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 55,
+            "args": [
+              -2147481748,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 56,
+            "args": [
+              -2147481747,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 57,
+            "args": [
+              -2147481749,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 57,
+            "args": [
+              -2147481748,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 58,
+            "args": [
+              -2147481747,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 59,
+            "args": [
+              -2147481749,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          }
+        ]
+      },
+      "property": {
+        "calls": 128,
+        "unique": 126,
+        "hits": []
+      }
+    },
+    "command_seconds": 62.5383,
+    "job_seconds": 90.508,
+    "setup_seconds": 22.17
+  },
+  "checked": {
+    "revision": "509a79ae3482bd5644f3c3dfe48de45531f53e7b",
+    "seconds": {
+      "compiler": 0.01381,
+      "verifier": 0.00595,
+      "init": 0.00399,
+      "fetch": 0.20536,
+      "head": 0.00326,
+      "prev": 0.00266,
+      "strategy": 10.83738,
+      "discovery-test": 25.64961,
+      "symbolic": 30.4454
+    },
+    "candidates": 2,
+    "proofs": 9,
+    "skipped": [],
+    "analysis_seconds": 0.1798891029999936,
+    "apis": [
+      "Epoch::maybe_from_gregorian_tai",
+      "Epoch::maybe_from_gregorian_utc"
+    ],
+    "symbolic": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3220",
+          "epoch::is_gregorian_valid"
+        ]
+      ]
+    },
+    "native_runs": {
+      "native": {
+        "calls": 128,
+        "unique": 128,
+        "hits": []
+      },
+      "kit": {
+        "calls": 128,
+        "unique": 128,
+        "hits": []
+      },
+      "property": {
+        "calls": 128,
+        "unique": 126,
+        "hits": []
+      }
+    },
+    "command_seconds": 67.1674,
+    "job_seconds": 96.781,
+    "setup_seconds": 23.021
+  },
+  "guards": {
+    "revision": "2fdc2c949726fef5b0f228a7d320c0de903bed4b",
+    "seconds": {
+      "compiler": 0.01577,
+      "verifier": 0.00619,
+      "init": 0.00438,
+      "fetch": 0.47361,
+      "head": 0.00267,
+      "prev": 0.00257,
+      "strategy": 12.40899,
+      "discovery-test": 29.51311,
+      "replay": 9.49999,
+      "symbolic": 21.94132
+    },
+    "candidates": 2,
+    "proofs": 9,
+    "skipped": [],
+    "analysis_seconds": 0.21665444399999956,
+    "apis": [
+      "Epoch::maybe_from_gregorian_tai",
+      "Epoch::maybe_from_gregorian_utc"
+    ],
+    "replay": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "symbolic": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3215",
+          "epoch::is_gregorian_valid"
+        ],
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "native_runs": {
+      "native": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          }
+        ]
+      },
+      "kit": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 20,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 22,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 20,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 22,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": null
+          }
+        ]
+      },
+      "property": {
+        "calls": 128,
+        "unique": 126,
+        "hits": []
+      }
+    },
+    "command_seconds": 73.8686,
+    "job_seconds": 105.466,
+    "setup_seconds": 25.031
+  },
+  "finalcal": {
+    "revision": "509a79ae3482bd5644f3c3dfe48de45531f53e7b",
+    "seconds": {
+      "compiler": 0.01553,
+      "verifier": 0.00911,
+      "init": 0.00514,
+      "fetch": 0.3126,
+      "head": 0.0027,
+      "prev": 0.00279,
+      "strategy": 12.88392,
+      "discovery-test": 29.83773,
+      "replay": 9.69586,
+      "symbolic": 21.74667
+    },
+    "candidates": 2,
+    "proofs": 9,
+    "skipped": [],
+    "analysis_seconds": 0.22176409899998362,
+    "apis": [
+      "Epoch::maybe_from_gregorian_tai",
+      "Epoch::maybe_from_gregorian_utc"
+    ],
+    "replay": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3220",
+          "epoch::is_gregorian_valid"
+        ]
+      ]
+    },
+    "symbolic": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3220",
+          "epoch::is_gregorian_valid"
+        ]
+      ]
+    },
+    "native_runs": {
+      "native": {
+        "calls": 128,
+        "unique": 128,
+        "hits": []
+      },
+      "kit": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 16,
+            "args": [
+              2147483647,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:3220:79",
+              "attempt to add with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 16,
+            "args": [
+              2147483647,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:3220:79",
+              "attempt to add with overflow"
+            ]
+          }
+        ]
+      },
+      "property": {
+        "calls": 128,
+        "unique": 126,
+        "hits": []
+      }
+    },
+    "command_seconds": 74.5121,
+    "job_seconds": 107.65,
+    "setup_seconds": 26.087
+  },
+  "joined": {
+    "revision": "2fdc2c949726fef5b0f228a7d320c0de903bed4b",
+    "seconds": {
+      "compiler": 0.01542,
+      "verifier": 0.0062,
+      "init": 0.00431,
+      "fetch": 0.27564,
+      "head": 0.00341,
+      "prev": 0.00258,
+      "strategy": 13.23625,
+      "discovery-test": 30.02934,
+      "replay": 10.01382,
+      "symbolic": 23.25973
+    },
+    "candidates": 2,
+    "proofs": 9,
+    "skipped": [],
+    "analysis_seconds": 0.2227556650000082,
+    "apis": [
+      "Epoch::maybe_from_gregorian_tai",
+      "Epoch::maybe_from_gregorian_utc"
+    ],
+    "replay": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "symbolic": {
+      "state": "failed",
+      "checks": [
+        [
+          "attempt to add with overflow",
+          "src/epoch.rs",
+          "3215",
+          "epoch::is_gregorian_valid"
+        ],
+        [
+          "attempt to subtract with overflow",
+          "src/epoch.rs",
+          "754",
+          "epoch::Epoch::maybe_from_gregorian"
+        ]
+      ]
+    },
+    "native_runs": {
+      "native": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 2,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 4,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          }
+        ]
+      },
+      "kit": {
+        "calls": 128,
+        "unique": 128,
+        "hits": [
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 16,
+            "args": [
+              2147483647,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:3215:79",
+              "attempt to add with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 17,
+            "args": [
+              -2147483648,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 20,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_tai",
+            "index": 22,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 16,
+            "args": [
+              2147483647,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:3215:79",
+              "attempt to add with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 17,
+            "args": [
+              -2147483648,
+              12,
+              31,
+              23,
+              59,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 20,
+            "args": [
+              -2147483648,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          },
+          {
+            "api": "Epoch::maybe_from_gregorian_utc",
+            "index": 22,
+            "args": [
+              -2147483647,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "panic": [
+              "src/epoch.rs:754:56",
+              "attempt to subtract with overflow"
+            ]
+          }
+        ]
+      },
+      "property": {
+        "calls": 128,
+        "unique": 126,
+        "hits": []
+      }
+    },
+    "command_seconds": 76.8467,
+    "job_seconds": 106.778,
+    "setup_seconds": 23.299
+  },
+  "consumer": {
+    "revision": "73193b7c836794c2a0ea7f73698fa65bb77bd8f5",
+    "seconds": {
+      "compiler": 0.01426,
+      "init": 0.00666,
+      "fetch": 0.33462,
+      "head": 0.00268,
+      "debug": 16.52222,
+      "release": 9.21417
+    },
+    "debug": {
+      "2000": "accepted",
+      "-2147483648": "error",
+      "2147483647": "panic"
+    },
+    "release": {
+      "2000": "accepted",
+      "-2147483648": "error",
+      "2147483647": "error"
+    },
+    "command_seconds": 26.0946,
+    "job_seconds": 32.627,
+    "setup_seconds": 1.23
+  },
+  "jiff": {
+    "revision": "ddd26a89c7f0a6fa8008f35021462e71a8db8b40",
+    "seconds": {
+      "compiler": 0.01543,
+      "verifier": 0.00618,
+      "init": 0.00437,
+      "fetch": 0.51644,
+      "head": 0.00282,
+      "prev": 0.00305,
+      "strategy": 12.76154,
+      "discovery-test": 112.03632,
+      "symbolic": 120.82954
+    },
+    "candidates": 19,
+    "proofs": 0,
+    "skipped": [
+      "src/error/tz/db.rs"
+    ],
+    "analysis_seconds": 1.61053526500001,
+    "apis": [
+      "Date::new",
+      "Time::new",
+      "Timestamp::new",
+      "Timestamp::from_second",
+      "Timestamp::from_nanosecond",
+      "DateTime::new",
+      "Offset::from_hours",
+      "SignedDuration::try_from_hours"
+    ],
+    "symbolic": {
+      "state": "timeout"
+    },
+    "native_runs": {
+      "native": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "kit": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "property": {
+        "calls": 512,
+        "unique": 331,
+        "hits": []
+      }
+    },
+    "command_seconds": 246.1757,
+    "job_seconds": 280.054,
+    "setup_seconds": 26.243
+  },
+  "chrono": {
+    "revision": "7b6436f65e0c7ec2f9a7cdea88af1f3851a01f6f",
+    "seconds": {
+      "compiler": 0.01518,
+      "verifier": 0.00616,
+      "init": 0.00456,
+      "fetch": 0.38163,
+      "head": 0.00255,
+      "prev": 0.00267,
+      "strategy": 12.97777,
+      "discovery-test": 19.52491,
+      "symbolic": 2.8072
+    },
+    "candidates": 22,
+    "proofs": 0,
+    "skipped": [],
+    "analysis_seconds": 0.8571725029999868,
+    "apis": [
+      "NaiveDate::from_ymd_opt",
+      "NaiveDate::from_epoch_days",
+      "TimeDelta::new",
+      "TimeDelta::try_weeks",
+      "TimeDelta::try_days",
+      "TimeDelta::try_hours",
+      "TimeDelta::try_minutes",
+      "TimeDelta::try_seconds"
+    ],
+    "symbolic": {
+      "state": "passed"
+    },
+    "native_runs": {
+      "native": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "kit": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "property": {
+        "calls": 512,
+        "unique": 237,
+        "hits": []
+      }
+    },
+    "command_seconds": 35.7226,
+    "job_seconds": 68.175,
+    "setup_seconds": 26.161
+  },
+  "repair": {
+    "revision": "73193b7c836794c2a0ea7f73698fa65bb77bd8f5",
+    "seconds": {
+      "compiler": 0.01257,
+      "verifier": 0.00501,
+      "init": 0.00345,
+      "fetch": 0.28259,
+      "head": 0.002,
+      "before": 11.46728,
+      "after": 1.25769,
+      "unit": 19.30968,
+      "debug": 7.17586,
+      "release": 8.30493
+    },
+    "assertions": 2,
+    "debug": {
+      "2000": "accepted",
+      "-2147483648": "error",
+      "2147483647": "error"
+    },
+    "release": {
+      "2000": "accepted",
+      "-2147483648": "error",
+      "2147483647": "error"
+    },
+    "command_seconds": 47.8211,
+    "job_seconds": 71.436,
+    "setup_seconds": 16.927
+  },
+  "fixed-chrono": {
+    "revision": "6adaa5240c26fecb7bd9077334a91f8f67f4f3fe",
+    "seconds": {
+      "compiler": 0.03215,
+      "init": 0.00399,
+      "fetch": 0.31912,
+      "head": 0.00234,
+      "parent": 0.00228,
+      "parent-test": 9.25199,
+      "clean": 0.03986
+    },
+    "state": "incomplete following parent failure",
+    "stage": "clean",
+    "command_seconds": 9.6517,
+    "job_seconds": 17.605,
+    "setup_seconds": 2.229
+  },
+  "fixed-jiff": {
+    "revision": "afc23a269faadff5fb19bd91f42977db489fb73e",
+    "seconds": {
+      "compiler": 0.01611,
+      "init": 0.00486,
+      "fetch": 0.70432,
+      "head": 0.00261,
+      "parent": 0.00271,
+      "parent-test": 9.98768,
+      "clean": 0.02033
+    },
+    "state": "incomplete following parent failure",
+    "stage": "clean",
+    "command_seconds": 10.7386,
+    "job_seconds": 20.986,
+    "setup_seconds": 1.464
+  },
+  "rerun-chrono": {
+    "revision": "6adaa5240c26fecb7bd9077334a91f8f67f4f3fe",
+    "seconds": {
+      "compiler": 0.01664,
+      "init": 0.00676,
+      "fetch": 0.38249,
+      "head": 0.00402,
+      "parent": 0.00383,
+      "parent-test": 6.42648,
+      "clean": 0.02785,
+      "corrected-test": 1.87621,
+      "reveal-test": 19.83418
+    },
+    "informed": [
+      101,
+      0
+    ],
+    "native_runs": {
+      "native": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "kit": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "property": {
+        "calls": 512,
+        "unique": 237,
+        "hits": []
+      }
+    },
+    "command_seconds": 28.5785,
+    "job_seconds": 35.629,
+    "setup_seconds": 1.693
+  },
+  "rerun-jiff": {
+    "revision": "afc23a269faadff5fb19bd91f42977db489fb73e",
+    "seconds": {
+      "compiler": 0.01661,
+      "init": 0.00553,
+      "fetch": 0.60676,
+      "head": 0.00282,
+      "parent": 0.00375,
+      "parent-test": 13.24752,
+      "clean": 0.02335,
+      "corrected-test": 3.69856,
+      "reveal-test": 117.91709
+    },
+    "informed": [
+      101,
+      0
+    ],
+    "native_runs": {
+      "native": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "kit": {
+        "calls": 512,
+        "unique": 512,
+        "hits": []
+      },
+      "property": {
+        "calls": 512,
+        "unique": 331,
+        "hits": []
+      }
+    },
+    "command_seconds": 135.522,
+    "job_seconds": 144.541,
+    "setup_seconds": 2.042
+  }
+}

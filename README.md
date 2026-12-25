@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.7 | Generated boundary checks
+
+[Study and candidate repair](docs/P29_7.md) · [Evidence](evidence/p297/results.json)
+
+Kani found a second hifitime overflow. The adapted generator reproduced it
+and missed both concealed changes. Keep full verification enabled.
+Run `python3 -O integrations/p297/audit.py` to check the archive.
+
 ## P29.6 | Repeated calls and proof scope
 
 [Historical replay and costs](docs/P29_6.md) · [Evidence](evidence/p296/results.json)

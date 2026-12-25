@@ -18,6 +18,11 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.7](P29_7.md) reproduced a December overflow after a checked
+subtraction repair. The generator missed both held-out changes. The next
+experiment should test enum binding and observation of returned adapters
+on new histories. Preserve full proof runs.
+
 [P29.6](P29_6.md) traced an overflow through three hifitime revisions.
 The existing TAI proof passed while a separate Gregorian check exposed
 the residual panic. Uncut probes provided no reliable execution savings.
