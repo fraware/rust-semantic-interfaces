@@ -9,7 +9,9 @@ from paths import digest, probe
 def run(root):
     call(root,"compiler","rustc","-vV")
     call(root,"cargo","cargo","-V")
-    data = checkout(root)["after"]["scale.rs"].encode()
+    src = root/"source"
+    src.mkdir()
+    data = checkout(src)["after"]["scale.rs"].encode()
     old = b"Some(npc_scale(npc.race, npc.sex_index, npc.npc_height))\n    } else {\n        None"
     if data.count(old) != 1:
         raise ValueError("fixture drift")
