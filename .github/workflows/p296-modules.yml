@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [sort]
+        task: [edition]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,7 +22,7 @@ jobs:
           cargo install --locked kani-verifier --version "=0.68.0"
           kani setup
           python3 -m pip install -r integrations/p21/requirements.txt
-          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p296/modules.py michael-denyer/pySusie 4a2fe165f739acd91b448b16bf6631b926969a85 crates/susie-core/src/mrash/rng.rs proofs::sort_of_8_values_is_a_stable_ordered_permutation proofs::sort_of_17_leaves_ties_where_libstdcxx_does
+          RUSTFLAGS=--edition=2024 PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p296/modules.py michael-denyer/pySusie 4a2fe165f739acd91b448b16bf6631b926969a85 crates/susie-core/src/mrash/rng.rs proofs::sort_of_8_values_is_a_stable_ordered_permutation proofs::sort_of_17_leaves_ties_where_libstdcxx_does
       - uses: actions/upload-artifact@v4
         if: always()
         with:
