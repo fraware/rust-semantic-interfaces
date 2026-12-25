@@ -34,11 +34,11 @@ def native_choices(raw, facts):
     return result
 
 
-def controlled(root, revision, path, harness):
+def controlled(root, revision, path, harness, *, source=None):
     """Select first named production callee with an if branch in source order.
     Put a failing assertion in the first such then block. Never edit a harness.
     """
-    old = git(root,"show",revision+":"+path)
+    old = git(root,"show",revision+":"+path) if source is None else source
     items, proofs = inventory(old)
     names = re.findall(r"\b(\w+)\s*\(",proofs[harness].child_by_field_name("body").text.decode())
     for name in names:
