@@ -24,7 +24,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fixed-${{ matrix.task }}
+          name: rerun-${{ matrix.task }}
           path: |
             results/
             !results/*.rs

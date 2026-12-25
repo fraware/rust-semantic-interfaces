@@ -42,9 +42,9 @@ def main(root,key,repo,rev):
         target = tree(root,git,version,"upstream")
         call(client,tag,"cargo","+stable","test","--lib","--","--nocapture",limit=180,required=False)
         if tag=="parent-test":
-            target.rename(root/"old")
             # Force recompilation even for equal-length files with old archive timestamps.
-            call(client,"clean","cargo","+stable","clean","-p",key)
+            call(client,"clean","cargo","+stable","clean")
+            target.rename(root/"old")
     cases = json.loads((HERE/"sealed"/(key+".json")).read_text())
     campaign(target,"reveal",cases)
 
