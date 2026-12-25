@@ -18,6 +18,11 @@ independently reparse their original compiler/verifier diagnostics.
 
 ## Current developer workflow
 
+[P29.6](P29_6.md) traced an overflow through three hifitime revisions.
+The existing TAI proof passed while a separate Gregorian check exposed
+the residual panic. Uncut probes provided no reliable execution savings.
+Keep full reruns and explicitly check proof scope.
+
 [P29.5](P29_5.md) evaluated two historical production repairs and a
 controlled Kani workload. Selective scheduling reduced proof time in one
 reviewed single-call case. Native tests found that fault faster. No automatic

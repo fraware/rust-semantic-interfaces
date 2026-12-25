@@ -2,6 +2,14 @@
 
 **Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
 
+## P29.6 | Repeated calls and proof scope
+
+[Historical replay and costs](docs/P29_6.md) · [Evidence](evidence/p296/results.json)
+
+The experimental screen handles later calls and loop iterations.
+Full verification stays enabled. Run `python3 -O integrations/p296/audit.py`
+to recheck the archived results.
+
 ## P29.5 | Path-sensitive verification
 
 [Historical repairs and timings](docs/P29_5.md) · [Audited results](evidence/p295/results.json)
