@@ -45,7 +45,7 @@ def compare(before, after):
     raise ValueError("no single block")
 
 
-def probe(before, after):
+def probe(before, after, *, first_call=False):
     """Preserve the prefix up to the first changed block. Cut competing paths
     only for a terminal, top-level two-arm conditional in a nonrecursive leaf.
     This optimization is restricted to the reviewed single-call fixtures.
@@ -56,7 +56,7 @@ def probe(before, after):
     body = functions(before)[key].child_by_field_name("body")
     changes = [(block.start_byte+1, b' kani::cover!(true, "P295_ENTER"); ')]
     cut = False
-    if len(body.named_children) == 1:
+    if first_call and len(body.named_children) == 1:
         branch = body.named_children[0]
         if branch.type == "expression_statement":
             branch = branch.named_children[0]
@@ -64,10 +64,10 @@ def probe(before, after):
             other = branch.child_by_field_name("alternative")
             if other and other.named_children[-1].type == "block":
                 arms = (branch.child_by_field_name("consequence"), other.named_children[-1])
-                if block in arms:
+                if any(arm.byte_range == block.byte_range for arm in arms):
                     # Report both arms. Termination here invalidates later-call inference.
                     changes = [(arm.start_byte+1, b' kani::cover!(true, "P295_' +
-                                (b'ENTER' if arm == block else b'OTHER') +
+                                (b'ENTER' if arm.byte_range == block.byte_range else b'OTHER') +
                                 b'"); kani::assume(false); ') for arm in arms]
                     cut = True
     data = before
