@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [inventory]
+        task: [retry]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -20,7 +20,7 @@ jobs:
       - run: |
           mkdir results
           python3 -m pip install -r integrations/p21/requirements.txt
-          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p296/discover.py
+          PYTHONPATH=integrations/p26:integrations/p294 python3 integrations/p296/discover.py spareware-co-op/spareware
       - uses: actions/upload-artifact@v4
         if: always()
         with:

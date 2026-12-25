@@ -33,12 +33,12 @@ def context(root):
                              ("RUSTFLAGS","RUSTUP_TOOLCHAIN","KANI_FLAGS","CARGO_BUILD_TARGET")})
 
 
-def execute(root, facts, versions, config, selected, limit=180):
+def execute(root, facts, versions, config, selected, limit=180, flags=()):
     rows = {}
     for i, harness in enumerate(selected):
         if harness not in facts["harnesses"]:
             raise ValueError("unbound proof "+harness)
-        args = ["kani","subject.rs","--harness",harness]
+        args = ["kani","subject.rs","--harness",harness,*flags]
         ctx = identity([config,args])
         records = {}
         row = dict(args=args,context=ctx,runs={})

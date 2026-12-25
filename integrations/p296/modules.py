@@ -38,7 +38,7 @@ def main(root,repo,rev,path,*selected):
     started = time.monotonic()
     facts["native"] = trial.native_choices(data["old"],facts)
     facts["selection_seconds"] = time.monotonic()-started
-    execute(root,facts,data,config,selected,limit=240)
+    execute(root,facts,data,config,selected,limit=240,flags=("-Z","stubbing"))
 
 
 if __name__=="__main__":
