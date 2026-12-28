@@ -2,7 +2,7 @@ name: p31-layout
 on:
   push:
     branches: [review/p30-evolution]
-    paths: ['.github/workflows/p31-layout.yml']
+    paths: ['.github/workflows/p31-layout.yml', 'evolution/p31/**', 'evolution/p30/setup.sh']
 permissions:
   contents: read
 jobs:
