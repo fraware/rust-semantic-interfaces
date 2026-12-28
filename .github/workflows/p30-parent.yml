@@ -1,0 +1,28 @@
+name: p30-parent
+on:
+  push:
+    branches: [review/p30-evolution]
+    paths: ['.github/workflows/p30-parent.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [old, cross]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -eo pipefail
+          mkdir results
+          bash evolution/p30/run.sh ${{ matrix.cell }} 2>&1 | tee results/session.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p30-parent-${{ matrix.cell }}
+          path: results
