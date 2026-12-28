@@ -81,6 +81,12 @@ def _exec(root: Path, record: Any, variant: str, step: str) -> bytes:
         raise EvidenceError(f"{variant}/{step}: invalid timeout record")
     if data.get("spawn_error") is not None and not isinstance(data["spawn_error"], str):
         raise EvidenceError(f"{variant}/{step}: invalid spawn error")
+    code = data.get("exit_code")
+    if data.get("spawn_error") is None:
+        if type(code) is not int:
+            raise EvidenceError(f"{variant}/{step}: missing or invalid process exit code")
+    elif code is not None or data["timed_out"]:
+        raise EvidenceError(f"{variant}/{step}: inconsistent process launch record")
     stdout = _get(root, base + ".stdout.txt")
     if stdout.stat().st_size > _LIMIT:
         return b""
@@ -152,7 +158,8 @@ def verify_evidence(directory: Path) -> dict[str, Any]:
         manifest = _dictionary(load_json(original_manifest.read_bytes()), "manifest")
     except ContractError as exc:
         raise EvidenceError(f"invalid archived manifest: {exc}") from exc
-    if manifest.get("schema_version") != 1 or report.get("schema_version") != 1:
+    if any(type(obj.get("schema_version")) is not int or obj["schema_version"] != 1
+           for obj in (manifest, report)):
         raise EvidenceError("unsupported report or manifest schema")
     if report.get("project") != manifest.get("project"):
         raise EvidenceError("manifest project identity changed")
@@ -168,12 +175,17 @@ def verify_evidence(directory: Path) -> dict[str, Any]:
     inputs = report.get("declared_inputs")
     if not isinstance(actual_input_paths, list) or not isinstance(inputs, list):
         raise EvidenceError("declared input inventory missing")
+    for item in actual_input_paths + inputs:
+        _dictionary(item, "declared input")
     if [v.get("path") for v in actual_input_paths] != [v.get("path") for v in inputs]:
         raise EvidenceError("declared source path identities differ")
     for item, logged in zip(actual_input_paths, inputs, strict=True):
         if logged.get("expected_sha256") != item.get("sha256"):
             raise EvidenceError("declared source SHA-256 pin changed")
-        if not re.fullmatch(r"[a-f0-9]{64}", str(logged.get("sha256", ""))):
+        digest = logged.get("sha256")
+        if item.get("sha256") is not None and digest != item["sha256"]:
+            raise EvidenceError("observed source digest differs from manifest pin")
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
             raise EvidenceError("source file SHA-256 observation absent")
     finished: list[dict[str, Any]] = []
     verified_logs = 0
@@ -248,7 +260,7 @@ def verify_evidence(directory: Path) -> dict[str, Any]:
     counts = dict(sorted(Counter(
         c["status"] for variant in finished for c in variant["cases"]
     ).items()))
-    if report.get("counts") != counts:
+    if canonical(report.get("counts")) != canonical(counts):
         raise EvidenceError("aggregate case outcome counts disagree with underlying records")
     if type(report.get("manifest_changed")) is not bool:
         raise EvidenceError("missing manifest-change validity flag")

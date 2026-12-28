@@ -1,4 +1,4 @@
-"""Command-line entrypoint for the private Rust Semantic Compatibility Kit."""
+"""Command-line entrypoint for the Rust Semantic Compatibility Kit."""
 
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "verify":
         try:
             result = verify_evidence(args.report_dir)
-        except (ContractError, EvidenceError, OSError, ValueError, KeyError) as exc:
+        except (ContractError, EvidenceError, OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
             print(f"compatibility kit: evidence rejected: {exc}", file=sys.stderr)
             return 1
         print(json.dumps(result, indent=2, sort_keys=True))

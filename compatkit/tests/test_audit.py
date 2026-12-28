@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -47,7 +48,7 @@ class EvidenceAuditTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
-    def execute(self, *, wrong=False):
+    def execute(self, *, wrong=False, pinned=False):
         manifest = {
             "schema_version": 1,
             "project": "replay-test",
@@ -62,6 +63,10 @@ class EvidenceAuditTests(unittest.TestCase):
                 "expected": {"decisions": {"value": 1}},
             }],
         }
+        if pinned:
+            manifest["inputs"][0]["sha256"] = hashlib.sha256(
+                (self.root / "consumer.py").read_bytes()
+            ).hexdigest()
         path = self.root / "plan.json"
         path.write_text(json.dumps(manifest), encoding="utf-8")
         folder = self.root / "evidence"
@@ -74,6 +79,32 @@ class EvidenceAuditTests(unittest.TestCase):
         r = json.loads(target.read_text())
         change(r)
         target.write_text(json.dumps(r, indent=2), encoding="utf-8")
+
+    def test_observation_must_match_source_pin(self):
+        output = self.execute(pinned=True)
+        self.assertTrue(verify_evidence(output)["verified"])
+        self.modify_report(output, lambda r: r["declared_inputs"][0].update(sha256="0" * 64))
+        with self.assertRaisesRegex(EvidenceError, "manifest pin"):
+            verify_evidence(output)
+
+    def test_reject_boolean_exit_code(self):
+        output = self.execute()
+        self.modify_report(output, lambda r: r["variants"][0]["probe"]["execution"].update(
+            exit_code=False))
+        with self.assertRaisesRegex(EvidenceError, "exit code"):
+            verify_evidence(output)
+
+    def test_reject_boolean_schema_version(self):
+        output = self.execute()
+        self.modify_report(output, lambda r: r.update(schema_version=True))
+        with self.assertRaises(EvidenceError):
+            verify_evidence(output)
+
+    def test_reject_fractional_count_type(self):
+        output = self.execute()
+        self.modify_report(output, lambda r: r.update(counts={"pass": 2.0}))
+        with self.assertRaises(EvidenceError):
+            verify_evidence(output)
 
     def test_verify_original_successful_report(self):
         output = self.execute()

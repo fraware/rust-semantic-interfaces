@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Exercise the exact source export, then the wheel outside the checkout.
+set -euo pipefail
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+python3 release/export.py "$work/source.zip"
+python3 release/export.py "$work/repeat.zip"
+cmp "$work/source.zip" "$work/repeat.zip"
+cd "$work"
+python3 -m zipfile -e source.zip source
+cd source
+python3 -m unittest discover -s compatkit/tests
+python3 -O -m unittest discover -s compatkit/tests
+python3 -m pip wheel --no-build-isolation --no-deps --wheel-dir .. .
+cd ..
+python3 -m venv env
+env/bin/python -m pip install --no-index --no-deps ./*.whl
+env/bin/python -m pip check
+cmd=env/bin/rust-semantic-compat
+"$cmd" --help
+examples=$(env/bin/python -c 'import pathlib, compatkit; print(pathlib.Path(compatkit.__file__).parent / "examples")')
+cmp source/compatkit/examples/pinned-nightlies.json "$examples/pinned-nightlies.json"
+if [[ ${1:-} == --offline ]]; then
+    echo "Offline packaging only. Skipping real Rust execution."
+    exit 0
+fi
+"$cmd" check "$examples/smoke.json" --out smoke
+"$cmd" verify smoke
+cp -R "$examples" altered
+python3 - <<'PY'
+import json
+from pathlib import Path
+path = Path("altered/smoke.json")
+data = json.loads(path.read_text())
+data["cases"][0]["expected"]["decisions"]["Alpha::r#async"] = 99
+path.write_text(json.dumps(data))
+PY
+status=0
+"$cmd" check altered/smoke.json --out wrong || status=$?
+test "$status" = 1
+"$cmd" verify wrong
+python3 - <<'PY'
+import json
+from pathlib import Path
+for name, outcome in (("smoke", "pass"), ("wrong", "semantic_regression")):
+    counts = json.loads(Path(name, "report.json").read_text())["counts"]
+    if counts != {outcome: 2}:
+        raise SystemExit(f"{name}: unexpected outcomes {counts}")
+PY

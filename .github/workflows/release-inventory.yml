@@ -2,7 +2,7 @@ name: Private publication inventory
 on:
   push:
     branches: [review/public-readiness]
-    paths: ['.github/workflows/release-inventory.yml']
+    paths: ['.github/workflows/release-inventory.yml', 'release/**', 'compatkit/**']
 permissions:
   contents: read
 jobs:
@@ -33,3 +33,20 @@ jobs:
         run: |
           python3 -O integrations/p296/audit.py
           python3 -O integrations/p297/audit.py
+  distribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare isolated build tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-env"
+          "$RUNNER_TEMP/build-env/bin/python" -m pip install setuptools==80.9.0 wheel==0.45.1
+          echo "$RUNNER_TEMP/build-env/bin" >> "$GITHUB_PATH"
+          rustup toolchain install stable --profile minimal
+      - name: Verify clean export, installed wheel and real Rust outcomes
+        run: bash release/check.sh
