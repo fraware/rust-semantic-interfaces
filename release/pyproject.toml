@@ -18,7 +18,7 @@ classifiers = [
 rust-semantic-compat = "compatkit.cli:main"
 
 [tool.setuptools]
-packages = ["compatkit"]
+packages = ["compatkit", "compatkit.examples", "compatkit.examples.fixtures"]
 
 [tool.setuptools.package-data]
 compatkit = ["examples/*.json", "examples/probe.py", "examples/fixtures/*.rs"]

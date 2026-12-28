@@ -47,3 +47,7 @@ for name, outcome in (("smoke", "pass"), ("wrong", "semantic_regression")):
     if counts != {outcome: 2}:
         raise SystemExit(f"{name}: unexpected outcomes {counts}")
 PY
+if [[ ${1:-} == --nightlies ]]; then
+    "$cmd" check "$examples/pinned-nightlies.json" --out pinned
+    "$cmd" verify pinned
+fi

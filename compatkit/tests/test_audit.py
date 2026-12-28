@@ -87,6 +87,13 @@ class EvidenceAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "manifest pin"):
             verify_evidence(output)
 
+    def test_reject_erased_decision_difference(self):
+        output = self.execute(wrong=True)
+        self.modify_report(output, lambda r: r["variants"][0]["cases"][0].update(
+            mismatched_keys=[]))
+        with self.assertRaisesRegex(EvidenceError, "changed decision keys"):
+            verify_evidence(output)
+
     def test_reject_boolean_exit_code(self):
         output = self.execute()
         self.modify_report(output, lambda r: r["variants"][0]["probe"]["execution"].update(

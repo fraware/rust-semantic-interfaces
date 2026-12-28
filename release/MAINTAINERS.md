@@ -9,7 +9,7 @@ archive nor any prior Git history is part of this candidate.
 
 Compare registered Rust tool decisions and replay recorded evidence offline.
 This candidate rejects mismatched pinned source observations, boolean schema
-versions and process exit codes, and non-integer case counts. The source
+versions and process exit codes, non-integer case counts and incorrect lists of changed decisions. The source
 distribution includes the tests. The wheel includes both example manifests,
 the adapter and its fixture. No claims of migration success, proof reuse or
 compiler soundness are made. Experimental subcommands remain out of scope.

@@ -34,6 +34,10 @@ jobs:
           python3 -O integrations/p296/audit.py
           python3 -O integrations/p297/audit.py
   distribution:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -44,9 +48,17 @@ jobs:
           persist-credentials: false
       - name: Prepare isolated build tools
         run: |
-          python3 -m venv "$RUNNER_TEMP/build-env"
+          interpreters=("$RUNNER_TOOL_CACHE"/Python/${{ matrix.python }}.*/x64/bin/python3)
+          "${interpreters[0]}" -V
+          "${interpreters[0]}" -m venv "$RUNNER_TEMP/build-env"
           "$RUNNER_TEMP/build-env/bin/python" -m pip install setuptools==80.9.0 wheel==0.45.1
           echo "$RUNNER_TEMP/build-env/bin" >> "$GITHUB_PATH"
           rustup toolchain install stable --profile minimal
       - name: Verify clean export, installed wheel and real Rust outcomes
+        if: matrix.python != '3.12'
         run: bash release/check.sh
+      - name: Exercise dated compiler pins on the installed wheel
+        if: matrix.python == '3.12'
+        run: |
+          rustup toolchain install nightly-2026-11-23 nightly-2026-12-18 --profile minimal
+          bash release/check.sh --nightlies

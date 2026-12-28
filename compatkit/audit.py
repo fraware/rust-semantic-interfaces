@@ -139,6 +139,14 @@ def _case(
         raise EvidenceError(f"{variant}/{ident}: case status differs from original log: {status}")
     if canonical(actual_case.get("observed")) != canonical(observed):
         raise EvidenceError(f"{variant}/{ident}: recorded decisions differ from raw output")
+    mismatches = []
+    if status == "semantic_regression":
+        oracle = expected_case["expected"]["decisions"]
+        mismatches = sorted(key for key in oracle.keys() | observed.keys()
+                            if key not in oracle or key not in observed
+                            or canonical(oracle[key]) != canonical(observed[key]))
+    if actual_case.get("mismatched_keys") != mismatches:
+        raise EvidenceError(f"{variant}/{ident}: changed decision keys disagree with raw output")
     if actual_case.get("unsupported") != unsupported:
         raise EvidenceError(f"{variant}/{ident}: unsupported keys differ from raw output")
     return {"case": ident, "status": status, "observed": observed,
