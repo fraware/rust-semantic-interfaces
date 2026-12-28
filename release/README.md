@@ -58,3 +58,7 @@ Reports include paths, arguments and raw logs. Review them before sharing.
 The wheel includes example files under `compatkit/examples`. To run the source
 tests use `python3 -m unittest discover -s compatkit/tests`. Unit tests use
 simulated compilers. The smoke command above exercises real Rust.
+
+## License
+
+The Rust Semantic Compatibility Kit is distributed under the MIT License. See `LICENSE` in the source archive.
