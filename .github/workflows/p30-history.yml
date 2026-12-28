@@ -1,0 +1,33 @@
+name: P30 registered history
+on:
+  push:
+    branches: [review/p30-evolution]
+    paths: ['.github/workflows/p30-history.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          set -eo pipefail
+          python3 -m unittest discover -s evolution -p test_transfer_and_screen.py -v 2>&1 | tee results/tests.log
+          k=$RUNNER_TEMP/kani
+          git clone --no-checkout --single-branch --branch main https://github.com/model-checking/kani.git "$k" 2>&1 | tee results/clone.log
+          tip=$(git -C "$k" rev-parse refs/remotes/origin/main)
+          (date -u --iso-8601=seconds; git -C "$k" remote get-url origin; echo "$tip"; git -C "$k" rev-parse --is-shallow-repository) | tee results/origin
+          python3 evolution/first_transition.py "$k" "$tip" >results/selector.json 2>results/selector.err || { echo $? >results/exit; exit 1; }
+          echo 0 >results/exit
+          python3 evolution/p30/history.py "$k" "$tip" | tee results/events
+          git -C "$k" diff --stat 44fa79b62e665b75c4fcc18aa6d48e714ebc4690 41d68eadd72031b231dca225189b4bf97a70f425 >results/landed
+          git -C "$k" diff --stat e5998cb6b4294dc57ae6c0f9fa95474832b7c632 41d68eadd72031b231dca225189b4bf97a70f425 >results/delta || { git -C "$k" fetch origin e5998cb6b4294dc57ae6c0f9fa95474832b7c632; git -C "$k" diff --stat e5998cb6b4294dc57ae6c0f9fa95474832b7c632 41d68eadd72031b231dca225189b4bf97a70f425 >results/delta; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p30-history
+          path: results
