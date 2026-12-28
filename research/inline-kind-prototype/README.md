@@ -1,7 +1,0 @@
-# Experimental typed inline-const classification, not a proposed upstream API
-
-The 23-line retained-constant accessor in review/candidate.patch is unchanged. This branch privately prototypes a second, *separately evaluated* typed fact on ConstDef: is_inline_const_block, backed by the exact rustc_hir::DefKind::AnonConst and rustc_middle::ty::AnonConstKind::NonTypeSystemInline conjunction. The experimental public method and compiler bridge are inserted only into the two pinned Rust source trees during CI; they are not added to the reference branch or main and are not submitted upstream. Pinned source blobs, git diff and exact compiler revisions archived.
-
-Separately compile the restricted consumer against the modified public library, and derive per-operand inline facts through the new typed method. No privileged queries in the local consumer; driver still has privileged access for generic context and original traversal/oracle. Compare every visited local predicate with original current Kani and all 505 roots per pin, plus rerun the previous no-kind and privileged side-input arms. Any mismatch fails; no coverage waiver. No performance experiment, no general public-only Kani claim, no proof this API belongs upstream or is preferred to a richer interoperable contract.
-
-No API proposal or review request follows automatically. Human maintainers must judge actual semantics, public API scope, guarantees, versioning and maintenance, and the alternative of computing comparable facts through existing public interfaces.

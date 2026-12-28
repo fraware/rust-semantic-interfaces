@@ -1,7 +1,0 @@
-# A2: stock control (private, prospective)
-
-Three sequential fresh builds at the same Rust and Kani pins: stock library + original Kani, patched library + original Kani, patched library + migrated Kani. No unit-test injection in any arm; the pinned existing autoharness fixture is unchanged. The stock arm never installs the wrapper and the installed stock rustc_public files are hashed before and after each arm. The two patched arms must record wrapper use. Preserve complete build, fixture, binary/sysroot and verification provenance, raw outputs and exit status. Compare exact selected, skipped/reason and final result tables against pinned expectations, and require the specific buggy_add overflow control.
-
-Workspace binary and build-tool compilation use locked resolution. The pinned upstream sysroot builder invokes Cargo without --locked; check the workspace and installed standard-library lock bytes before/after, and require matching fixture lock and input hashes. This is a lockfile consistency check, not a claim of fully hermetic sysroot resolution. If any mismatch or build failure occurs, retain evidence and investigate; do not weaken the checker. A2 only, no application timing inference. No changes to candidate, main or public repositories.
-
-The original E7c workflow remains unchanged. This branch is an independent prospective execution snapshot, with results to be incorporated into the canonical record after completion.

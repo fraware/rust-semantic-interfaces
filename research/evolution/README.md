@@ -1,7 +1,0 @@
-# Proposed Kani upgrade #5344: source-only observation
-
-This read-only audit is bound to the exact proposed PR base `9bf41c80c4f6aa222b437f0bcf80d15c632b2867` and head `e5998cb6b4294dc57ae6c0f9fa95474832b7c632`. It validates original Git source blob SHA-1, all 25 proposed commits and 32 changed paths, the unchanged classifier function, and changed lines in its enclosing file. Negative controls reject ambiguous/truncated functions and changes to extraction lines.
-
-**This is retrospective source evidence:** the upstream PR was identified before this checker was authored. No causal savings, Kani build, merged upgrade or policy acceptance is claimed. If the PR changes, a new pinned observational snapshot is necessary. It is not permissible to silently loosen the frozen source validation to recover a green check.
-
-Run in disposable GitHub Actions; the Python standard-library tests also run locally. The script uses `gh api` and read permission, and does not check out or execute upstream code. The semantic distinction is that the local classifier function is unchanged while the surrounding Kani file changes other internal APIs; this refutes any attribution of **these specific proposed edits** to the direct `required_consts` extraction. Future upgrades need a separately frozen prospective protocol.

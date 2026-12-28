@@ -2,7 +2,7 @@
 
 Compare what a Rust tool reports across compiler revisions. Check each answer against an independent expectation and replay the recorded evidence offline.
 
-[Quickstart](#run-the-trait-example) · [Write an adapter](#connect-your-tool) · [Research](https://github.com/fraware/rust-semantic-interfaces/blob/main/RESEARCH.md) · [CI](https://github.com/fraware/rust-semantic-interfaces/actions/workflows/ci.yml) · [Cite](https://github.com/fraware/rust-semantic-interfaces/blob/main/CITATION.cff)
+[Quickstart](#run-the-trait-example) · [Adapter protocol](#connect-your-tool) · [Evidence](#interpret-the-evidence) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
 ## Two compilers agree. Are they right?
 
@@ -30,7 +30,7 @@ cat "$out/smoke/report.md"
 python3 -m compatkit verify "$out/smoke"
 ```
 
-The [fixture](https://github.com/fraware/rust-semantic-interfaces/blob/main/compatkit/examples/fixtures/trait_dispatch.rs) compiles and runs three calls, including a method named `café`. Both variants select the same stable compiler to check the installation. Look for this row in the report.
+The [fixture](compatkit/examples/fixtures/trait_dispatch.rs) compiles and runs three calls, including a method named `café`. Both variants select the same stable compiler to check the installation. Look for this row in the report.
 
 | Case | stable-a | stable-b | Cross-variant observation |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ python3 -m compatkit check compatkit/examples/pinned-nightlies.json --out "$out/
 python3 -m compatkit verify "$out/pinned"
 ```
 
-The [pinned manifest](https://github.com/fraware/rust-semantic-interfaces/blob/main/compatkit/examples/pinned-nightlies.json) specifies both compiler commits. The runner compares each with `rustc -vV` before executing the case. A missing compiler or a different commit blocks that variant.
+The [pinned manifest](compatkit/examples/pinned-nightlies.json) specifies both compiler commits. The runner compares each with `rustc -vV` before executing the case. A missing compiler or a different commit blocks that variant.
 
 ## Connect your tool
 
@@ -101,11 +101,11 @@ For a reproducible study, retain the original manifest independently. Pin compil
 
 From the source root, run `python3 -m venv .venv` and `.venv/bin/python -m pip install .`. The installed command is `.venv/bin/rust-semantic-compat`. Version 0.1.0 supports `check` and `verify`. Other subcommands are experimental.
 
-A useful [contribution](https://github.com/fraware/rust-semantic-interfaces/blob/main/CONTRIBUTING.md) isolates one decision, explains the expected answer and includes a control that should fail. Run the source tests with simulated compilers in both Python modes.
+A useful [contribution](CONTRIBUTING.md) isolates one decision, explains the expected answer and includes a control that should fail. Run the source tests with simulated compilers in both Python modes.
 
 ```sh
 python3 -m unittest discover -s compatkit/tests
 python3 -O -m unittest discover -s compatkit/tests
 ```
 
-For publications, cite the software using `CITATION.cff` and report the tested revision or archive digest. The standalone kit is distributed under the MIT License. See `LICENSE`. The [research archive](https://github.com/fraware/rust-semantic-interfaces/blob/main/RESEARCH.md) has separate provenance and is excluded from the kit packages.
+For publications, cite the software using `CITATION.cff` and report the tested revision or archive digest. The standalone kit is distributed under the MIT License. See `LICENSE`.
