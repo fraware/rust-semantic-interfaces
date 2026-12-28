@@ -1,64 +1,129 @@
 # Rust Semantic Compatibility Kit
 
-Compare the decisions of a Rust tool against an explicit expectation on each
-configured toolchain. Inspect the original process logs when a result changes.
+**When two Rust toolchains agree, are they both right?**
 
-## First run
+Consider two traits that define a method named `r#async` on the same type.
+The call through `Alpha` should return `11`. The call through `Beta` should
+return `23`. A tool that confuses the two methods on every compiler revision
+will look perfectly stable in a comparison of outputs alone.
 
-Use Linux, Python 3.11 or newer, and rustup with a stable compiler supporting
-Rust 2024. From the extracted source directory run
+The kit asks two questions about each case. Did the observed decisions change
+across toolchains? Did each observation match the expectation you recorded
+before the run? It keeps the answers separate.
+
+| Expected | Toolchain A | Toolchain B | Interpretation |
+| --- | --- | --- | --- |
+| 11 | 11 | 11 | Both match |
+| 11 | 11 | 23 | Only B differs from the expectation |
+| 11 | 23 | 23 | Both agree and both fail the check |
+
+These rows illustrate one decision. A mismatch warrants investigation of the
+tool, the environment and the expectation itself.
+
+## Run the trait example
+
+Use Linux with Python 3.11 or later and rustup. From the source root, run
+the following commands in one shell. The kit uses the Python standard library.
+The example compiles and executes Rust 2024 code.
 
 ```sh
 rustup toolchain install stable --profile minimal
-python3 -m venv .venv
-.venv/bin/python -m pip install .
 out=$(mktemp -d)
-.venv/bin/rust-semantic-compat check compatkit/examples/smoke.json --out "$out/run"
-cat "$out/run/report.md"
-.venv/bin/rust-semantic-compat verify "$out/run"
+python3 -m compatkit check compatkit/examples/smoke.json --out "$out/smoke"
+cat "$out/smoke/report.md"
+python3 -m compatkit verify "$out/smoke"
 ```
 
-The example compiles and runs a Rust program that calls three trait methods.
-Expect two passing cases, one per configuration. Both select the same stable
-compiler. This checks the installation. For a cross-version experiment install
-the two dated toolchains in `compatkit/examples/pinned-nightlies.json` and
-repeat with that file and a fresh output directory. The runner compares
-`rustc -vV` with the registered commits.
+Look for this row in the report.
 
-## Connect a tool
+| Case | stable-a | stable-b | Cross-variant observation |
+| --- | --- | --- | --- |
+| qualified-trait-methods | pass | pass | same_observed |
 
-Copy the smoke manifest and its inputs into a new directory. Assign a unique
-ID to each variant. Set each case's `argv` to a trusted command relative to
-the manifest directory. The runner sets `RUSTUP_TOOLCHAIN`. Ensure the command
-actually honors it. Emit exactly one JSON object on stdout, for example
+Both configurations deliberately select the same compiler. The example
+checks the installation and three calls, including a Unicode method name.
+
+## Compare two compiler revisions
+
+The second manifest pins two compiler commits. The runner checks each
+`rustc -vV` result before running the case. A missing toolchain or an
+unexpected commit blocks the comparison.
+
+```sh
+rustup toolchain install nightly-2026-11-23 nightly-2026-12-18 --profile minimal
+python3 -m compatkit check compatkit/examples/pinned-nightlies.json --out "$out/pinned"
+python3 -m compatkit verify "$out/pinned"
+```
+
+The example measures return values from a compiled program. To study a
+static analyzer, replace the example command with an adapter that reports
+the analyzer's own decisions.
+
+## Connect your tool
+
+Start with `compatkit/examples/smoke.json`. Copy the manifest and its inputs
+together. Give each variant a unique ID and set each case's `argv` to a
+trusted command. The runner starts it in the manifest directory with
+`RUSTUP_TOOLCHAIN` set. Check that the adapter honors that selection.
+
+For example, a method resolver might write this single JSON object to stdout.
+Send diagnostics to stderr.
 
 ```json
-{"schema_version":1,"decisions":{"target":"Alpha"},"unsupported":[]}
+{"schema_version":1,"decisions":{"call_1":"Alpha::r#async"},"unsupported":[]}
 ```
 
-Set `expected.decisions` independently to the intended result. Register source
-paths under `inputs` and add a lowercase SHA-256 digest in each `sha256` field
-to pin their bytes. Include build scripts and relevant configuration.
-The runner checks declared files at observation points. It does not infer a
-complete dependency graph or detect every transient edit.
+Record the intended mapping under `expected.decisions` independently of the
+tool output. Use stable case identifiers. Report unsupported observations
+explicitly. Decision values support integers, strings, booleans, null,
+arrays and objects. Floating-point values are excluded.
 
-## Read the result
+## Read and reproduce a result
 
-- `check` exits 0 on agreement, 1 for a failed report and 2 for setup or usage errors.
-  Inspect `report.json` for toolchain, build, execution and decision outcomes.
-- `verify` exits 0 for consistent evidence, including a faithfully recorded
-  failure. Check the original report status separately. Replay checks recorded
-  observations and logs. It neither reruns the compiler nor authenticates the
-  archive. Preserve an independent copy of the expected manifest.
-- Agreement covers only the specified cases. Keep existing verification enabled.
-  Other CLI subcommands are experimental and outside this release's tested scope.
+| Question | Where to look |
+| --- | --- |
+| Which decision differed? | `report.md` lists failing cases and changed keys. |
+| What did each variant observe? | `report.json` records expected and observed values, compiler commits and exit codes. |
+| What did the tool emit? | `logs/` contains the original stdout and stderr. |
+| Does the recorded result follow from the logs? | Run `python3 -m compatkit verify` on the report directory. |
 
-Run trusted manifests and programs only. Commands inherit your environment.
-Reports include paths, arguments and raw logs. Review them before sharing.
-The wheel includes example files under `compatkit/examples`. To run the source
-tests use `python3 -m unittest discover -s compatkit/tests`. Unit tests use
-simulated compilers. The smoke command above exercises real Rust.
+**A failed check can have valid evidence.** `check` exits 0 for agreement,
+1 for a failed report and 2 for setup or usage errors. `verify` exits 0
+when replay succeeds, even for a recorded failure. It checks consistency
+and does not rerun the compiler or establish who created the archive.
 
-## License
+For a reproducible study, retain the original manifest independently. Pin
+compiler commits and list source files, build scripts and configuration
+under `inputs` with their lowercase SHA-256 digests in `sha256`. Record the
+host, tool versions and dependency lockfiles. The kit checks declared files
+at observation points. Undeclared dependencies and transient changes remain
+outside that check. Agreement extends only to the registered observations.
 
-The Rust Semantic Compatibility Kit is distributed under the MIT License. See `LICENSE` in the source archive.
+Run trusted commands only. They inherit your environment. Review paths,
+arguments and raw logs before sharing a report.
+
+## Contribute a case
+
+A useful example isolates one decision. Include the smallest source that
+exhibits it, the reason for the expected answer and a control that should
+fail. For a suspected regression, include both compiler commits and the
+first differing decision. Keep private logs out of issue reports.
+
+```sh
+python3 -m unittest discover -s compatkit/tests
+python3 -O -m unittest discover -s compatkit/tests
+```
+
+The unit tests use simulated compilers. CI also runs the Rust examples
+and checks that an intentionally wrong expectation fails on both variants.
+
+## Installation and citation
+
+For an installed command, run `python3 -m venv .venv` followed by
+`.venv/bin/python -m pip install .`. Use `.venv/bin/rust-semantic-compat`
+in place of `python3 -m compatkit`. Version 0.1.0 focuses on `check` and
+`verify`. Other subcommands are experimental.
+
+For research use, cite the software using `CITATION.cff` and report the
+exact revision or source archive digest alongside your results.
+The kit is distributed under the MIT License. See `LICENSE`.

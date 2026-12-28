@@ -1,6 +1,21 @@
 # Rust semantic interfaces
 
-**Current entry point:** [NOW — what works, exact CI evidence, how to run it and what remains unproven](docs/NOW.md).
+Which compiler observations does an independent Rust tool need to preserve its decisions across upgrades?
+
+**[Try the Rust Semantic Compatibility Kit](release/README.md)** · [Build the standalone distribution](release/MAINTAINERS.md) · [Research record](docs/NOW.md)
+
+For the documented quickstart, extract the candidate first. This branch also contains the private research archive.
+
+```sh
+work=$(mktemp -d)
+python3 release/export.py "$work/kit.zip"
+python3 -m zipfile -e "$work/kit.zip" "$work/kit"
+cd "$work/kit"
+```
+
+## Research history
+
+The entries below record individual experiments and their limitations. The standalone kit ships separately from these materials.
 
 ## P29.7 | Generated boundary checks
 

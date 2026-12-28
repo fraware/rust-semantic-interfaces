@@ -7,6 +7,9 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = "__init__ __main__ audit behavior binding cli diagnose observations resolution runner schema"
 FILES = {
+    "CITATION.cff": "release/CITATION.cff",
+    "ci/check.sh": "release/ci.sh",
+    ".github/workflows/ci.yml": "release/ci.yml",
     "LICENSE": "release/LICENSE",
     "README.md": "release/README.md",
     "pyproject.toml": "release/pyproject.toml",
