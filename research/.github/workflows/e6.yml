@@ -1,0 +1,45 @@
+name: E6 Kani extraction migration
+on:
+  push:
+    branches: ['research/e6-kani-extraction']
+    paths: ['e6/**', '.github/workflows/e6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install exact compiler
+        shell: bash
+        run: |
+          mkdir -p evidence-e6
+          git rev-parse HEAD > evidence-e6/revision.txt
+          rustup toolchain install nightly-2026-12-14 --profile minimal --component rustc-dev --no-self-update 2>&1 | tee evidence-e6/install.log
+          compiler="$(rustup which --toolchain nightly-2026-12-14 rustc)"
+          "$compiler" -vV | tee evidence-e6/compiler.txt
+          grep -Fx 'commit-hash: a27f10be2667d9e20097e243fd5e9c25c6b5c7fe' evidence-e6/compiler.txt
+          sysroot="$("$compiler" --print sysroot)"
+          echo "E5_COMPILER=$compiler" >> "$GITHUB_ENV"
+          echo "E5_SYSROOT=$sysroot" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$sysroot/lib" >> "$GITHUB_ENV"
+      - name: Rebuild patched library and compare exact Kani helper
+        shell: bash
+        run: bash e6/run.sh 2>&1 | tee evidence-e6/build.log
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e6-kani-extraction
+          path: |
+            evidence-e6/*.txt
+            evidence-e6/*.log
+            evidence-e6/*.tsv
+            evidence-e6/kani-extract.rs
+            evidence-e5/candidate.patch
+          if-no-files-found: error
+          retention-days: 30

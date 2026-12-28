@@ -1,0 +1,191 @@
+{
+  "borrow-hadris": {
+    "program": "7a6b2887b4305e90c50207b08631ce21d38ef48fda3a80cc53e8b838fef241a6",
+    "unresolved": "compile error E0308"
+  },
+  "calibration-codec": {
+    "program": "eca085dfb94b71d0eb29fa2d88e2549a183b64eca21cdf80ff6971c95f246072",
+    "fixed": {
+      "trials": 2774,
+      "hits": [
+        0,
+        0
+      ]
+    },
+    "expanded": {
+      "trials": 29654,
+      "hits": [
+        59,
+        58
+      ],
+      "witness": "([1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],)"
+    }
+  },
+  "calibration-key": {
+    "program": "d7ac340d53886e2b927de8d4acfb544cbf9d7aebb6a05944e18e71b3014a9d02",
+    "fixed": {
+      "trials": 256,
+      "hits": [
+        48,
+        48,
+        48
+      ]
+    },
+    "expanded": {
+      "trials": 256,
+      "hits": [
+        48,
+        48,
+        48
+      ]
+    }
+  },
+  "candidate-codec": {
+    "program": "eca085dfb94b71d0eb29fa2d88e2549a183b64eca21cdf80ff6971c95f246072",
+    "fixed": {
+      "trials": 2774,
+      "hits": [
+        0,
+        0
+      ]
+    },
+    "expanded": {
+      "trials": 64559,
+      "hits": [
+        244,
+        244
+      ]
+    }
+  },
+  "diagnostic-hadris": {
+    "suite_passed_ignored": [
+      75,
+      0
+    ],
+    "unresolved": "invalid target"
+  },
+  "diagnostic-hiroz": {
+    "suite_passed_ignored": [
+      8,
+      0
+    ],
+    "program": "99d9ef1f850d0fe49f0686445d6ec36920e2c7040f59a6894e76f8f567afbae4",
+    "fixed": {
+      "trials": 16,
+      "hits": [
+        16
+      ]
+    }
+  },
+  "external-felis": {
+    "suite_passed_ignored": [
+      1107,
+      3
+    ],
+    "program": "9436f07f1346bf7f60988ee66bba519fd75e2d00c0e9838557eac9e751b7af1f",
+    "fixed": {
+      "trials": 137,
+      "hits": [
+        21,
+        21
+      ]
+    },
+    "expanded": {
+      "trials": 8489,
+      "hits": [
+        740,
+        740
+      ]
+    }
+  },
+  "external-hadris": {
+    "unresolved": "unparsed Rust"
+  },
+  "external-hiroz": {
+    "unresolved": "need a statement assertion and one to three typed inputs"
+  },
+  "external-mudcrab": {
+    "suite_passed_ignored": [
+      10,
+      0
+    ],
+    "program": "062ddbbdda4d4f66cafd1dbbc119c7a138cfa994cee7a332b0a546f04bacb331",
+    "fixed": {
+      "trials": 32,
+      "hits": [
+        16,
+        16
+      ]
+    },
+    "expanded": {
+      "trials": 32,
+      "hits": [
+        16,
+        16
+      ]
+    }
+  },
+  "guided-hadris": {
+    "program": "d434bd43685a942cddded1afae926c88bebb7abffa4643d04677c4079dfa9286",
+    "fixed": {
+      "trials": 57138,
+      "hits": [
+        52639,
+        217,
+        6,
+        6,
+        4276,
+        4276
+      ]
+    }
+  },
+  "guided-hiroz": {
+    "program": "c412d15cb3fb246c9fc585ad4e6bf7b561112eebb3a10183b0d58f448b93b721",
+    "fixed": {
+      "trials": 16,
+      "hits": [
+        16
+      ]
+    }
+  },
+  "history-format": {
+    "reuse": false,
+    "before": [
+      17,
+      12
+    ],
+    "after": [
+      18,
+      14
+    ],
+    "build_seconds": 1.1098156349999897,
+    "test_seconds": 0.0032604959999957828
+  },
+  "history-proof": {
+    "reuse": true,
+    "before": [
+      18,
+      14
+    ],
+    "after": [
+      18,
+      18
+    ],
+    "build_seconds": 1.6743364399999976,
+    "test_seconds": 0.003672205999997402
+  },
+  "width-hadris": {
+    "program": "3db843ab8eb4e0d2aab9ce00233b136e947907cc5d75e5e092c4f96c842020ef",
+    "fixed": {
+      "trials": 32834,
+      "hits": [
+        29854,
+        0,
+        0,
+        0,
+        2980,
+        2980
+      ]
+    }
+  }
+}

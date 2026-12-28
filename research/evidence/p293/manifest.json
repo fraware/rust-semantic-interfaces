@@ -1,0 +1,26 @@
+{
+  "initial-mudcrab": {
+    "run": 51445273963,
+    "commit": "26c34bc613f9f00bc2cb8f84afc449a01531e231",
+    "artifact": 17708718527,
+    "sha256": "f744b58ead13b928d02e3bc332517c5abe17398ff3673b3eb61a32d633f307b9"
+  },
+  "initial-felis": {
+    "run": 51445273963,
+    "commit": "26c34bc613f9f00bc2cb8f84afc449a01531e231",
+    "artifact": 17708284399,
+    "sha256": "455e11cedbb47214c5d5ec96a3cd4a92dbafcc9ce72da28fc757a066ca0ab4fb"
+  },
+  "final-felis": {
+    "run": 51445718425,
+    "commit": "596253ac3be282da00667bcec01192f5ae37cefd",
+    "artifact": 17710996877,
+    "sha256": "4a10cebd3e02f4fb027892185138c97e9e89726121ee4c0837c1da0f76618dc1"
+  },
+  "final-mudcrab": {
+    "run": 51445718425,
+    "commit": "596253ac3be282da00667bcec01192f5ae37cefd",
+    "artifact": 17710587611,
+    "sha256": "9b2695e9023766194f90c74990378a720da4996a368703d95f4991fd95f17f6c"
+  }
+}

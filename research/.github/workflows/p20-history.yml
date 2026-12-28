@@ -1,0 +1,41 @@
+name: P20 downstream transfer
+on:
+  push:
+    branches: [review/p20-resolution]
+    paths:
+      - '.github/workflows/p20-history.yml'
+      - 'integrations/p20/history.py'
+      - 'integrations/p20/history.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0, 1, 2, 3]
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_TERM_COLOR: never
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 61f582911a8014e4762fddf52ae5a8809a25871f
+          path: frozen
+          persist-credentials: false
+      - run: |
+          test "$(git -C frozen rev-parse HEAD)" = "61f582911a8014e4762fddf52ae5a8809a25871f"
+          python3 -m pip install ./frozen --no-build-isolation
+          python3 integrations/p20/history.py ${{ matrix.slot }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-${{ matrix.slot }}
+          path: results/
+          if-no-files-found: error

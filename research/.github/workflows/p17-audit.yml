@@ -1,0 +1,23 @@
+name: P17 archived result audit
+on:
+  push:
+    branches: [review/p17-downstream, review/project-reference]
+    paths:
+      - '.github/workflows/p17-audit.yml'
+      - 'integrations/p17/**'
+      - 'evidence/p17/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum --check evidence/p17/SHA256SUMS
+          python3 integrations/p17/audit.py evidence/p17/*.zip > observed.jsonl
+          diff -u evidence/p17/results.jsonl observed.jsonl
+          python3 integrations/p17/verify.py

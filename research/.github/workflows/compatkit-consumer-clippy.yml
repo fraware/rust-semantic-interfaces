@@ -1,0 +1,126 @@
+name: Private P10 real Clippy semantic compatibility consumer
+
+on:
+  push:
+    branches:
+      - review/compatibility-kit-consumer-pilots
+      - review/project-reference
+    paths:
+      - 'integrations/clippy/**'
+      - '.github/workflows/compatkit-consumer-clippy.yml'
+      - 'compatkit/**'
+      - 'integrations/native_audit.py'
+      - 'integrations/tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clippy-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate native Cargo JSON adapter fail-closed behavior
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s integrations/clippy/tests -p 'test_*.py' -v
+      - name: Install two exact Rust compilers and their matching Clippy components
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly-2026-11-23 --profile minimal -c clippy --no-self-update
+          rustup toolchain install nightly-2026-12-18 --profile minimal -c clippy --no-self-update
+          RUSTUP_TOOLCHAIN=nightly-2026-11-23 cargo clippy --version
+          RUSTUP_TOOLCHAIN=nightly-2026-12-18 cargo clippy --version
+      - name: Run existing Clippy against both compilers through compatibility kit
+        run: |
+          set -euo pipefail
+          if ! python3 -m compatkit check integrations/clippy/compatibility.json \
+            --out clippy-compat-evidence; then
+            cat clippy-compat-evidence/report.md
+            for log in clippy-compat-evidence/logs/*/*.stderr.txt; do
+              echo "===== ORIGINAL CONSUMER ERROR $log ====="
+              tail -n 120 "$log"
+            done
+            exit 1
+          fi
+          python3 -m compatkit verify clippy-compat-evidence \
+            | tee clippy-compat-evidence/independent-replay.json
+          python3 integrations/native_audit.py clippy clippy-compat-evidence \
+            | tee clippy-compat-evidence/native-replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("clippy-compat-evidence/report.json").read_text())
+          assert r["status"] == "pass", r["counts"]
+          assert r["counts"] == {"pass": 4}, r["counts"]
+          assert [v["probe"]["commit"] for v in r["variants"]] == [
+              "137d1d49458b73b7b85d2c1599d8730886d65e47",
+              "78147363537551730187a46a130ed2bc2b08a8bd",
+          ]
+          for v in r["variants"]:
+              assert v["cases"][0]["observed"] == {
+                  "clippy::len_zero.present": True,
+                  "clippy::len_zero.count": 1,
+              }
+              assert v["cases"][1]["observed"] == {
+                  "clippy::len_zero.present": False,
+                  "clippy::len_zero.count": 0,
+              }
+          print("REAL_CLIPPY_COMPATIBILITY", r["counts"], r["warnings"])
+          PY
+      - name: Native source mutation must produce two real semantic regressions
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/clippy-mutant"
+          cp -a integrations/clippy/. "$RUNNER_TEMP/clippy-mutant/"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          file = Path(os.environ["RUNNER_TEMP"]) / "clippy-mutant/fixtures/len_zero_bad/src/lib.rs"
+          source = file.read_text(encoding="utf-8")
+          anchor = "input.len() > 0"
+          assert source.count(anchor) == 1
+          file.write_text(source.replace(anchor, "!input.is_empty()"), encoding="utf-8")
+          print("CLIPPY_NEGATIVE_CONTROL_MUTATION", anchor, "!input.is_empty()")
+          PY
+          if python3 -m compatkit check \
+            "$RUNNER_TEMP/clippy-mutant/compatibility.json" \
+            --out clippy-mutant-evidence; then
+            echo "ERROR: mutated native Clippy source incorrectly accepted" >&2
+            exit 1
+          else
+            code=$?
+            test "$code" -eq 1
+          fi
+          python3 -m compatkit verify clippy-mutant-evidence \
+            | tee clippy-mutant-evidence/independent-replay.json
+          python3 integrations/native_audit.py clippy clippy-mutant-evidence \
+            | tee clippy-mutant-evidence/native-replay.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("clippy-mutant-evidence/report.json").read_text())
+          assert r["status"] == "fail"
+          assert r["counts"] == {"semantic_regression": 2, "pass": 2}, r["counts"]
+          assert all(
+              v["cases"][0]["observed"] == {
+                  "clippy::len_zero.present": False,
+                  "clippy::len_zero.count": 0
+              } for v in r["variants"]
+          )
+          print("NATIVE_CLIPPY_MUTATION_REJECTED", r["counts"])
+          PY
+      - name: Preserve exact Clippy native diagnostics and independent replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compatibility-kit-clippy-native
+          path: |
+            clippy-compat-evidence/
+            clippy-mutant-evidence/
+          if-no-files-found: warn
+          retention-days: 30

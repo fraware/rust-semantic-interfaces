@@ -1,0 +1,30 @@
+name: P23 focused policy
+on:
+  push:
+    branches: [review/p23-identity]
+    paths: ['integrations/p23/consumer.py', '.github/workflows/p23-consumer.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: [nightly-2026-11-23, nightly-2026-12-18]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 integrations/p23/consumer.py ${{ matrix.pin }} --focused
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focused-${{ matrix.pin }}
+          path: |
+            results/
+            !results/**/observe
+            !results/**/guard
+            !results/**/*.rmeta
+          if-no-files-found: error

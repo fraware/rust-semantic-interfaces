@@ -1,0 +1,20 @@
+name: P24 evidence audit
+on:
+  push:
+    branches: [review/p24-correspondence, review/project-reference]
+    paths:
+      - 'compatkit/discover.py'
+      - 'integrations/p24/**'
+      - 'evidence/p24/**'
+      - '.github/workflows/p24-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s integrations/p24
+      - run: python3 integrations/p24/audit.py

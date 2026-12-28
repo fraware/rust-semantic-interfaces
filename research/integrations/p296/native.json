@@ -1,0 +1,24 @@
+{
+  "sort": {
+    "repo": "michael-denyer/pySusie",
+    "rev": "4a2fe165f739acd91b448b16bf6631b926969a85",
+    "selection": [],
+    "scope": [
+      "proofs::sort_of_8_values_is_a_stable_ordered_permutation",
+      "proofs::sort_of_17_leaves_ties_where_libstdcxx_does"
+    ],
+    "reason": "The only intervention is inside sort's is_empty branch. The first harness passes eight elements. The second repeatedly passes arrays of seventeen elements through sort_gives, which takes a slice of that same length. No selected call reaches this arm. Conditional on a valid prior, review the edit and retain both passes in the counterfactual schedule."
+  },
+  "controls": {
+    "selection": [
+      "later_call",
+      "later_iteration"
+    ],
+    "scope": [
+      "later_call",
+      "later_iteration",
+      "restricted"
+    ],
+    "reason": "The changed branch inputs are two and three. The bound n <= 2 excludes both. This baseline is retrospective."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "project": "kani-stock-native-proof-verdicts",
+  "variants": [
+    {
+      "id": "kani-november",
+      "toolchain": "nightly-2026-11-23",
+      "rustc_commit": "137d1d49458b73b7b85d2c1599d8730886d65e47"
+    },
+    {
+      "id": "kani-december-proposal",
+      "toolchain": "nightly-2026-12-18",
+      "rustc_commit": "78147363537551730187a46a130ed2bc2b08a8bd"
+    }
+  ],
+  "timeout_seconds": 600,
+  "build": [
+    "python3",
+    "build.py"
+  ],
+  "inputs": [
+    {
+      "path": "build.py"
+    },
+    {
+      "path": "probe.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "same_trait_foo",
+      "argv": [
+        "python3",
+        "probe.py",
+        "same_trait_foo"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "same_trait_bar",
+      "argv": [
+        "python3",
+        "probe.py",
+        "same_trait_bar"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "other_trait_bar",
+      "argv": [
+        "python3",
+        "probe.py",
+        "other_trait_bar"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "supertrait",
+      "argv": [
+        "python3",
+        "probe.py",
+        "supertrait"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "method_generics",
+      "argv": [
+        "python3",
+        "probe.py",
+        "method_generics"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "trait_contract",
+      "argv": [
+        "python3",
+        "probe.py",
+        "trait_contract"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "SUCCESSFUL",
+          "kani.failed_property_present": false
+        }
+      }
+    },
+    {
+      "id": "wrong_assertion",
+      "argv": [
+        "python3",
+        "probe.py",
+        "wrong_assertion"
+      ],
+      "expected": {
+        "decisions": {
+          "kani.verification": "FAILED",
+          "kani.failed_property_present": true
+        }
+      }
+    }
+  ]
+}

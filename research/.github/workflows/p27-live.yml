@@ -1,0 +1,54 @@
+name: P27 live historical probes
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: Registered experiment
+        type: choice
+        required: true
+        options:
+          - replay db-new
+          - replay meter-new
+          - retry db-old
+          - retry meter-old
+          - trace prior
+          - trace introduced
+          - trace candidate
+          - partitions old
+          - partitions new
+          - reverse old
+          - reverse new
+          - matrix codec
+          - split codec
+          - meter old
+          - meter new
+          - projection old
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPERIMENT: ${{ inputs.experiment }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          cargo install --locked kani-verifier --version "=0.68.0" >results/install.log 2>&1
+          kani setup >results/setup.log 2>&1
+          export RUSTUP_TOOLCHAIN=nightly-2026-08-21
+          export CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback
+          rustc -vV >results/compiler.txt
+          python3 -m pip install -r integrations/p21/requirements.txt
+          read -r driver case_name <<< "$EXPERIMENT"
+          [[ "$driver" =~ ^(replay|retry|trace|partitions|reverse|matrix|split|meter|projection)$ ]]
+          [[ "$case_name" =~ ^[a-z-]+$ ]]
+          PYTHONPATH=integrations/p26 python3 "integrations/p27/$driver.py" "$case_name"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p27-live
+          path: results/

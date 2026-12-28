@@ -1,0 +1,23 @@
+name: P29.2 domain checks
+on:
+  push:
+    branches: [review/p29-structured, review/project-reference]
+    paths: ['integrations/p292/**', 'evidence/p292/**', 'docs/P29_2.md', '.github/workflows/p292-check.yml']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p26:integrations/p28:integrations/p29
+          rustc -vV
+          python3 -m unittest discover -s integrations/p292 -v
+          python3 -m unittest discover -s integrations/p29 -v
+          python3 -O integrations/p29/checks/audit.py
+          python3 -O integrations/p292/recheck.py

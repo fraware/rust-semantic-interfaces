@@ -1,0 +1,14 @@
+[
+  {
+    "repo": "facebookexperimental/resctl-demo",
+    "rev": "348834c017eb643f227a1d1bef899248e56af172",
+    "fix": "5bf961fd986ce5f7ca69bd0199d97fdc93b291d2",
+    "method": "div_ceil",
+    "old": "1.72.0",
+    "new": "1.73.0",
+    "package": "rd-util",
+    "native": true,
+    "native_first": false,
+    "identity": true
+  }
+]

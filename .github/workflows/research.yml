@@ -1,0 +1,36 @@
+name: Research evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay archived evidence and test the research copy
+        working-directory: research
+        run: |
+          python3 -O integrations/p296/audit.py
+          python3 -O integrations/p297/audit.py
+          python3 -m unittest discover -s compatkit/tests
+      - name: Check research links and recovery index
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path(".")
+          for doc in ("README.md", "RESEARCH.md"):
+              for path in re.findall(r"\]\(([^)#]+)\)", (root / doc).read_text()):
+                  if "://" not in path and not (root / path).exists():
+                      raise SystemExit(f"{doc}: missing {path}")
+          rows = [line.split("\t") for line in (root / "branches.tsv").read_text().splitlines()]
+          if len(rows) != 87 or len({name for name, _, _ in rows}) != 87:
+              raise SystemExit("Incomplete original branch inventory")
+          if any(not re.fullmatch("[a-f0-9]{40}", sha) for _, sha, _ in rows):
+              raise SystemExit("Invalid archived commit identifier")
+          PY

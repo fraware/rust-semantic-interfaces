@@ -1,0 +1,37 @@
+name: P25 historical Kani
+on:
+  push:
+    branches: [review/p25-proof-dependencies]
+    paths: ['integrations/p25/case.rs','integrations/p25/run.py','.github/workflows/p25-kani.yml']
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: 0.58.0
+            pin: nightly-2025-01-07
+          - version: 0.62.0
+            pin: nightly-2025-04-24
+          - version: 0.65.0
+            pin: nightly-2025-08-06
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          cargo install --locked kani-verifier --version "=${{ matrix.version }}" 2>&1 | tee results/install.log
+          kani setup 2>&1 | tee results/setup.log
+          rustup toolchain install ${{ matrix.pin }} --profile minimal
+          python3 integrations/p25/run.py ${{ matrix.pin }}
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proofs-${{ matrix.version }}
+          path: results/

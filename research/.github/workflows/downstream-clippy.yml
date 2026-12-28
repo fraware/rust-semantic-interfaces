@@ -1,0 +1,40 @@
+name: Downstream Clippy comparison
+on:
+  push:
+    branches: [review/clippy-downstream, review/project-reference]
+    paths:
+      - '.github/workflows/downstream-clippy.yml'
+      - 'integrations/clippy/downstream.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rust-lang/rustc-hash
+          ref: d4175cea6c42a3babe22c925799e6adbfb0b0bae
+          path: upstream
+          persist-credentials: false
+      - name: Test native evidence replay
+        run: python3 -m unittest discover -s integrations/tests
+      - name: Install pinned compilers and Clippy
+        run: |
+          for pin in nightly-2026-11-23 nightly-2026-12-18; do
+            rustup toolchain install "$pin" --profile minimal -c clippy
+          done
+      - name: Compare original diagnostics and replay kit evidence
+        run: python3 integrations/clippy/downstream.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: downstream-clippy
+          path: downstream-evidence/
+          include-hidden-files: true
+          if-no-files-found: error

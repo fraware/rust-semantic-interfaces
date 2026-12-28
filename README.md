@@ -20,6 +20,8 @@ before the run? It keeps the answers separate.
 These rows illustrate one decision. A mismatch warrants investigation of the
 tool, the environment and the expectation itself.
 
+[Research and experiments](RESEARCH.md) · [Roadmap](https://github.com/fraware/rust-semantic-interfaces/issues/2) · [Citation](CITATION.cff)
+
 ## Run the trait example
 
 Use Linux with Python 3.11 or later and rustup. From the source root, run
@@ -126,4 +128,6 @@ in place of `python3 -m compatkit`. Version 0.1.0 focuses on `check` and
 
 For research use, cite the software using `CITATION.cff` and report the
 exact revision or source archive digest alongside your results.
-The kit is distributed under the MIT License. See `LICENSE`.
+The standalone kit is distributed under the MIT License. See `LICENSE`.
+The historical material under `research/` is separate from the kit. Consult
+[the research guide](RESEARCH.md) for provenance and reproduction instructions.

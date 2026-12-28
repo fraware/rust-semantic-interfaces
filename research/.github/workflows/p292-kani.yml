@@ -1,0 +1,35 @@
+name: P29.2 matched Kani control
+on:
+  push:
+    branches: [review/p29-structured]
+    paths: ['integrations/p292/control.rs','integrations/p292/domains.py','integrations/p292/emit.py','.github/workflows/p292-kani.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          cp integrations/p292/control.rs results/control.rs
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p26:integrations/p28:integrations/p29
+          python3 integrations/p292/emit.py results/control.rs property results/probe
+          cat results/control.rs results/probe/challenge.rs > scratch.rs
+          rustc --edition=2021 --test scratch.rs -o probe
+          ./probe --nocapture | tee results/native.log
+          grep -Eq '^P28 completed 512 hits \[[1-9][0-9]*(, [1-9][0-9]*){3}\]' results/native.log
+          cargo install --locked kani-verifier --version "=0.68.0"
+          kani setup
+          set -o pipefail
+          kani results/control.rs --harness property 2>&1 | tee results/kani.log
+          grep -F 'VERIFICATION:- SUCCESSFUL' results/kani.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structured-control
+          path: results/

@@ -1,0 +1,20 @@
+{
+  "codec": {
+    "repo": "Logical-Works-Inc/logical-DB",
+    "commit": "ad0601b4e4bf09fe65756beaf8140641641ab732",
+    "package": "logical-db",
+    "source": "kernel/src/verify.rs",
+    "host": "kernel/src/lib.rs",
+    "kani": false,
+    "harness": "decode_is_total_and_reencode_reproduces_the_input"
+  },
+  "key": {
+    "repo": "Logical-Works-Inc/logical-DB",
+    "commit": "ad0601b4e4bf09fe65756beaf8140641641ab732",
+    "package": "logical-db",
+    "source": "kernel/src/verify.rs",
+    "host": "kernel/src/lib.rs",
+    "kani": false,
+    "harness": "split_key_inverts_point_key_for_every_class_and_ts"
+  }
+}

@@ -1,0 +1,1606 @@
+{
+  "ablation": {
+    "consecutive": {
+      "broad": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 2,
+        "quiet": 2
+      },
+      "required_cover": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "sensitivity": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "strict": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      },
+      "target": {
+        "false_alarm": 0,
+        "hit": 2,
+        "miss": 0,
+        "quiet": 2
+      }
+    },
+    "stable": {
+      "all_mir": {
+        "false_alarm": 1,
+        "hit": 4,
+        "miss": 0,
+        "quiet": 0
+      },
+      "all_source": {
+        "false_alarm": 1,
+        "hit": 3,
+        "miss": 1,
+        "quiet": 0
+      },
+      "caller_mir": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 4,
+        "quiet": 1
+      },
+      "deployed": {
+        "false_alarm": 0,
+        "hit": 4,
+        "miss": 0,
+        "quiet": 1
+      },
+      "flags": {
+        "false_alarm": 0,
+        "hit": 1,
+        "miss": 3,
+        "quiet": 1
+      },
+      "immediate_mir": {
+        "false_alarm": 0,
+        "hit": 3,
+        "miss": 1,
+        "quiet": 1
+      },
+      "modeled": {
+        "false_alarm": 0,
+        "hit": 0,
+        "miss": 4,
+        "quiet": 1
+      }
+    }
+  },
+  "factor": {
+    "both": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "FAILED"
+      },
+      "edges": [
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "core::num::<impl u8>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe not reached",
+          "model",
+          "probe_weak.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "1/256",
+          "table.out"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "Result::<Result<u8, u8>, u8>::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe not reached",
+          "error_model",
+          "probe_weak_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "255/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "FAILED",
+          "caller_contract.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 1,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "core::num::<impl u8>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 255,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "Result::<Result<u8, u8>, u8>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.080165,
+        "contract": 2.983412,
+        "native": 0.074197,
+        "probe_weak": 1.04451,
+        "probe_weak_error": 1.087793,
+        "strict": 1.174322,
+        "strict_error": 1.17983,
+        "table": 0.00185,
+        "weak": 1.02186,
+        "weak_error": 1.067869
+      }
+    },
+    "div": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "FAILED"
+      },
+      "edges": [
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "core::num::<impl u8>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe not reached",
+          "model",
+          "probe_weak.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "1/256",
+          "table.out"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "case.mir"
+        ],
+        [
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "calls",
+          "normalize",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe reached",
+          "error_model",
+          "probe_weak_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "FAILED",
+          "caller_contract.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 1,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "core::num::<impl u8>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.721266,
+        "contract": 6.663801,
+        "native": 0.067123,
+        "probe_weak": 1.337916,
+        "probe_weak_error": 1.866213,
+        "strict": 1.336445,
+        "strict_error": 1.353631,
+        "table": 0.002889,
+        "weak": 1.363553,
+        "weak_error": 1.316356
+      }
+    },
+    "err": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "SUCCESSFUL"
+      },
+      "edges": [
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "calls",
+          "rule",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe reached",
+          "model",
+          "probe_weak.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "Result::<Result<u8, u8>, u8>::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe not reached",
+          "error_model",
+          "probe_weak_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "255/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "SUCCESSFUL",
+          "caller_contract.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<u8 as DivisorPolicy>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 255,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "Result::<Result<u8, u8>, u8>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.504844,
+        "contract": 3.357042,
+        "native": 0.066313,
+        "probe_weak": 1.828063,
+        "probe_weak_error": 1.305137,
+        "strict": 1.304245,
+        "strict_error": 1.367225,
+        "table": 0.001599,
+        "weak": 1.56404,
+        "weak_error": 1.40283
+      }
+    },
+    "none": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "SUCCESSFUL"
+      },
+      "edges": [
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "calls",
+          "rule",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe reached",
+          "model",
+          "probe_weak.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "case.mir"
+        ],
+        [
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "calls",
+          "normalize",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe reached",
+          "error_model",
+          "probe_weak_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "SUCCESSFUL",
+          "caller_contract.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<u8 as DivisorPolicy>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.573144,
+        "contract": 3.635253,
+        "native": 0.064584,
+        "probe_weak": 2.289468,
+        "probe_weak_error": 2.271256,
+        "strict": 1.568918,
+        "strict_error": 1.562704,
+        "table": 0.001619,
+        "weak": 2.20785,
+        "weak_error": 1.650238
+      }
+    }
+  },
+  "history": {
+    "history-redis": {
+      "cases": {
+        "parent-2021": {
+          "build": "failed",
+          "codes": [
+            "E0277",
+            "renamed_and_removed_lints",
+            "tail_expr_drop_order"
+          ]
+        },
+        "parent-2024": {
+          "build": "failed",
+          "codes": [
+            "E0277",
+            "renamed_and_removed_lints"
+          ]
+        },
+        "repair-2021": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints",
+            "tail_expr_drop_order"
+          ]
+        },
+        "repair-2024": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints"
+          ]
+        }
+      },
+      "lock": "e78e9649524221504f9524896d609debb5689d3d38caa3b0cbfb8ad8fd36c11e",
+      "parent": "1eacd8a8b2229bd7cebb65476f6d254bcd69fa5b",
+      "repair": "219296f65bcc02fc650bd3346c2ea70614fc6b39"
+    },
+    "history-snow": {
+      "cases": {
+        "parent-2021": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints",
+            "tail_expr_drop_order"
+          ]
+        },
+        "parent-2024": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints"
+          ]
+        },
+        "repair-2021": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints",
+            "tail_expr_drop_order"
+          ]
+        },
+        "repair-2024": {
+          "build": "passed",
+          "codes": [
+            "renamed_and_removed_lints"
+          ]
+        }
+      },
+      "lock": "44d368695859ec23ced9d287b7b1dc7bbb8ff0dab8a7e68c650ba23fda7a3096",
+      "parent": "6c2031b7a2e0fe9b007e80ad1163850a1a5edc45",
+      "repair": "1b483eeb5ce93ff7fcc45f89460b9f664603adec"
+    },
+    "legacy-redis": {
+      "cases": {
+        "parent-2021": {
+          "build": "passed",
+          "codes": [
+            "dependency_on_unit_never_type_fallback",
+            "tail_expr_drop_order"
+          ]
+        },
+        "parent-2024": {
+          "build": "failed",
+          "codes": [
+            "E0277"
+          ]
+        },
+        "repair-2021": {
+          "build": "passed",
+          "codes": [
+            "tail_expr_drop_order"
+          ]
+        },
+        "repair-2024": {
+          "build": "passed",
+          "codes": []
+        },
+        "same_lock_newer_check": "dependency redis-0.23.3 E0277"
+      },
+      "lock": "39c6fff4407266cf4830cd2d3c31aaef6cbbbf19030cfd00d2bea405f3239af4",
+      "parent": "1eacd8a8b2229bd7cebb65476f6d254bcd69fa5b",
+      "repair": "219296f65bcc02fc650bd3346c2ea70614fc6b39"
+    }
+  },
+  "matched": {
+    "lock": "ddc4e51757c02deec34297f52637ed00d3ccb9d9ac117881a683e0ecfe83e045",
+    "nightly-2025-08-06-parent": {
+      "failed": false,
+      "lines": [],
+      "warned": true
+    },
+    "nightly-2025-08-06-repair": {
+      "failed": false,
+      "lines": [],
+      "warned": false
+    },
+    "nightly-2026-11-23-parent": {
+      "failed": true,
+      "lines": [
+        41,
+        42,
+        78
+      ],
+      "warned": false
+    },
+    "nightly-2026-11-23-repair": {
+      "failed": false,
+      "lines": [],
+      "warned": false
+    }
+  },
+  "seconds": {
+    "baseline": 6.385475,
+    "native": 0.20174,
+    "reach": 7.225669,
+    "strict": 6.415498,
+    "with_cover": 5.50628
+  },
+  "stable": {
+    "edges": [
+      [
+        "modeled",
+        "checks",
+        "subject::decide",
+        "src/lib.rs"
+      ],
+      [
+        "modeled",
+        "replaces adapter::read",
+        "model = 7",
+        "src/lib.rs"
+      ],
+      [
+        "deployed",
+        "checks",
+        "subject::decide",
+        "src/lib.rs"
+      ],
+      [
+        "subject::decide",
+        "calls",
+        "adapter::read",
+        "subject.mir"
+      ],
+      [
+        "adapter::read",
+        "calls",
+        "leaf::base",
+        "adapter.mir"
+      ],
+      [
+        "adapter::read",
+        "reads",
+        "Policy::EXTRA",
+        "adapter/src/lib.rs"
+      ],
+      [
+        "adapter::read",
+        "uses",
+        "cfg(alternate)",
+        "adapter/src/lib.rs"
+      ]
+    ],
+    "variants": {
+      "base": {
+        "changed_mir": [],
+        "changed_source": [],
+        "deployed": "SUCCESSFUL",
+        "flags": "",
+        "modeled": "SUCCESSFUL",
+        "output": 7,
+        "seconds": {
+          "adapter": 0.07298,
+          "deployed": 0.263778,
+          "leaf": 0.046578,
+          "modeled": 0.391537,
+          "native": 0.182958,
+          "subject": 0.053397,
+          "test": 0.120593
+        }
+      },
+      "body": {
+        "changed_mir": [
+          "adapter"
+        ],
+        "changed_source": [
+          "adapter/src/lib.rs"
+        ],
+        "deployed": "FAILED",
+        "flags": "",
+        "modeled": "SUCCESSFUL",
+        "output": 8,
+        "seconds": {
+          "adapter": 0.072456,
+          "deployed": 0.265075,
+          "leaf": 0.047439,
+          "modeled": 0.352369,
+          "native": 0.179855,
+          "subject": 0.054836,
+          "test": 0.122639
+        }
+      },
+      "config": {
+        "changed_mir": [
+          "adapter"
+        ],
+        "changed_source": [],
+        "deployed": "FAILED",
+        "flags": "--cfg=alternate",
+        "modeled": "SUCCESSFUL",
+        "output": 8,
+        "seconds": {
+          "adapter": 0.077043,
+          "deployed": 0.270921,
+          "leaf": 0.047577,
+          "modeled": 1.178331,
+          "native": 0.181183,
+          "subject": 0.070066,
+          "test": 0.131844
+        }
+      },
+      "constant": {
+        "changed_mir": [
+          "adapter"
+        ],
+        "changed_source": [
+          "adapter/src/lib.rs"
+        ],
+        "deployed": "FAILED",
+        "flags": "",
+        "modeled": "SUCCESSFUL",
+        "output": 8,
+        "seconds": {
+          "adapter": 0.073193,
+          "deployed": 0.265655,
+          "leaf": 0.050106,
+          "modeled": 0.355253,
+          "native": 0.185032,
+          "subject": 0.053615,
+          "test": 0.129679
+        }
+      },
+      "dependency": {
+        "changed_mir": [
+          "leaf"
+        ],
+        "changed_source": [
+          "adapter/leaf/src/lib.rs"
+        ],
+        "deployed": "FAILED",
+        "flags": "",
+        "modeled": "SUCCESSFUL",
+        "output": 8,
+        "seconds": {
+          "adapter": 0.074667,
+          "deployed": 0.263783,
+          "leaf": 0.046101,
+          "modeled": 0.349024,
+          "native": 0.181745,
+          "subject": 0.052908,
+          "test": 0.121564
+        }
+      },
+      "neutral": {
+        "changed_mir": [
+          "leaf"
+        ],
+        "changed_source": [
+          "adapter/leaf/src/lib.rs"
+        ],
+        "deployed": "SUCCESSFUL",
+        "flags": "",
+        "modeled": "SUCCESSFUL",
+        "output": 7,
+        "seconds": {
+          "adapter": 0.075449,
+          "deployed": 0.271605,
+          "leaf": 0.0486,
+          "modeled": 0.386008,
+          "native": 0.185627,
+          "subject": 0.060386,
+          "test": 0.125979
+        }
+      }
+    }
+  },
+  "versions": {
+    "0.58.0": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "SUCCESSFUL"
+      },
+      "contracts": {
+        "coverage": {
+          "weak": {
+            "accept": true,
+            "covers": {
+              "P25 divisor reached": "SATISFIED"
+            },
+            "proof": "SUCCESSFUL"
+          },
+          "weak_error": {
+            "accept": true,
+            "covers": {
+              "P25 error reached": "SATISFIED"
+            },
+            "proof": "SUCCESSFUL"
+          }
+        },
+        "normal": {
+          "broad_contract": "SUCCESSFUL",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "SUCCESSFUL"
+        },
+        "restricted": {
+          "broad_contract": "FAILED",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "FAILED"
+        },
+        "seconds": {
+          "coverage": 2.404707,
+          "normal": 5.78465,
+          "restricted": 5.101311
+        }
+      },
+      "edges": [
+        [
+          "fixed",
+          "checks",
+          "repaired",
+          "fixed.out"
+        ],
+        [
+          "repaired",
+          "qualified",
+          "DivisorPolicy::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "<u8 as DivisorPolicy>::is_multiple_of",
+          "calls",
+          "rule",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe reached",
+          "model",
+          "reach.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "fixed_error",
+          "checks",
+          "restore",
+          "fixed_error.out"
+        ],
+        [
+          "restore",
+          "qualified",
+          "ErrorPolicy::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "case.mir"
+        ],
+        [
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "calls",
+          "normalize",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe reached",
+          "error_model",
+          "reach_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "SUCCESSFUL",
+          "caller_contract.out"
+        ],
+        [
+          "weak",
+          "cover SATISFIED",
+          "P25 divisor reached",
+          "coverage/weak.out"
+        ],
+        [
+          "weak_error",
+          "cover SATISFIED",
+          "P25 error reached",
+          "coverage/weak_error.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<u8 as DivisorPolicy>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.656062,
+        "compiler": 0.012232,
+        "contract": 3.890427,
+        "fixed": 1.747155,
+        "fixed_error": 1.805216,
+        "fixed_reach": 1.989429,
+        "fixed_reach_error": 2.00537,
+        "native": 0.062797,
+        "reach": 2.081955,
+        "reach_error": 1.947927,
+        "strict": 1.722201,
+        "strict_error": 1.661736,
+        "table": 0.001704,
+        "version": 0.003103,
+        "weak": 1.710425,
+        "weak_error": 1.589001
+      }
+    },
+    "0.62.0": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "FAILED"
+      },
+      "contracts": {
+        "coverage": {
+          "weak": {
+            "accept": false,
+            "covers": {
+              "P25 divisor reached": "MISSING"
+            },
+            "proof": "SUCCESSFUL"
+          },
+          "weak_error": {
+            "accept": true,
+            "covers": {
+              "P25 error reached": "SATISFIED"
+            },
+            "proof": "SUCCESSFUL"
+          }
+        },
+        "normal": {
+          "broad_contract": "SUCCESSFUL",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "SUCCESSFUL"
+        },
+        "restricted": {
+          "broad_contract": "SUCCESSFUL",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "FAILED"
+        },
+        "seconds": {
+          "coverage": 2.732766,
+          "normal": 4.545288,
+          "restricted": 4.307925
+        }
+      },
+      "edges": [
+        [
+          "fixed",
+          "checks",
+          "repaired",
+          "fixed.out"
+        ],
+        [
+          "repaired",
+          "qualified",
+          "DivisorPolicy::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "core::num::<impl u8>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe not reached",
+          "model",
+          "reach.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "1/256",
+          "table.out"
+        ],
+        [
+          "fixed_error",
+          "checks",
+          "restore",
+          "fixed_error.out"
+        ],
+        [
+          "restore",
+          "qualified",
+          "ErrorPolicy::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "case.mir"
+        ],
+        [
+          "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "calls",
+          "normalize",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe reached",
+          "error_model",
+          "reach_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "0/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "FAILED",
+          "caller_contract.out"
+        ],
+        [
+          "weak",
+          "cover MISSING",
+          "P25 divisor reached",
+          "coverage/weak.out"
+        ],
+        [
+          "weak_error",
+          "cover SATISFIED",
+          "P25 error reached",
+          "coverage/weak_error.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 1,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "core::num::<impl u8>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 0,
+          "first": null,
+          "gate": "no discrepancy observed",
+          "model_reached": true,
+          "strict": "SUCCESSFUL",
+          "target": "<Result<Result<u8, u8>, u8> as ErrorPolicy>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 1.254739,
+        "compiler": 0.011027,
+        "contract": 1.448576,
+        "fixed": 1.27349,
+        "fixed_error": 1.261223,
+        "fixed_reach": 1.496737,
+        "fixed_reach_error": 1.501992,
+        "native": 0.062461,
+        "reach": 1.257205,
+        "reach_error": 1.503872,
+        "strict": 1.247574,
+        "strict_error": 1.325278,
+        "table": 0.00117,
+        "version": 0.002464,
+        "weak": 1.348015,
+        "weak_error": 1.25851
+      }
+    },
+    "0.65.0": {
+      "contract": {
+        "callee": "SUCCESSFUL",
+        "caller": "FAILED"
+      },
+      "contracts": {
+        "coverage": {
+          "weak": {
+            "accept": false,
+            "covers": {
+              "P25 divisor reached": "MISSING"
+            },
+            "proof": "SUCCESSFUL"
+          },
+          "weak_error": {
+            "accept": false,
+            "covers": {
+              "P25 error reached": "MISSING"
+            },
+            "proof": "SUCCESSFUL"
+          }
+        },
+        "normal": {
+          "broad_contract": "SUCCESSFUL",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "SUCCESSFUL"
+        },
+        "restricted": {
+          "broad_contract": "SUCCESSFUL",
+          "contract": "SUCCESSFUL",
+          "qualified_contract": "FAILED"
+        },
+        "seconds": {
+          "coverage": 0.368807,
+          "normal": 1.761152,
+          "restricted": 0.774245
+        }
+      },
+      "edges": [
+        [
+          "fixed",
+          "checks",
+          "repaired",
+          "fixed.out"
+        ],
+        [
+          "repaired",
+          "qualified",
+          "DivisorPolicy::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "checks",
+          "dispatch",
+          "case.rs"
+        ],
+        [
+          "weak",
+          "declares replacement",
+          "rule => model",
+          "case.rs"
+        ],
+        [
+          "dispatch",
+          "native selection",
+          "core::num::<impl u8>::is_multiple_of",
+          "case.mir"
+        ],
+        [
+          "weak",
+          "probe not reached",
+          "model",
+          "reach.out"
+        ],
+        [
+          "strict",
+          "checks without replacement",
+          "dispatch",
+          "strict.out"
+        ],
+        [
+          "dispatch",
+          "deviating inputs",
+          "1/256",
+          "table.out"
+        ],
+        [
+          "fixed_error",
+          "checks",
+          "restore",
+          "fixed_error.out"
+        ],
+        [
+          "restore",
+          "qualified",
+          "ErrorPolicy::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "checks",
+          "collapse",
+          "case.rs"
+        ],
+        [
+          "weak_error",
+          "declares replacement",
+          "normalize => error_model",
+          "case.rs"
+        ],
+        [
+          "collapse",
+          "native selection",
+          "Result::<Result<u8, u8>, u8>::flatten",
+          "case.mir"
+        ],
+        [
+          "weak_error",
+          "probe not reached",
+          "error_model",
+          "reach_error.out"
+        ],
+        [
+          "strict_error",
+          "checks without replacement",
+          "collapse",
+          "strict_error.out"
+        ],
+        [
+          "collapse",
+          "deviating inputs",
+          "255/256",
+          "table.out"
+        ],
+        [
+          "contract",
+          "verifies",
+          "policy",
+          "contract.out"
+        ],
+        [
+          "rule",
+          "calls",
+          "policy",
+          "case.mir"
+        ],
+        [
+          "caller_contract",
+          "assumes verified contract",
+          "policy",
+          "case.rs"
+        ],
+        [
+          "caller_contract",
+          "checks dispatch",
+          "FAILED",
+          "caller_contract.out"
+        ],
+        [
+          "weak",
+          "cover MISSING",
+          "P25 divisor reached",
+          "coverage/weak.out"
+        ],
+        [
+          "weak_error",
+          "cover MISSING",
+          "P25 error reached",
+          "coverage/weak_error.out"
+        ]
+      ],
+      "observations": {
+        "weak": {
+          "discrepancies": 1,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "core::num::<impl u8>::is_multiple_of",
+          "verdict": "SUCCESSFUL"
+        },
+        "weak_error": {
+          "discrepancies": 255,
+          "first": 0,
+          "gate": "review",
+          "model_reached": false,
+          "strict": "FAILED",
+          "target": "Result::<Result<u8, u8>, u8>::flatten",
+          "verdict": "SUCCESSFUL"
+        }
+      },
+      "seconds": {
+        "caller_contract": 0.216445,
+        "compiler": 0.012954,
+        "contract": 0.44798,
+        "fixed": 0.253018,
+        "fixed_error": 0.237822,
+        "fixed_reach": 0.215059,
+        "fixed_reach_error": 0.223898,
+        "native": 0.071973,
+        "reach": 0.213603,
+        "reach_error": 0.221107,
+        "strict": 0.212048,
+        "strict_error": 0.246661,
+        "table": 0.001635,
+        "version": 0.003369,
+        "weak": 0.254664,
+        "weak_error": 0.22486
+      }
+    }
+  }
+}

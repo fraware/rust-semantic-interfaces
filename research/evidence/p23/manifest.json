@@ -1,0 +1,122 @@
+{
+  "consumer-nightly-2026-12-18": {
+    "run": 51015955121,
+    "artifact": 17528708558,
+    "sha256": "6a83945594f6878011237bb5c4a07ab9cf51626cc74e2430eef3008a830f2da0"
+  },
+  "consumer-nightly-2026-11-23": {
+    "run": 51015955121,
+    "artifact": 17527708207,
+    "sha256": "596ef769854508fad948c4782faa6b7fd08241e468c28d9fd88514385f56ce5e"
+  },
+  "history-nightly-2025-06-01": {
+    "run": 51016070567,
+    "artifact": 17529515934,
+    "sha256": "ad9ad926948027cc72da42e7506118d841499e6d6aea3d9c9493e77567116809"
+  },
+  "history-nightly-2025-05-01": {
+    "run": 51016070567,
+    "artifact": 17528319988,
+    "sha256": "e9b16f079fd082b26368241540f146c21e5e0d157fa568e94e26d3a14d0ee2d5"
+  },
+  "history-nightly-2025-03-01": {
+    "run": 51016070567,
+    "artifact": 17528002880,
+    "sha256": "a6acfcdcee857a706bcc7bb1b2a4b5c210813cb1f0fbafc0f22aabcad4ef0e0c"
+  },
+  "history-nightly-2025-07-15": {
+    "run": 51016070567,
+    "artifact": 17527923699,
+    "sha256": "7a930e47d7bcbcbc92157b1a2e90c4925ec069ba3d0420c25af7210cb7893643"
+  },
+  "history-nightly-2025-04-01": {
+    "run": 51016070567,
+    "artifact": 17527822928,
+    "sha256": "20d04a1950200fe0a8fb7896b1ce2dcbf2effa9ab99652ef6d0d1d9b952e820e"
+  },
+  "paired-nightly-2026-11-23": {
+    "run": 51016230295,
+    "artifact": 17529785363,
+    "sha256": "b56459f44719dee69bd87ede32167140d66c1b624e2e182e5e98da8cfa4be70f"
+  },
+  "paired-nightly-2026-12-18": {
+    "run": 51016230295,
+    "artifact": 17528292842,
+    "sha256": "ad09a12c0ce04ffb66fcd95c553e2a1e97eaed9377c08213abb39a3377eea02f"
+  },
+  "mono-nightly-2025-04-01": {
+    "run": 51016374390,
+    "artifact": 17529770557,
+    "sha256": "448de565e1acb120a560fff9a4791b7ff9cd29460e4a368550927bac1985d112"
+  },
+  "mono-nightly-2025-03-01": {
+    "run": 51016374390,
+    "artifact": 17529207374,
+    "sha256": "540a4080ceb13f0f9edeb8f6582f86ea003c72b7c05b0e6e719f621fb574e8bb"
+  },
+  "mono-nightly-2025-06-01": {
+    "run": 51016374390,
+    "artifact": 17528892314,
+    "sha256": "f5a4833c8029b8fdd20650b5ba4d53285aa423dfdabc938ffeb948dea9c6156e"
+  },
+  "mono-nightly-2025-05-01": {
+    "run": 51016374390,
+    "artifact": 17527259490,
+    "sha256": "d4aead6d950984501dbeaff2e912d5ba6132dc54d89bfc4fbcbcf30b3e94680a"
+  },
+  "mono-nightly-2025-07-15": {
+    "run": 51016374390,
+    "artifact": 17527199524,
+    "sha256": "33022da661aa7183c7ce653f9cdfacac766ca44865d2a21b151bf29556ca0d30"
+  },
+  "scores": {
+    "run": 51016797383,
+    "artifact": 17529231951,
+    "sha256": "16197ea5ffd2897ced9d28b1124f15542840d1db0b3450deb95dee4cb6fd946c"
+  },
+  "machine": {
+    "run": 51016797383,
+    "artifact": 17528523540,
+    "sha256": "314ec1d7bf518e8d97453e5322ee3756c24b6a7a94c002ff02581d39736bcf2e"
+  },
+  "fresh": {
+    "run": 51017136287,
+    "artifact": 17529696718,
+    "sha256": "fac9f3dc23c8a88b733dbd990b5d510e1da99c2e7aa8afd3165a27ceb90728a6"
+  },
+  "adjudication": {
+    "run": 51017136287,
+    "artifact": 17529159078,
+    "sha256": "fe0beb8f42c4078f55466cd370640dd7f15c3fbfb01a1332e8a297fdcdb32303"
+  },
+  "failed-focused-nightly-2026-12-18": {
+    "run": 51017304241,
+    "artifact": 17529452902,
+    "sha256": "9e3414f400671fa6840bc6a9bdbccb9269ca4dab344aaaf800220c7a5bb71786"
+  },
+  "failed-focused-nightly-2026-11-23": {
+    "run": 51017304241,
+    "artifact": 17528908027,
+    "sha256": "21def3b0ab7806f51c3af0fe8ee664ad3acd88128ba17619ad7d30c71e5cfafb"
+  },
+  "focused-nightly-2026-11-23": {
+    "run": 51017748159,
+    "artifact": 17529518729,
+    "sha256": "2ccb9f255e416569f44ed8d616ede739839222efcb682ab37da84bfb5cfc4999"
+  },
+  "focused-nightly-2026-12-18": {
+    "run": 51017748159,
+    "artifact": 17528379988,
+    "sha256": "cef975d8543e6dc446382281e333ad96e9e63360cde3ab81eeacd38e095372a1"
+  },
+  "repeat-focused-nightly-2026-11-23": {
+    "run": 51017748217,
+    "artifact": 17531045256,
+    "sha256": "557a1902d5a86f0fda72daadbf456b4321f20946ff8c4e224ca0f041cafdc9a6"
+  },
+  "repeat-focused-nightly-2026-12-18": {
+    "run": 51017748217,
+    "artifact": 17530700456,
+    "sha256": "023c501335db53fcaa7c857a762e67452149d2401e8b682d555ca871b8380070"
+  }
+}

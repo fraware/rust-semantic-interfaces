@@ -1,0 +1,26 @@
+name: P24 trace
+on:
+  push:
+    branches: [review/p24-correspondence]
+    paths: ['.github/workflows/p24-trace.yml', 'integrations/p24/trace.py']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [dotslash_05-01, dotslash_07-15, hld_05-01, hld_07-15]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 integrations/p24/trace.py ${{ matrix.case }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace-${{ matrix.case }}
+          path: results/
+          if-no-files-found: error

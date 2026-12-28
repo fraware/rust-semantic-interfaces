@@ -1,0 +1,22 @@
+{
+  "felis": {
+    "repo": "felis-terminal/felis",
+    "commit": "e7318f6caa97b212de5660e7a641480dd27b7681"
+  },
+  "mudcrab": {
+    "repo": "Mudcrab-Team/mudcrab",
+    "commit": "dd81cd7bd96d3c24ea0b109ffd0e59d5434c5628"
+  },
+  "hiroz": {
+    "repo": "ZettaScaleLabs/hiroz",
+    "commit": "ce8051e75f4444b24d41dadf20e1aae394675865"
+  },
+  "hadris": {
+    "repo": "hxyulin/hadris",
+    "commit": "89f7d8861415e21ed75bddf61205a405d63e5e5f"
+  },
+  "logical": {
+    "repo": "Logical-Works-Inc/logical-DB",
+    "commit": "ad0601b4e4bf09fe65756beaf8140641641ab732"
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "locks-1": {
+    "status": "missing_baseline",
+    "old": null,
+    "new": null,
+    "counts": {
+      "base-test-old": null,
+      "base-test-new": null
+    },
+    "plan": null,
+    "validated": [],
+    "seconds": {
+      "setup": 34.648,
+      "suites": 225.653,
+      "clippy": 34.839,
+      "mir": 0.593,
+      "inferred": 0.0
+    },
+    "total": 295.733
+  },
+  "locks-2": {
+    "status": "interrupted",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "<File as fs2::FileExt>"
+    ],
+    "counts": {
+      "base-test-old": 22,
+      "base-test-new": 22
+    },
+    "plan": null,
+    "validated": [],
+    "seconds": {
+      "setup": 21.492,
+      "suites": 58.693,
+      "clippy": 24.081,
+      "mir": 4.847,
+      "parser": 0.793,
+      "inferred": 0.0
+    },
+    "total": 109.908
+  },
+  "locks-0": {
+    "status": "interrupted",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "File"
+    ],
+    "counts": {
+      "base-test-old": 65,
+      "base-test-new": 65
+    },
+    "plan": null,
+    "validated": [],
+    "seconds": {
+      "setup": 23.777,
+      "suites": 49.792,
+      "clippy": 12.012,
+      "mir": 1.236,
+      "parser": 1.348,
+      "inferred": 0.0
+    },
+    "total": 88.166
+  },
+  "syntax-0": {
+    "status": "interrupted",
+    "old": [
+      "<u32 as Check>",
+      "<u32 as Check>",
+      "<u32 as Check>"
+    ],
+    "new": null,
+    "counts": {
+      "base-test-old": 1,
+      "base-test-new": null
+    },
+    "plan": null,
+    "validated": [],
+    "seconds": {
+      "setup": 17.979,
+      "suites": 0.36,
+      "clippy": 0.224,
+      "mir": 0.191,
+      "parser": 1.186,
+      "inferred": 0.0
+    },
+    "total": 19.939
+  },
+  "retest-0": {
+    "status": "collected",
+    "old": [
+      "<u32 as Check>",
+      "<u32 as Check>",
+      "<u32 as Check>"
+    ],
+    "new": null,
+    "counts": {
+      "base-test-old": 1,
+      "base-test-new": null,
+      "shared-test-old": 1,
+      "shared-test-new": 1
+    },
+    "plan": "validate_candidates",
+    "validated": [
+      "shared"
+    ],
+    "seconds": {
+      "setup": 17.609,
+      "suites": 0.21,
+      "clippy": 0.137,
+      "mir": 0.117,
+      "parser": 0.535,
+      "policies": 0.113,
+      "trials": 0.376,
+      "inferred": 0.0
+    },
+    "total": 19.098
+  },
+  "retest-2": {
+    "status": "collected",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "File"
+    ],
+    "counts": {
+      "base-test-old": 65,
+      "base-test-new": 65,
+      "native-test-old": 65,
+      "native-test-new": 65
+    },
+    "plan": "review",
+    "validated": [
+      "native"
+    ],
+    "seconds": {
+      "setup": 20.016,
+      "suites": 64.092,
+      "clippy": 15.593,
+      "mir": 1.459,
+      "parser": 2.001,
+      "policies": 0.222,
+      "native": 3.31,
+      "inferred": 0.0
+    },
+    "total": 106.693
+  },
+  "retest-1": {
+    "status": "collected",
+    "old": [
+      "<usize as Integer>"
+    ],
+    "new": null,
+    "counts": {
+      "base-test-old": 5,
+      "base-test-new": null,
+      "native-test-old": 5,
+      "native-test-new": 5
+    },
+    "plan": "review",
+    "validated": [
+      "native"
+    ],
+    "seconds": {
+      "setup": 24.736,
+      "suites": 114.194,
+      "clippy": 21.459,
+      "mir": 1.699,
+      "parser": 3.099,
+      "policies": 0.168,
+      "native": 25.395,
+      "inferred": 0.0
+    },
+    "total": 190.749
+  },
+  "retest-4": {
+    "status": "collected",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "<File as fs2::FileExt>"
+    ],
+    "counts": {
+      "base-test-old": 22,
+      "base-test-new": 22
+    },
+    "plan": "review",
+    "validated": [],
+    "seconds": {
+      "setup": 22.227,
+      "suites": 72.155,
+      "clippy": 26.772,
+      "mir": 5.275,
+      "parser": 3.623,
+      "policies": 0.223,
+      "inferred": 0.0
+    },
+    "total": 130.275
+  },
+  "retest-3": {
+    "status": "missing_baseline",
+    "old": null,
+    "new": null,
+    "counts": {
+      "base-test-old": null,
+      "base-test-new": null
+    },
+    "plan": null,
+    "validated": [],
+    "seconds": {
+      "setup": 25.251,
+      "suites": 252.944,
+      "clippy": 52.696,
+      "mir": 0.812,
+      "inferred": 0.0
+    },
+    "total": 331.703
+  },
+  "identity-1": {
+    "status": "collected",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "<File as fs2::FileExt>"
+    ],
+    "counts": {
+      "base-test-old": 22,
+      "base-test-new": 22,
+      "migration-test-old": null,
+      "migration-test-new": 22
+    },
+    "plan": "review",
+    "validated": [],
+    "seconds": {
+      "setup": 20.864,
+      "suites": 81.301,
+      "clippy": 33.363,
+      "mir": 6.402,
+      "parser": 2.428,
+      "policies": 0.261,
+      "migration": 3.777,
+      "inferred": 0.0
+    },
+    "total": 148.397
+  },
+  "identity-0": {
+    "status": "collected",
+    "old": [
+      "<File as fs2::FileExt>"
+    ],
+    "new": [
+      "File"
+    ],
+    "counts": {
+      "base-test-old": 65,
+      "base-test-new": 65,
+      "native-test-old": 65,
+      "native-test-new": 65,
+      "slot-shared-test-old": 65,
+      "slot-shared-test-new": 65
+    },
+    "plan": "review",
+    "validated": [
+      "native",
+      "slot-shared"
+    ],
+    "seconds": {
+      "setup": 21.44,
+      "suites": 41.539,
+      "clippy": 10.248,
+      "mir": 1.125,
+      "parser": 1.717,
+      "policies": 0.155,
+      "native": 2.411,
+      "inferred": 3.266
+    },
+    "total": 81.903
+  },
+  "bundled-0": {
+    "status": "collected",
+    "old": [
+      "<std::fs::File as fs2::FileExt>"
+    ],
+    "new": [
+      "std::fs::File"
+    ],
+    "counts": {
+      "base-test-old": 606,
+      "base-test-new": 606,
+      "native-test-old": 606,
+      "native-test-new": 606
+    },
+    "plan": "review",
+    "validated": [
+      "native"
+    ],
+    "seconds": {
+      "setup": 29.707,
+      "suites": 297.232,
+      "clippy": 56.517,
+      "mir": 14.661,
+      "parser": 3.355,
+      "policies": 0.695,
+      "native": 88.273,
+      "inferred": 0.135
+    },
+    "total": 490.575
+  },
+  "integer-0": {
+    "status": "collected",
+    "old": [
+      "<usize as Integer>"
+    ],
+    "new": null,
+    "counts": {
+      "base-test-old": 5,
+      "base-test-new": null,
+      "native-test-old": 5,
+      "native-test-new": 5,
+      "slot-shared-test-old": 5,
+      "slot-shared-test-new": 5
+    },
+    "plan": "review",
+    "validated": [
+      "native",
+      "slot-shared"
+    ],
+    "seconds": {
+      "setup": 20.259,
+      "suites": 102.71,
+      "clippy": 23.779,
+      "mir": 1.8,
+      "parser": 0.865,
+      "policies": 0.175,
+      "native": 25.231,
+      "inferred": 25.586
+    },
+    "total": 200.406
+  },
+  "nested-old": {
+    "total": 200.966,
+    "tests": 606,
+    "validated": [
+      "slot-shared"
+    ]
+  },
+  "nested-new": {
+    "total": 143.546,
+    "tests": 606,
+    "validated": [
+      "slot-shared"
+    ]
+  }
+}

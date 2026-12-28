@@ -1,0 +1,406 @@
+{
+  "repositories-2": {
+    "result": {
+      "base-after": {
+        "dispatch": {
+          "deferred": 1,
+          "virtual": 1
+        },
+        "targets": {
+          "": 2
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      },
+      "base-before": {
+        "dispatch": {
+          "deferred": 1,
+          "virtual": 1
+        },
+        "targets": {
+          "": 2
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      },
+      "comparison": {
+        "indeterminate": 2
+      },
+      "sites": 0
+    },
+    "seconds": {
+      "common": 48.123,
+      "observer_setup": 43.737,
+      "native_analysis": 0.233,
+      "direct_analysis": 0.3108
+    },
+    "nonzero": [
+      [
+        "review",
+        2
+      ]
+    ]
+  },
+  "repositories-0": {
+    "result": {
+      "base-after": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "std::fs::File::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+        ]
+      },
+      "base-before": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "std::fs::File::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+        ]
+      },
+      "upstream-after": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+        ]
+      },
+      "upstream-before": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+        ]
+      },
+      "comparison": {
+        "same_observed_target": 1
+      },
+      "sites": 0
+    },
+    "seconds": {
+      "common": 177.9288,
+      "observer_setup": 25.9799,
+      "native_analysis": 1.6886,
+      "direct_analysis": 1.904,
+      "native_validation": 3.4945,
+      "cross_check": 1.8272
+    },
+    "nonzero": []
+  },
+  "repositories-1": {
+    "result": {
+      "base-after": {
+        "dispatch": {
+          "item": 64
+        },
+        "targets": {
+          "core::slice::<impl [T]>::len": 64
+        },
+        "tests": [
+          "test result: ok. 680 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s"
+        ]
+      },
+      "base-before": {
+        "dispatch": {
+          "item": 64
+        },
+        "targets": {
+          "core::slice::<impl [T]>::len": 64
+        },
+        "tests": [
+          "test result: ok. 680 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s"
+        ]
+      },
+      "comparison": {
+        "same_observed_target": 64
+      },
+      "sites": 0
+    },
+    "seconds": {
+      "common": 28.232,
+      "observer_setup": 30.3556,
+      "native_analysis": 0.4351,
+      "direct_analysis": 0.9551
+    },
+    "nonzero": []
+  },
+  "controls-0": {
+    "result": {
+      "full": {
+        "proposals": 4,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "site": {
+        "proposals": 4,
+        "changed": 6,
+        "indeterminate": 2,
+        "same_observed_target": 1,
+        "unpaired": 2
+      },
+      "origin": {
+        "proposals": 4,
+        "changed": 6,
+        "indeterminate": 2,
+        "same_observed_target": 1,
+        "unpaired": 2
+      },
+      "owner": {
+        "proposals": 4,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "method": {
+        "proposals": 0,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "syntax": {
+        "proposals": 0,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "declaration": {
+        "proposals": 4,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "trait": {
+        "proposals": 0,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "dispatch": {
+        "proposals": 4,
+        "changed": 8,
+        "indeterminate": 3
+      },
+      "implementation": {
+        "proposals": 2,
+        "indeterminate": 9,
+        "changed": 2
+      },
+      "receiver": {
+        "proposals": 4,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "expanded": {
+        "proposals": 0,
+        "changed": 8,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_file": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_lo": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_hi": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_origin": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_start": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      },
+      "drop_end": {
+        "changed": 8,
+        "proposals": 4,
+        "indeterminate": 2,
+        "same_observed_target": 1
+      }
+    }
+  },
+  "probes-0": {
+    "result": {
+      "is_multiple_of": [
+        "same_observed_target"
+      ],
+      "unlock": [
+        "same_observed_target"
+      ]
+    }
+  },
+  "stress-0": {
+    "result": {
+      "explicit": "changed",
+      "inherited": "same_observed_target"
+    }
+  },
+  "context-0": {
+    "result": {
+      "inherited": [
+        true
+      ],
+      "width": [
+        true,
+        false
+      ]
+    }
+  },
+  "bridge-0": {
+    "result": {
+      "base-after": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "std::fs::File::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "base-before": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "shared-after": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "shared-before": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "upstream-after": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "upstream-before": {
+        "dispatch": {
+          "item": 1
+        },
+        "targets": {
+          "<std::fs::File as fs2::FileExt>::unlock": 1
+        },
+        "tests": [
+          "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+        ]
+      },
+      "comparison": {
+        "changed": 1
+      },
+      "sites": 1
+    },
+    "seconds": {
+      "common": 122.3225,
+      "observer_setup": 27.0997,
+      "native_analysis": 1.1725,
+      "direct_analysis": 1.3124,
+      "native_validation": 2.4293,
+      "cross_check": 2.7511,
+      "direct_validation": 3.1954
+    },
+    "nonzero": [
+      [
+        "review",
+        1
+      ],
+      [
+        "value-before-test",
+        101
+      ],
+      [
+        "value-before-native",
+        101
+      ],
+      [
+        "value-before-direct",
+        101
+      ],
+      [
+        "value-after-test",
+        101
+      ],
+      [
+        "value-after-native",
+        101
+      ],
+      [
+        "value-after-direct",
+        101
+      ]
+    ]
+  },
+  "bridge-1": {
+    "result": {
+      "is_multiple_of": [
+        "same_observed_target"
+      ],
+      "unlock": [
+        "changed"
+      ]
+    }
+  }
+}

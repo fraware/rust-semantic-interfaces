@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(pwd)"
+out="$root/evidence-e6c"
+mkdir -p "$out"
+upstream="$RUNNER_TEMP/e6c-upstream"
+git init -q "$upstream"
+git -C "$upstream" remote add origin https://github.com/rust-lang/rust.git
+git -C "$upstream" sparse-checkout init --cone
+git -C "$upstream" sparse-checkout set compiler/rustc_public
+git -C "$upstream" -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$COMPILER_PIN"
+git -C "$upstream" checkout --detach FETCH_HEAD
+python3 e6b/apply.py "$upstream" "$COMPILER_PIN"
+git -C "$upstream" diff --check
+git -C "$upstream" diff > "$out/candidate.patch"
+target_lib="$("$COMPILER" --print target-libdir)"
+externs=()
+for dep in rustc_abi rustc_crate_store rustc_hir rustc_middle rustc_public_bridge rustc_span rustc_target scoped_tls serde tracing; do
+  externs+=(--extern "$dep")
+done
+"$COMPILER" --crate-name rustc_public --crate-type rlib --edition=2024 -Copt-level=3 \
+  '-Zcrate-attr=feature(rustc_private)' --cfg 'feature="rustc_internal"' \
+  "${externs[@]}" -L "dependency=$target_lib" \
+  "$upstream/compiler/rustc_public/src/lib.rs" -o "$out/librustc_public.rlib"
+curl --fail --silent --show-error --location --retry 2 \
+  https://raw.githubusercontent.com/model-checking/kani/5cc279ed661517b473331148347c7c8c72523c9e/kani-compiler/src/kani_middle/codegen_units.rs -o "$out/kani-source.rs"
+python3 e6b/extract.py "$out/kani-source.rs" "$out/extracted" "$COMPILER_PIN"
+export E6B_EXTRACT="$out/extracted"
+diff -u "$out/extracted/original.rs" "$out/extracted/migrated.rs" > "$out/worklist.patch" || test "$?" -eq 1
+
+python3 e6c/generate.py "$out/fixture.rs"
+"$COMPILER" --edition=2021 -Copt-level=3 e6c/driver.rs --extern "rustc_public=$out/librustc_public.rlib" \
+  -L "native=$SYSROOT/lib" -L "dependency=$target_lib" -o "$out/driver"
+for opt in 0 3; do
+  "$COMPILER" --edition=2021 --crate-name=e6c_dependency --crate-type=rlib \
+    "-Zmir-opt-level=$opt" e6c/dependency.rs -o "$out/libe6c_dependency.rlib"
+  "$out/driver" "$out/fixture.rs" "$SYSROOT" "$out/libe6c_dependency.rlib" "$opt" | tee "$out/mir-$opt.tsv"
+done
+python3 e6c/summarize.py "$out"

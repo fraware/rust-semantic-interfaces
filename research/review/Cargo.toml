@@ -1,0 +1,8 @@
+[package]
+name = "semantic-interface-profile"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+arrayvec = "=0.7.6"
+smallvec = { version = "=1.15.1", features = ["const_generics", "const_new"] }
+num-traits = "=0.2.19"

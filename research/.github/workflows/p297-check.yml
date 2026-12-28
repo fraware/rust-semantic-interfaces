@@ -1,0 +1,22 @@
+name: P29.7 evidence checks
+on:
+  push:
+    branches: [review/p29-obligations, review/project-reference]
+    paths: ['integrations/p297/**', 'evidence/p297/**', 'docs/P29_7.md', '.github/workflows/p297-check.yml']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install -r integrations/p21/requirements.txt
+          export PYTHONPATH=integrations/p294:integrations/p26:integrations/p28:integrations/p29:integrations/p292
+          rustc -vV
+          python3 -m unittest discover -s integrations/p297 -v
+          python3 -O integrations/p296/audit.py
+          python3 -O integrations/p297/audit.py

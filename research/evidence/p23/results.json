@@ -1,0 +1,212 @@
+{
+  "focused-nightly-2026-11-23": {
+    "seconds": {
+      "adapter": 0.8375062690000021,
+      "all_policy": 2.3979025019999654,
+      "capture": 0.02340510799999862,
+      "kani-build": 158.987107135,
+      "selective_plus_capture": 0.46804873599999297
+    },
+    "verdicts": {
+      "FAILED": 3,
+      "SUCCESSFUL": 9
+    }
+  },
+  "focused-nightly-2026-12-18": {
+    "seconds": {
+      "adapter": 0.4281134900000012,
+      "all_policy": 0.7628726299999755,
+      "capture": 0.020371695999997996,
+      "kani-build": 133.59433478199998,
+      "selective_plus_capture": 0.3982492189999931
+    },
+    "verdicts": {
+      "FAILED": 3,
+      "SUCCESSFUL": 9
+    }
+  },
+  "fresh": {
+    "direct": {
+      "attempts": 36,
+      "correct": 24,
+      "median": 0.021056057499997394,
+      "total": 0.5172949939999967,
+      "unresolved": 0
+    },
+    "direct_faster": 24,
+    "metadata": {
+      "attempts": 36,
+      "correct": 24,
+      "median": 0.03126405350000283,
+      "total": 0.7464058750000504,
+      "unresolved": 0
+    },
+    "native": {
+      "attempts": 36,
+      "correct": 24,
+      "median": 0.07289756549999282,
+      "total": 1.753205909999977,
+      "unresolved": 0
+    },
+    "setup": {
+      "adapter": 0.4377015099999966,
+      "install": 22.473689139
+    }
+  },
+  "history": {
+    "controls": [
+      {
+        "changed": 4,
+        "match": 2,
+        "unknown": 3
+      },
+      {
+        "changed": 4,
+        "match": 2,
+        "unknown": 3
+      },
+      {
+        "changed": 4,
+        "match": 2,
+        "unknown": 3
+      },
+      {
+        "changed": 4,
+        "match": 2,
+        "unknown": 3
+      },
+      {
+        "changed": 4,
+        "match": 2,
+        "unknown": 3
+      }
+    ],
+    "unlock": {
+      "edges": [
+        "provider_change",
+        "unknown",
+        "unknown",
+        "provider_change"
+      ],
+      "endpoints": "unknown",
+      "site": [
+        1258,
+        1264,
+        1258,
+        1264
+      ]
+    }
+  },
+  "machine": {
+    "direct": {
+      "attempts": 32,
+      "correct": 16,
+      "median": 0.021804084499990495,
+      "total": 0.6717851570001017,
+      "unresolved": 8
+    },
+    "native": {
+      "attempts": 32,
+      "correct": 20,
+      "median": 0.06873470549999183,
+      "total": 2.157585612999867,
+      "unresolved": 4
+    },
+    "setup": {
+      "adapter": 0.5146421420000138,
+      "install": 20.926988809000022
+    }
+  },
+  "mono": {
+    "controls": [
+      {
+        "changed": 6,
+        "match": 4,
+        "unknown": 2
+      },
+      {
+        "changed": 6,
+        "match": 4,
+        "unknown": 2
+      },
+      {
+        "changed": 6,
+        "match": 4,
+        "unknown": 2
+      },
+      {
+        "changed": 6,
+        "match": 4,
+        "unknown": 2
+      },
+      {
+        "changed": 6,
+        "match": 4,
+        "unknown": 2
+      }
+    ],
+    "unlock": {
+      "edges": [
+        "provider_change",
+        "unknown",
+        "unknown",
+        "provider_change"
+      ],
+      "endpoints": "unknown",
+      "site": [
+        1258,
+        1264,
+        1258,
+        1264
+      ]
+    }
+  },
+  "paired-nightly-2026-11-23": {
+    "seconds": {
+      "adapter": 0.3819162590000076,
+      "capture": 0.019266068000007408,
+      "kani-build": 152.86583110799998
+    },
+    "verdicts": {
+      "FAILED": 1,
+      "SUCCESSFUL": 7
+    }
+  },
+  "paired-nightly-2026-12-18": {
+    "seconds": {
+      "adapter": 0.39555849499998885,
+      "capture": 0.01898732100002576,
+      "kani-build": 115.33648885900001
+    },
+    "verdicts": {
+      "FAILED": 1,
+      "SUCCESSFUL": 7
+    }
+  },
+  "repeat-focused-nightly-2026-11-23": {
+    "seconds": {
+      "adapter": 0.35422140100000377,
+      "all_policy": 0.7411328440000204,
+      "capture": 0.02341305399999527,
+      "kani-build": 114.82549370299999,
+      "selective_plus_capture": 0.38642594500000627
+    },
+    "verdicts": {
+      "FAILED": 3,
+      "SUCCESSFUL": 9
+    }
+  },
+  "repeat-focused-nightly-2026-12-18": {
+    "seconds": {
+      "adapter": 0.5250108679999954,
+      "all_policy": 1.1999712130000262,
+      "capture": 0.025915857000001097,
+      "kani-build": 161.208271578,
+      "selective_plus_capture": 0.7170761019999929
+    },
+    "verdicts": {
+      "FAILED": 3,
+      "SUCCESSFUL": 9
+    }
+  }
+}

@@ -1,0 +1,24 @@
+name: P29.4 dependency interventions
+on:
+  push:
+    branches: [review/p29-dependencies]
+    paths: ['integrations/p294/impact.py','integrations/p294/deps.py','.github/workflows/p294-impact.yml']
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir results
+          python3 -m pip install -r integrations/p21/requirements.txt
+          PYTHONPATH=integrations/p26 python3 integrations/p294/impact.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-impact
+          path: results/

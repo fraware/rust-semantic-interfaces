@@ -1,0 +1,49 @@
+name: P15 regression recovery
+on:
+  push:
+    branches: [review/p15-repair, review/project-reference]
+    paths:
+      - '.github/workflows/p15.yml'
+      - 'integrations/recovery/**'
+      - 'compatkit/diagnose.py'
+      - 'integrations/diagnosis/test_repairs.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s integrations/diagnosis
+      - name: Install package and releases
+        run: |
+          python3 -m pip install . --no-build-isolation
+          for batch in "1.70.0 1.72.0 1.90.0" "1.73.0 1.74.0 1.82.0" "1.76.0 1.80.0"; do
+            pids=()
+            for v in $batch; do
+              rustup toolchain install "$v" --profile minimal -c clippy &
+              pids+=("$!")
+            done
+            for pid in "${pids[@]}"; do wait "$pid"; done
+          done
+      - name: Evaluate locked P14 examples
+        run: python3 integrations/transfer/evaluate.py
+      - name: Reconcile intake, original streams and support controls
+        run: python3 integrations/transfer/audit.py p14-evidence
+      - run: python3 integrations/recovery/require.py
+      - name: Compare recovered outcomes with the archived regression run
+        run: |
+          echo '9e781e7e448f76750c43a517f471f45a61e1cba76acf9538ba4aa5de638c1a79  evidence/p15/recovery-17438084367.zip' | sha256sum --check
+          python3 -m zipfile -e evidence/p15/recovery-17438084367.zip recovery
+          python3 integrations/transfer/audit.py recovery
+          python3 integrations/transfer/compare.py recovery p14-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p15-regression
+          path: p14-evidence/
+          if-no-files-found: error

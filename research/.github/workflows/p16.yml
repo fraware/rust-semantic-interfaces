@@ -1,0 +1,48 @@
+name: P16 recovery
+on:
+  push:
+    branches: [review/p16-behavior, review/project-reference]
+    paths:
+      - 'evidence/p16/**'
+      - 'integrations/p16/compare.py'
+      - '.github/workflows/p16.yml'
+      - 'integrations/p16/recovery.py'
+      - 'compatkit/behavior.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s integrations/diagnosis
+      - name: Install candidate and pinned releases
+        run: |
+          python3 -m pip install . --no-build-isolation
+          for batch in "1.69.0 1.70.0 1.90.0" "1.76.0 1.77.0 1.84.0"; do
+            pids=()
+            for v in $batch; do
+              rustup toolchain install "$v" --profile minimal -c clippy &
+              pids+=("$!")
+            done
+            for pid in "${pids[@]}"; do wait "$pid"; done
+          done
+      - name: Collect native and frozen outcomes
+        run: python3 -m integrations.p15.transfer
+      - run: python3 integrations/p15/audit.py p15-evidence
+      - run: python3 integrations/p16/recovery.py
+      - name: Compare with preserved observations
+        run: |
+          sha256sum --check evidence/p16/SHA256SUMS
+          python3 -m zipfile -e evidence/p16/recovery-17440202859.zip first
+          python3 integrations/transfer/compare.py first p15-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p15-evidence
+          path: p15-evidence/
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+name: Private durable evidence archive
+on:
+  push:
+    branches: ['review/project-reference']
+    paths: ['evidence/archive.py', 'evidence/verify.py', 'docs/run-inventory.json', '.github/workflows/archive-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.repository == 'fraware/rust-semantic-interfaces' && github.ref == 'refs/heads/review/project-reference'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Transfer and verify historical evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/archive.py
+          python3 evidence/verify.py | tee evidence/verification-report.json
+      - name: Commit only evidence files to private reference branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/project-reference
+          git add -- evidence/archives evidence/manifest.json evidence/verification-report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve verified historical CI artifacts in Git'
+          git push origin HEAD:refs/heads/review/project-reference

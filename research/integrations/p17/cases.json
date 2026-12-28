@@ -1,0 +1,20 @@
+[
+  {
+    "repo": "AndreaBozzo/dataprof",
+    "rev": "c25084c3d3e35c8c78f527942b8d15a3c9233190",
+    "fix": "134d1e6052cbdee212ae8e97eb072e92b0625ef3",
+    "first": "native"
+  },
+  {
+    "repo": "cubing/cubing.rs",
+    "rev": "6cde6f249641013bff77cc4a10c4258621a6d356",
+    "fix": "4056b2a27c3cf33050fc1ff8fee752e4eac680ee",
+    "first": "kit"
+  },
+  {
+    "repo": "akadilou/hardlock-snc",
+    "rev": "c72c0ba8467fcd81ad8ce5ab0f770f5bc7213e36",
+    "fix": "26c2187417a2234fd95041e5e5b570a738d9cc00",
+    "first": "native"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "p13": "bbfe61d1559b1862c38635fa98728d9d8baa8df4",
+  "versions": {
+    "1.82.0": "f6e511eec7342f59a25f7c0534f1dbea00d01b14",
+    "1.80.0": "051478957371ee0084a7c0913941d2a8c4757bb9",
+    "1.74.0": "79e9716c980570bfd1f666e3b16ac583f0168962",
+    "1.70.0": "90c541806f23a127002de5b4038be731ba1458ca",
+    "1.73.0": "cc66ad468955717ab92600c770da8c1601a4ff33",
+    "1.76.0": "07dca489ac2d933c78d3c5158e3f43beefeb02ce",
+    "1.90.0": "1159e78c4747b02ef996e55082b704c09b970588",
+    "1.72.0": "5680fa18feaa87f3ff04063800aec256c3d4b4be"
+  },
+  "cases": [
+    {
+      "lint": "clippy::manual_div_ceil",
+      "origin": "https://api.github.com/repos/shivrajora/picodroid-rs/commits/4d2bd0671478c34a94910a6370b7c8bc77bf42a4",
+      "note": "Legacy pre-commit lint failure at a new API. The bounded tests omit overflow near usize::MAX.",
+      "floor": "1.70.0",
+      "support": "1.73.0",
+      "signature": "pub fn words(n: usize) -> usize",
+      "body": "(n + 31) / 32",
+      "edit": "n.div_ceil(32)",
+      "test": "assert_eq!([0, 1, 32, 33].map(words), [0, 1, 1, 2]);"
+    },
+    {
+      "lint": "clippy::io_other_error",
+      "origin": "https://api.github.com/repos/juanmaneo/crabnnb/commits/be5ecd60f111de07a2c0c80170f2d947ee977df6",
+      "note": "Maintainer reverted Error::other to restore the minimum.",
+      "floor": "1.70.0",
+      "support": "1.74.0",
+      "signature": "pub fn missing() -> std::io::Error",
+      "body": "std::io::Error::new(std::io::ErrorKind::Other, \"missing\")",
+      "edit": "std::io::Error::other(\"missing\")",
+      "test": "assert_eq!(missing().kind(), std::io::ErrorKind::Other); assert_eq!(missing().to_string(), \"missing\");"
+    },
+    {
+      "lint": "clippy::manual_repeat_n",
+      "origin": "https://api.github.com/repos/nadabgfccvd/RustyDroid/commits/f775b1ea9fd3b7548cb09df3ed4a836acffbfc57",
+      "note": "Test-target E0658. Stand-in bytes replace the original VM values.",
+      "floor": "1.76.0",
+      "support": "1.82.0",
+      "signature": "pub fn padded(mut values: Vec<u8>) -> Vec<u8>",
+      "body": "values.extend(std::iter::repeat(0).take(12));\n    values",
+      "edit": "values.extend(std::iter::repeat_n(0, 12));\n    values",
+      "test": "assert_eq!(padded(vec![1]), [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);"
+    },
+    {
+      "lint": "clippy::unnecessary_map_or",
+      "origin": "https://api.github.com/repos/alisonjenkins/pharos/commits/1009a9e2798336ce635f57f965c68ffd4c3c8ca7",
+      "note": "MSRV lint in a wasm build. Integer predicate replaces the UI callback.",
+      "floor": "1.80.0",
+      "support": "1.82.0",
+      "signature": "pub fn stranded(focused: Option<u32>) -> bool",
+      "body": "focused.map_or(true, |now| now > 10)",
+      "edit": "focused.is_none_or(|now| now > 10)",
+      "test": "assert!(stranded(None)); assert!(stranded(Some(11))); assert!(!stranded(Some(10)));"
+    }
+  ]
+}

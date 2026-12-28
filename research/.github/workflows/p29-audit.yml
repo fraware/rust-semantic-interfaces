@@ -1,0 +1,22 @@
+name: P29 binding evidence
+on:
+  push:
+    branches: [review/p29-binding, review/project-reference]
+    paths: ['integrations/p29/**', 'evidence/p29/**', 'docs/P29.md', '.github/workflows/p29-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -O integrations/p28/audit.py
+          python3 -O integrations/p29/checks/audit.py
+          python3 -m unittest discover -s integrations/p29/checks -v
+          python3 -m pip install -r integrations/p21/requirements.txt
+          PYTHONPATH=integrations/p26:integrations/p28 python3 -m unittest discover -s integrations/p29 -v

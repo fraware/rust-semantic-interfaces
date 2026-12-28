@@ -1,0 +1,39 @@
+[
+  {
+    "id": "iron",
+    "repo": "An1MuS1111/ironbarrel",
+    "rev": "babbf0d34fa8e1a9b894ef2fdce9b92ff4dd13c3",
+    "before": "1.88.0",
+    "after": "1.89.0",
+    "path": "src/lock.rs",
+    "old": "file.try_lock_shared()",
+    "calls": 1
+  },
+  {
+    "id": "fs2",
+    "repo": "danburkert/fs2-rs",
+    "rev": "e1d4843b7c19e3ce1ecbae92255223de31b36d3b",
+    "before": "1.88.0",
+    "after": "1.89.0",
+    "path": "src/lib.rs",
+    "old": "file2.try_lock_shared()",
+    "calls": 2
+  },
+  {
+    "id": "integer",
+    "repo": "rust-num/num-integer",
+    "rev": "d4deba694745534da05bfe0ff3519ba6618cb96e",
+    "before": "1.86.0",
+    "after": "1.87.0",
+    "path": "integer/src/lib.rs",
+    "calls": 3
+  },
+  {
+    "id": "ceil",
+    "repo": "rust-num/num-bigint",
+    "rev": "a6e2c070b4c593a602f6b886573d972d4d28e608",
+    "before": "1.72.0",
+    "after": "1.73.0",
+    "calls": 4
+  }
+]

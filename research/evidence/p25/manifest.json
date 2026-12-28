@@ -1,0 +1,77 @@
+{
+  "initial-proofs-0.58.0": {
+    "run": 51027496448,
+    "artifact": 17533981519,
+    "sha256": "553679bf54993f77515493229b55f164400556ce188704636e8dd74a729fe024"
+  },
+  "initial-proofs-0.65.0": {
+    "run": 51027496448,
+    "artifact": 17533372723,
+    "sha256": "6fec76f71b97a2df27e78c5b6f2a715a3f197569fba378b81c77dc320e18e999"
+  },
+  "proofs-0.62.0": {
+    "run": 51027774257,
+    "artifact": 17534006623,
+    "sha256": "5f82de265c190aaf08714666056834f4315b70f24873849179bafb4f7e7627e0"
+  },
+  "proofs-0.58.0": {
+    "run": 51027774257,
+    "artifact": 17533788306,
+    "sha256": "29bbf30a10e0c4e6b9f2454ec4fa690930080c846621fde1c54c940c21583fea"
+  },
+  "proofs-0.65.0": {
+    "run": 51027774257,
+    "artifact": 17532579093,
+    "sha256": "248b2b71cfba38ac26b1477b0819faea2400aa0f9b5795d119cdacedf72f7507"
+  },
+  "history-redis": {
+    "run": 51027966365,
+    "artifact": 17534765205,
+    "sha256": "c412c1790b0b46b8de9491847329d8a9e199835977f6d7f6d6d5210606a60b44"
+  },
+  "history-snow": {
+    "run": 51027966365,
+    "artifact": 17533112934,
+    "sha256": "0340d9310ee39c9e4bd3cb8a2045a78d1355729d18e32caf636582f47ef33ed5"
+  },
+  "initial-stable-cargo": {
+    "run": 51028175524,
+    "artifact": 17533587210,
+    "sha256": "fdcad2ba6852d73d3f523e6de8cc2208d519aca396e69f1b64b3b74371820b33"
+  },
+  "factor-features": {
+    "run": 51028328104,
+    "artifact": 17534980534,
+    "sha256": "d06dadac83d0eb74256fc3789abedd76f734aed70b692c5ff93baa04f96ed571"
+  },
+  "stable-cargo": {
+    "run": 51028455927,
+    "artifact": 17533827036,
+    "sha256": "07af1068ede69331d64a338ec0a39265e5d4a832ec5ef53095ffb2bc0d1dc5e5"
+  },
+  "legacy-redis": {
+    "run": 51028456099,
+    "artifact": 17535185212,
+    "sha256": "6622b7ac6e8dfcd9d6fa32b20e2befbcd281363538dfe982db10b4c2f0af2603"
+  },
+  "contract-0.58.0": {
+    "run": 51028937535,
+    "artifact": 17533618320,
+    "sha256": "060072be22eee7f11659ddb05e76ba3a99d74ebf2b349c9b212b770180950b88"
+  },
+  "contract-0.62.0": {
+    "run": 51028937535,
+    "artifact": 17533493406,
+    "sha256": "3edc42cf44df65e4c6a9935f761c617d40384083a90f20e6c16e4d2bd4175e9e"
+  },
+  "contract-0.65.0": {
+    "run": 51028937535,
+    "artifact": 17533323221,
+    "sha256": "2312ee47c44615ef904ce518e5ce1041682f8adb43e10053cea10116fc74da50"
+  },
+  "matched-redis": {
+    "run": 51029648411,
+    "artifact": 17533604074,
+    "sha256": "ff187fe4b6de1dda5815c8b4a6cbdfcb5017d50ea032bebdb34c61f56dc3c4b9"
+  }
+}

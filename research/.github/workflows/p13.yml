@@ -1,0 +1,68 @@
+name: Diagnose and validate a minimum Rust version repair
+on:
+  push:
+    branches: [review/p13-diagnosis, review/project-reference]
+    paths:
+      - '.github/workflows/p13.yml'
+      - 'compatkit/diagnose.py'
+      - 'compatkit/cli.py'
+      - 'integrations/diagnosis/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: sipemu/anofox-regression
+          ref: f9d6acbd4f6378c09c8182be24a90790f7ce523a
+          path: v0.5.6
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: sipemu/anofox-regression
+          ref: 19778ac598607fba7cfcfefa0cea3417e23ca5c0
+          path: v0.5.7
+          persist-credentials: false
+      - run: python3 -m unittest discover -s compatkit/tests
+      - run: python3 -m unittest discover -s integrations/tests
+      - run: python3 -m unittest discover -s integrations/diagnosis
+      - name: Install archived releases
+        run: |
+          for pin in 1.86.0 1.87.0 1.89.0 1.90.0; do
+            rustup toolchain install "$pin" --profile minimal -c clippy &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+      - name: Prepare identical extracted source and install the CLI
+        run: |
+          python3 -m pip install . --no-build-isolation
+          PYTHONPATH=integrations/clippy/history python3 -c "import replay; replay.prepare()"
+          cp -r p12-evidence/work/exposed crate
+      - name: Diagnose from the source alone
+        run: |
+          python3 integrations/diagnosis/accept.py
+          cat diagnosis/candidate.patch
+          diff -r crate p12-evidence/work/exposed
+          git apply --check --directory=crate diagnosis/candidate.patch
+      - name: Compare with a scripted native repair
+        run: python3 integrations/diagnosis/compare.py
+      - name: Inspect incomplete diagnostics
+        if: failure()
+        run: |
+          if test -f diagnosis/diagnosis.json; then
+            tail -100 diagnosis/diagnosis.json
+            for file in diagnosis/logs/*/*.stdout.txt; do echo "$file"; tail -c 500 "$file"; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnosis
+          path: diagnosis/
+          if-no-files-found: error

@@ -30,6 +30,15 @@ from pathlib import Path
 
 dist = distribution("rust-semantic-compatibility-kit")
 source = Path(os.environ["source_dir"])
+payload = {str(f) for f in dist.files or [] if ".dist-info/" not in str(f)
+           and "__pycache__/" not in str(f) and not str(f).startswith("../")}
+expected = {str(p.relative_to(source)) for p in (source / "compatkit").glob("*.py")}
+expected.update(str(p.relative_to(source)) for p in (source / "compatkit/examples").rglob("*")
+                if p.is_file() and p.suffix in {".json", ".rs", ".py"})
+if payload != expected or any(dist.locate_file(f).read_bytes() != (source / f).read_bytes()
+                              for f in expected):
+    raise SystemExit(f"Unexpected wheel payload: {payload ^ expected}")
+print(f"Verified {len(expected)} kit files against source")
 project = tomllib.loads((source / "pyproject.toml").read_text())["project"]
 if dist.version != compatkit.__version__ or dist.version != project["version"]:
     raise SystemExit("Package version mismatch")

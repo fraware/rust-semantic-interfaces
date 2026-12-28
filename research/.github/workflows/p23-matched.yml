@@ -1,0 +1,44 @@
+name: P23 fresh metadata baseline
+on:
+  push:
+    branches: [review/p23-identity]
+    paths: ['.github/workflows/p23-matched.yml', 'integrations/p23/fresh.py']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 integrations/p23/fresh.py
+          python3 integrations/p23/matched.py nightly-2025-07-15
+          cp tasks/{seed.txt,order.json} results/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh
+          path: |
+            results/
+            !results/observe
+            !results/**/guard
+  score:
+    needs: submit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fresh
+          path: submitted
+      - run: |
+          rustup toolchain install 1.89.0 --profile minimal
+          RUSTUP_TOOLCHAIN=1.89.0 python3 integrations/p23/rescore.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adjudication
+          path: scores.json

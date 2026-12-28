@@ -1,0 +1,37 @@
+name: P18 frozen comparison
+on:
+  push:
+    branches: [review/p18-observations]
+    paths:
+      - '.github/workflows/p18.yml'
+      - 'integrations/p18/evaluate.py'
+      - 'integrations/p18/cases.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a85d60b7f8c42cd886b44e935b07bbeafcb0fbbc
+          path: frozen
+          persist-credentials: false
+      - run: |
+          test "$(git -C frozen rev-parse HEAD)" = "a85d60b7f8c42cd886b44e935b07bbeafcb0fbbc"
+          sha256sum --check evidence/p17/SHA256SUMS
+          python3 -m pip install ./frozen --no-build-isolation
+          rustup toolchain install 1.90.0 --profile minimal -c clippy
+          rustc +1.90.0 -vV
+          python3 integrations/p18/evaluate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p18-observations
+          path: p18-evidence/
+          if-no-files-found: error

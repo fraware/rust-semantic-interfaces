@@ -1,0 +1,15 @@
+--- a/integer/src/lib.rs
++++ b/integer/src/lib.rs
+@@ -633,9 +633,9 @@
+ 
+             #[test]
+             fn test_is_multiple_of() {
+-                assert!((6 as $T).is_multiple_of(&(6 as $T)));
+-                assert!((6 as $T).is_multiple_of(&(3 as $T)));
+-                assert!((6 as $T).is_multiple_of(&(1 as $T)));
++                assert!(Integer::is_multiple_of(&(6 as $T), &(6 as $T)));
++                assert!(Integer::is_multiple_of(&(6 as $T), &(3 as $T)));
++                assert!(Integer::is_multiple_of(&(6 as $T), &(1 as $T)));
+             }
+ 
+             #[test]

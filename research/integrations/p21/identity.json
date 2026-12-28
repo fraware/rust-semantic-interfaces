@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "Vincent615/claude-statusline-rs",
+    "rev": "7ef557fe5ecc7e13c2b6e544206226cf06f7ee11",
+    "fix": "c740d543a483b1aa1d890d7b29ad291a65ec8e1c",
+    "method": "unlock",
+    "old": "1.88.0",
+    "new": "1.89.0",
+    "package": "",
+    "native": true,
+    "native_first": false,
+    "identity": true
+  },
+  {
+    "repo": "RCasatta/forge-sync",
+    "rev": "f8c85ac3d4c92ca23cbf21b1d084e6999716c49f",
+    "fix": "969946b2f12d29e43529026cf922b419f0af58dd",
+    "method": "unlock",
+    "old": "1.88.0",
+    "new": "1.89.0",
+    "package": "",
+    "native": false,
+    "native_first": true,
+    "migration": true
+  }
+]

@@ -1,0 +1,564 @@
+{
+  "final-felis": {
+    "coverage": {
+      "original": 14,
+      "uniform": 11,
+      "guided": 17,
+      "native": 17
+    },
+    "results": {
+      "split_chord_partitions_its_input": {
+        "original": {
+          "hits": [
+            4,
+            143,
+            143,
+            0,
+            1,
+            1,
+            1,
+            142,
+            136,
+            6,
+            6,
+            6,
+            6
+          ],
+          "first": [
+            50,
+            4,
+            4,
+            null,
+            375,
+            375,
+            375,
+            4,
+            4,
+            57,
+            57,
+            57,
+            57
+          ]
+        },
+        "uniform": {
+          "hits": [
+            1,
+            441,
+            441,
+            0,
+            0,
+            0,
+            0,
+            441,
+            438,
+            3,
+            3,
+            3,
+            3
+          ],
+          "first": [
+            110,
+            2,
+            2,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            188,
+            188,
+            188,
+            188
+          ]
+        },
+        "guided": {
+          "hits": [
+            15,
+            497,
+            497,
+            64,
+            65,
+            65,
+            65,
+            368,
+            327,
+            41,
+            41,
+            41,
+            41
+          ],
+          "first": [
+            22,
+            1,
+            1,
+            1,
+            5,
+            5,
+            5,
+            2,
+            2,
+            23,
+            23,
+            23,
+            23
+          ]
+        },
+        "native": {
+          "hits": [
+            64,
+            448,
+            448,
+            19,
+            128,
+            128,
+            128,
+            301,
+            235,
+            66,
+            66,
+            66,
+            66
+          ],
+          "first": [
+            2,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            4,
+            5,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "name_lookups_ignore_ascii_case": {
+        "original": {
+          "hits": [
+            217,
+            217
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "uniform": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "guided": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        }
+      },
+      "decimal_value_matches_a_wider_reference": {
+        "original": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "uniform": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        }
+      },
+      "f_key_admission_is_exactly_one_through_thirty_five": {
+        "original": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "uniform": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        }
+      }
+    },
+    "paired_seconds": {
+      "original": 0.04719057900001644,
+      "uniform": 0.04729126299997688,
+      "guided": 0.049445034000029864,
+      "native": 0.04725424599996586
+    },
+    "build_seconds": 146.18488679400002,
+    "discovery_seconds": 0.6053240319999986
+  },
+  "final-mudcrab": {
+    "coverage": {
+      "guided": 1
+    },
+    "results": {
+      "missing_npc_height_gives_the_race_height": {
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ],
+          "some": 256
+        }
+      }
+    },
+    "paired_seconds": {
+      "guided": 0.010268388000014284
+    },
+    "build_seconds": 1.0789264629999877,
+    "discovery_seconds": 0.31060527899998647
+  },
+  "initial-felis": {
+    "coverage": {
+      "original": 14,
+      "uniform": 11,
+      "guided": 17,
+      "native": 17
+    },
+    "results": {
+      "split_chord_partitions_its_input": {
+        "original": {
+          "hits": [
+            4,
+            143,
+            143,
+            0,
+            1,
+            1,
+            1,
+            142,
+            136,
+            6,
+            6,
+            6,
+            6
+          ],
+          "first": [
+            50,
+            4,
+            4,
+            null,
+            375,
+            375,
+            375,
+            4,
+            4,
+            57,
+            57,
+            57,
+            57
+          ]
+        },
+        "uniform": {
+          "hits": [
+            1,
+            441,
+            441,
+            0,
+            0,
+            0,
+            0,
+            441,
+            438,
+            3,
+            3,
+            3,
+            3
+          ],
+          "first": [
+            110,
+            2,
+            2,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            188,
+            188,
+            188,
+            188
+          ]
+        },
+        "guided": {
+          "hits": [
+            15,
+            497,
+            497,
+            64,
+            65,
+            65,
+            65,
+            368,
+            327,
+            41,
+            41,
+            41,
+            41
+          ],
+          "first": [
+            22,
+            1,
+            1,
+            1,
+            5,
+            5,
+            5,
+            2,
+            2,
+            23,
+            23,
+            23,
+            23
+          ]
+        },
+        "native": {
+          "hits": [
+            64,
+            448,
+            448,
+            19,
+            128,
+            128,
+            128,
+            301,
+            235,
+            66,
+            66,
+            66,
+            66
+          ],
+          "first": [
+            2,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            4,
+            5,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "name_lookups_ignore_ascii_case": {
+        "original": {
+          "hits": [
+            217,
+            217
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "uniform": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "guided": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512,
+            512
+          ],
+          "first": [
+            1,
+            1
+          ]
+        }
+      },
+      "decimal_value_matches_a_wider_reference": {
+        "original": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "uniform": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        }
+      },
+      "f_key_admission_is_exactly_one_through_thirty_five": {
+        "original": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "uniform": {
+          "hits": [
+            0
+          ],
+          "first": [
+            null
+          ]
+        },
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        },
+        "native": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ]
+        }
+      }
+    },
+    "paired_seconds": {
+      "original": 0.0274701629999754,
+      "uniform": 0.02712942000002272,
+      "guided": 0.027414247999956842,
+      "native": 0.027571770000008655
+    },
+    "build_seconds": 105.580264908,
+    "discovery_seconds": 0.43148942899999554
+  },
+  "initial-mudcrab": {
+    "coverage": {
+      "guided": 1
+    },
+    "results": {
+      "missing_npc_height_gives_the_race_height": {
+        "guided": {
+          "hits": [
+            512
+          ],
+          "first": [
+            1
+          ],
+          "some": 256
+        }
+      }
+    },
+    "paired_seconds": {
+      "guided": 0.008533564000003935
+    },
+    "build_seconds": 0.3541967740000018,
+    "discovery_seconds": 0.28922252499999956
+  }
+}
