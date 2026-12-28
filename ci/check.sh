@@ -108,8 +108,8 @@ if [[ ${1:-} == --nightlies ]]; then
     python3 - <<'PYTHON' > "$work/quickstart.sh"
 import re
 from pathlib import Path
-smoke, pinned, tests = re.findall(r"```sh\n(.*?)\n```", Path("README.md").read_text(), re.S)
-print(smoke, pinned, sep="\n")
+smoke, control, pinned, tests = re.findall(r"```sh\n(.*?)\n```", Path("README.md").read_text(), re.S)
+print(smoke, control, pinned, sep="\n")
 PYTHON
     TMPDIR="$work" bash -eu "$work/quickstart.sh"
 fi

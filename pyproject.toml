@@ -30,7 +30,15 @@ classifiers = [
 rust-semantic-compat = "compatkit.cli:main"
 
 [tool.setuptools]
+include-package-data = false
 packages = ["compatkit", "compatkit.examples", "compatkit.examples.fixtures"]
 
 [tool.setuptools.package-data]
 compatkit = ["examples/*.json", "examples/probe.py", "examples/fixtures/*.rs"]
+
+[project.urls]
+Homepage = "https://github.com/fraware/rust-semantic-interfaces"
+Repository = "https://github.com/fraware/rust-semantic-interfaces.git"
+Documentation = "https://github.com/fraware/rust-semantic-interfaces#readme"
+Issues = "https://github.com/fraware/rust-semantic-interfaces/issues"
+Changelog = "https://github.com/fraware/rust-semantic-interfaces/blob/main/CHANGELOG.md"

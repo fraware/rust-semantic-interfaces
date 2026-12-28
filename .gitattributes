@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.rs text eol=lf
+*.yml text eol=lf
+/research export-ignore
+/branches.tsv export-ignore
+/RESEARCH.md export-ignore
+/.github/workflows/research.yml export-ignore

@@ -13,3 +13,4 @@ keywords:
   - compiler testing
   - program analysis
   - reproducibility
+repository-code: "https://github.com/fraware/rust-semantic-interfaces"

@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Prepare isolated build tools
@@ -32,3 +32,38 @@ jobs:
         run: |
           rustup toolchain install nightly-2026-11-23 nightly-2026-12-18 --profile minimal
           bash ci/check.sh --nightlies
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate source, wheel, citation and package description
+        run: |
+          python3 -m venv "$RUNNER_TEMP/package"
+          source "$RUNNER_TEMP/package/bin/activate"
+          python -m pip install setuptools==80.9.0 wheel==0.45.1 twine==6.2.0 PyYAML==6.0.2
+          python ci/package.py dist
+          python -m twine check --strict dist/*.whl dist/*.tar.gz
+          python - <<'PY'
+          from pathlib import Path
+          import tomllib, yaml
+          citation = yaml.safe_load(Path("CITATION.cff").read_text())
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          for key in ("version", "license"):
+              if citation[key] != project[key]:
+                  raise SystemExit(f"Citation mismatch for {key}")
+          if citation["repository-code"] != project["urls"]["Homepage"]:
+              raise SystemExit("Citation URL mismatch")
+          PY
+          (cd dist && sha256sum -c SHA256SUMS && cat SHA256SUMS)
+          python -m zipfile -e dist/*.zip "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          python ci/package.py "$RUNNER_TEMP/rebuilt"
+          cmp "$GITHUB_WORKSPACE"/dist/*.zip "$RUNNER_TEMP"/rebuilt/*.zip
+          cmp "$GITHUB_WORKSPACE"/dist/*.tar.gz "$RUNNER_TEMP"/rebuilt/*.tar.gz
+          cmp "$GITHUB_WORKSPACE"/dist/*.whl "$RUNNER_TEMP"/rebuilt/*.whl
+          python -m venv "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/installed/bin/python" -m pip install --no-index --no-deps "$GITHUB_WORKSPACE"/dist/*.whl
+          "$RUNNER_TEMP/installed/bin/python" -I -m unittest discover -s compatkit/tests
