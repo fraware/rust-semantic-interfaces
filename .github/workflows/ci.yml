@@ -154,3 +154,14 @@ jobs:
         run: |
           for version in 1.69.0 1.70.0 1.91.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
           python3 benchmark/consumer.py
+  project-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Evaluate five pinned consumers and matched fault controls
+        run: |
+          for version in 1.79.0 1.80.0 1.81.0 1.82.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
+          python3 benchmark/projects.py
