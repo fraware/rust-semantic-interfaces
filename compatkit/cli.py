@@ -34,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
     compare.add_argument("--after", required=True)
     compare.add_argument("--edition", choices=["2015", "2018", "2021", "2024"], default="2021")
     compare.add_argument("--out", type=Path, required=True, help="new directory for inputs and report")
+    workspace = commands.add_parser("workspace", help="experimental: check all locked Cargo workspace targets")
+    workspace.add_argument("manifest", type=Path)
+    workspace.add_argument("--before", required=True)
+    workspace.add_argument("--after", required=True)
+    workspace.add_argument("--lint", help="also check a named Clippy lint, e.g. clippy::needless_return")
+    workspace.add_argument("--out", type=Path, required=True, help="new directory outside the workspace")
     diagnose = commands.add_parser("diagnose", help="experimental: test a new Clippy finding against a Rust floor")
     diagnose.add_argument("manifest", type=Path, help="trusted standalone Cargo.toml")
     for option in ("floor", "before", "after"):
@@ -107,7 +113,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     try:
-        if args.action == "compare":
+        if args.action == "workspace":
+            from .workspace import prepare
+            args.manifest = prepare(args.manifest, args.before, args.after, args.lint, args.out)
+            args.out = args.out / "report"
+        elif args.action == "compare":
             from .compiler import prepare
             args.manifest = prepare(args.source, args.before, args.after, args.edition, args.out)
             args.out = args.out / "report"

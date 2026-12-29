@@ -77,3 +77,62 @@ jobs:
           persist-credentials: false
       - name: Record historical compiler decisions
         run: python3 benchmark/history.py --install
+  workspace-action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare offline consumer and two Clippy releases
+        run: |
+          for version in 1.80.0 1.81.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
+          bash ci/workspace.sh "$RUNNER_TEMP/demo"
+      - uses: ./
+        id: clean
+        with:
+          manifest: ${{ runner.temp }}/demo/Cargo.toml
+          before: 1.80.0
+          after: 1.81.0
+          lint: clippy::needless_return
+      - name: Introduce one needless return
+        run: echo 'pub fn value() -> u8 { return 42; }' > "$RUNNER_TEMP/demo/engine/src/lib.rs"
+      - uses: ./
+        id: dirty
+        continue-on-error: true
+        with:
+          manifest: ${{ runner.temp }}/demo/Cargo.toml
+          before: 1.80.0
+          after: 1.81.0
+          lint: clippy::needless_return
+      - name: Check negative control and member attribution
+        env:
+          OUTCOME: ${{ steps.dirty.outcome }}
+          REPORT: ${{ steps.dirty.outputs.report }}
+        run: |
+          test "$OUTCOME" = failure
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["REPORT"]) / "report.json").read_text())
+          for variant in report["variants"]:
+              check, lint = variant["cases"]
+              if check["status"] != "pass" or lint["status"] != "semantic_regression":
+                  raise SystemExit("Incorrect control classification")
+              finding, = lint["observed"]["diagnostics"]
+              if finding[:3] != ["engine", "engine", "clippy::needless_return"]:
+                  raise SystemExit("Incorrect member attribution")
+          PY
+      - name: Missing lint must never pass
+        run: |
+          status=0
+          python3 -m compatkit workspace "$RUNNER_TEMP/demo/Cargo.toml" --before 1.80.0 --after 1.81.0 --lint clippy::compatkit_missing_lint --out "$RUNNER_TEMP/unavailable" || status=$?
+          test "$status" = 1
+          python3 -m compatkit verify "$RUNNER_TEMP/unavailable/report"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "unavailable/report/report.json").read_text())
+          if report["counts"] != {"pass": 2, "execution_failure": 2}:
+              raise SystemExit(report["counts"])
+          PY

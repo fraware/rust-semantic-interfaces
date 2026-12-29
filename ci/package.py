@@ -14,7 +14,7 @@ import tomllib
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = "__init__ __main__ audit behavior binding cli compiler diagnose observations resolution runner schema"
+MODULES = "__init__ __main__ audit behavior binding cli compiler diagnose observations resolution runner schema workspace"
 RUNTIME = {f"compatkit/{name}.py" for name in MODULES.split()} | {
     "compatkit/examples/smoke.json", "compatkit/examples/pinned-nightlies.json",
     "compatkit/examples/probe.py", "compatkit/examples/fixtures/trait_dispatch.rs",
@@ -23,7 +23,7 @@ SOURCE = RUNTIME | {
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "CITATION.cff",
     "pyproject.toml", "MANIFEST.in", "ci/check.sh", "ci/package.py",
     "compatkit/tests/__init__.py", "compatkit/tests/test_audit.py",
-    "compatkit/tests/test_runner.py", "compatkit/tests/test_schema.py", "compatkit/tests/test_compiler.py",
+    "compatkit/tests/test_runner.py", "compatkit/tests/test_schema.py", "compatkit/tests/test_compiler.py", "compatkit/tests/test_workspace.py",
 }
 
 

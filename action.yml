@@ -1,0 +1,60 @@
+name: Rust semantic compatibility
+description: Check a trusted locked Cargo workspace on two installed Rust toolchains and verify the evidence
+inputs:
+  manifest:
+    description: Workspace root Cargo.toml
+    default: Cargo.toml
+  before:
+    description: Installed baseline Rust toolchain
+    required: true
+  after:
+    description: Installed candidate Rust toolchain
+    required: true
+  lint:
+    description: Optional named Clippy lint to check on both toolchains
+    default: ''
+outputs:
+  report:
+    description: Absolute path of the verified report directory on this runner
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        KIT_ROOT: ${{ github.action_path }}
+        INPUT_MANIFEST: ${{ inputs.manifest }}
+        INPUT_BEFORE: ${{ inputs.before }}
+        INPUT_AFTER: ${{ inputs.after }}
+        INPUT_LINT: ${{ inputs.lint }}
+      run: |
+        set -euo pipefail
+        root=$(mktemp -d "$RUNNER_TEMP/compat.XXXXXXXX")
+        kit() {
+          python3 -I -c 'import os,sys; sys.path.insert(0,os.environ["KIT_ROOT"]); from compatkit.cli import main; sys.exit(main())' "$@"
+        }
+        options=()
+        if [[ -n "$INPUT_LINT" ]]; then options+=("--lint=$INPUT_LINT"); fi
+        status=0
+        kit workspace "$INPUT_MANIFEST" --before="$INPUT_BEFORE" --after="$INPUT_AFTER" "${options[@]}" --out "$root/trial" || status=$?
+        if ((status > 1)); then exit "$status"; fi
+        report="$root/trial/report"
+        kit verify "$report"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        python3 -I - "$report/report.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+        import html, json, sys
+        from pathlib import Path
+        report = json.loads(Path(sys.argv[1]).read_text())
+        print("### Rust workspace compatibility\n")
+        for v in report["variants"]:
+            print(f"**{v['id']}** <code>{html.escape(v['toolchain'])}</code> · {v['status']}\n")
+            for c in v["cases"]:
+                print(f"- {c['case']} · {c['status']}")
+                for diagnostic in (c["observed"] or {}).get("diagnostics", [])[:12]:
+                    print("  - <code>" + html.escape(json.dumps(diagnostic, ensure_ascii=True)) + "</code>")
+            print()
+        for warning in report["warnings"]:
+            print(html.escape(warning))
+        PY
+        exit "$status"
