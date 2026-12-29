@@ -254,3 +254,4 @@ jobs:
             rustup toolchain install "$v" --profile minimal --component clippy
           done
           python3 benchmark/native_fix.py
+          python3 benchmark/ownership_contract.py

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from effects import measure, run
+from effects import verify, measure, run
 
 LINT = "manual_repeat_n"
 
@@ -24,6 +24,7 @@ def probe(kind, count):
 
 
 def main():
+    rows = []
     for version in ("1.85.0", "1.91.0", "1.101.0"):
         with tempfile.TemporaryDirectory() as work:
             identity = run(work, "rustc", "+" + version, "-vV")
@@ -34,7 +35,9 @@ def main():
                     root.mkdir()
                     row = measure(root, version, LINT, probe(kind, count))
                     row.update(kind=kind, count=count, compiler=identity.stdout.split("commit-hash: ")[1].splitlines()[0])
+                    rows.append(row)
                     print("OWNERSHIP", json.dumps(row), flush=True)
+    verify("OWNERSHIP", rows)
 
 
 if __name__ == "__main__":

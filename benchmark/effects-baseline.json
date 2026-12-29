@@ -1,0 +1,775 @@
+{
+  "EFFECT": [
+    {
+      "lint": "double_ended_iterator_last",
+      "version": "1.85.0",
+      "original": 1234,
+      "hits": 0,
+      "status": "no_edit",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "unnecessary_fold",
+      "version": "1.85.0",
+      "original": 4,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "f0157da841aa540fc97faab3885c9d04f3a6c8ab17489259348658ade6759a03",
+      "replacement": [
+        "any(|b| b == 2)"
+      ],
+      "status": "changed",
+      "edited": 2,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_clamp",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "sha256": "706c81825a3ae850fbc75da5f84957929390cf2a50877391e987df8a1031fca2",
+      "replacement": [
+        "x.clamp(0.0, 1.0)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 3,
+      "hits": 0,
+      "status": "no_edit",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "unnecessary_sort_by",
+      "version": "1.85.0",
+      "original": 12,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "696145374130990b204fff8c06eb924571c92c06bda030c80bdbae3464a4f805",
+      "replacement": [
+        "keys.sort_by_key(|a| key(a))"
+      ],
+      "status": "same",
+      "edited": 12,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "filter_next",
+      "version": "1.85.0",
+      "original": 123,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "76871441ae75dd55cb9d90f548a35adf58c24deb071f325781de4a6a05e55f51",
+      "replacement": [
+        "(1..=4).inspect(|x| trace = trace * 10 + x).find(|x| *x > 2)"
+      ],
+      "status": "same",
+      "edited": 123,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "skip_while_next",
+      "version": "1.85.0",
+      "original": 123,
+      "hits": 1,
+      "status": "no_edit",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "needless_return",
+      "version": "1.85.0",
+      "original": 3,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "00ffa40c9d05f9fcfaa8dcdeaebbddfff80877731da4942de0f75cf0321fd300",
+      "replacement": [
+        "(values[0], values.len() as i32)",
+        ""
+      ],
+      "status": "same",
+      "edited": 3,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "double_ended_iterator_last",
+      "version": "1.91.0",
+      "original": 1234,
+      "hits": 0,
+      "status": "no_edit",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "unnecessary_fold",
+      "version": "1.91.0",
+      "original": 4,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "f0157da841aa540fc97faab3885c9d04f3a6c8ab17489259348658ade6759a03",
+      "replacement": [
+        "any(|b| b == 2)"
+      ],
+      "status": "changed",
+      "edited": 2,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_clamp",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "sha256": "706c81825a3ae850fbc75da5f84957929390cf2a50877391e987df8a1031fca2",
+      "replacement": [
+        "x.clamp(0.0, 1.0)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 3,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "4c325f885a9751e0c8cc496fe9f4dcd2a6053411e06f11cdf1de53657ea943ad",
+      "replacement": [
+        "std::iter::repeat_n(Token(count.clone()), 3)"
+      ],
+      "status": "changed",
+      "edited": 2,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "unnecessary_sort_by",
+      "version": "1.91.0",
+      "original": 12,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "696145374130990b204fff8c06eb924571c92c06bda030c80bdbae3464a4f805",
+      "replacement": [
+        "keys.sort_by_key(|a| key(a))"
+      ],
+      "status": "same",
+      "edited": 12,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "filter_next",
+      "version": "1.91.0",
+      "original": 123,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "76871441ae75dd55cb9d90f548a35adf58c24deb071f325781de4a6a05e55f51",
+      "replacement": [
+        "(1..=4).inspect(|x| trace = trace * 10 + x).find(|x| *x > 2)"
+      ],
+      "status": "same",
+      "edited": 123,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "skip_while_next",
+      "version": "1.91.0",
+      "original": 123,
+      "hits": 1,
+      "status": "no_edit",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "needless_return",
+      "version": "1.91.0",
+      "original": 3,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "00ffa40c9d05f9fcfaa8dcdeaebbddfff80877731da4942de0f75cf0321fd300",
+      "replacement": [
+        "(values[0], values.len() as i32)",
+        ""
+      ],
+      "status": "same",
+      "edited": 3,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "double_ended_iterator_last",
+      "version": "1.101.0",
+      "original": 1234,
+      "hits": 0,
+      "status": "no_edit",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "unnecessary_fold",
+      "version": "1.101.0",
+      "original": 4,
+      "hits": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "sha256": "f0157da841aa540fc97faab3885c9d04f3a6c8ab17489259348658ade6759a03",
+      "replacement": [
+        "any(|b| b == 2)"
+      ],
+      "status": "changed",
+      "edited": 2,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_clamp",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "sha256": "706c81825a3ae850fbc75da5f84957929390cf2a50877391e987df8a1031fca2",
+      "replacement": [
+        "x.clamp(0.0, 1.0)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 3,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "4c325f885a9751e0c8cc496fe9f4dcd2a6053411e06f11cdf1de53657ea943ad",
+      "replacement": [
+        "std::iter::repeat_n(Token(count.clone()), 3)"
+      ],
+      "status": "changed",
+      "edited": 2,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "unnecessary_sort_by",
+      "version": "1.101.0",
+      "original": 12,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "696145374130990b204fff8c06eb924571c92c06bda030c80bdbae3464a4f805",
+      "replacement": [
+        "sort_by_key(|a| key(a))"
+      ],
+      "status": "same",
+      "edited": 12,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "filter_next",
+      "version": "1.101.0",
+      "original": 123,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "76871441ae75dd55cb9d90f548a35adf58c24deb071f325781de4a6a05e55f51",
+      "replacement": [
+        "(1..=4).inspect(|x| trace = trace * 10 + x).find(|x| *x > 2)"
+      ],
+      "status": "same",
+      "edited": 123,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "skip_while_next",
+      "version": "1.101.0",
+      "original": 123,
+      "hits": 1,
+      "status": "no_edit",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "needless_return",
+      "version": "1.101.0",
+      "original": 3,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "00ffa40c9d05f9fcfaa8dcdeaebbddfff80877731da4942de0f75cf0321fd300",
+      "replacement": [
+        "(values[0], values.len() as i32)",
+        ""
+      ],
+      "status": "same",
+      "edited": 3,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    }
+  ],
+  "OWNERSHIP": [
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "rc",
+      "count": 0,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "rc",
+      "count": 1,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "rc",
+      "count": 3,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "arc",
+      "count": 0,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "arc",
+      "count": 1,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.85.0",
+      "original": 0,
+      "hits": 0,
+      "status": "no_edit",
+      "kind": "arc",
+      "count": 3,
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "9f26507f4d92959eb2817ee81783dfc231d55d74219d3b764e9d6b7629b2a21a",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 0)"
+      ],
+      "status": "same",
+      "edited": 0,
+      "kind": "rc",
+      "count": 0,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "c8e33539850c7c48da5b4bb45c5895c9e06bfdec07f583e4b4af3cc0adf9bc3f",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 1)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "rc",
+      "count": 1,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "5f3313fe476ebe58bc41b602f482bcfce1ea7389770d86fc39e6d8733c817959",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 3)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "rc",
+      "count": 3,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "fe0753ebf0bb28babcdce27e7ae91e6124634c188af4206d91bfca2e05c395fc",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 0)"
+      ],
+      "status": "same",
+      "edited": 0,
+      "kind": "arc",
+      "count": 0,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "7c1876db95da556735bd0fa1fba393a3d85043c845a68bf111e99bd438ff7b6e",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 1)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "arc",
+      "count": 1,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.91.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "473e4363610e86fb2a506f5e498ae32e5f19f82e8981dfd748918524efea5c9d",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 3)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "arc",
+      "count": 3,
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "9f26507f4d92959eb2817ee81783dfc231d55d74219d3b764e9d6b7629b2a21a",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 0)"
+      ],
+      "status": "same",
+      "edited": 0,
+      "kind": "rc",
+      "count": 0,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "c8e33539850c7c48da5b4bb45c5895c9e06bfdec07f583e4b4af3cc0adf9bc3f",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 1)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "rc",
+      "count": 1,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "5f3313fe476ebe58bc41b602f482bcfce1ea7389770d86fc39e6d8733c817959",
+      "replacement": [
+        "std::iter::repeat_n(Rc::new(7), 3)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "rc",
+      "count": 3,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "fe0753ebf0bb28babcdce27e7ae91e6124634c188af4206d91bfca2e05c395fc",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 0)"
+      ],
+      "status": "same",
+      "edited": 0,
+      "kind": "arc",
+      "count": 0,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "7c1876db95da556735bd0fa1fba393a3d85043c845a68bf111e99bd438ff7b6e",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 1)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "arc",
+      "count": 1,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "lint": "manual_repeat_n",
+      "version": "1.101.0",
+      "original": 0,
+      "hits": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "sha256": "473e4363610e86fb2a506f5e498ae32e5f19f82e8981dfd748918524efea5c9d",
+      "replacement": [
+        "std::iter::repeat_n(Arc::new(7), 3)"
+      ],
+      "status": "changed",
+      "edited": 1,
+      "kind": "arc",
+      "count": 3,
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    }
+  ],
+  "NATIVE": [
+    {
+      "version": "1.85.0",
+      "kind": "rc",
+      "retained": false,
+      "applied": false,
+      "original": 0,
+      "edited": 0,
+      "sha256": "db7aeaf717ab0fed10233338d03700bb00602246ac34f3a0e2eda53f799e4044",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "version": "1.85.0",
+      "kind": "rc",
+      "retained": true,
+      "applied": false,
+      "original": 0,
+      "edited": 0,
+      "sha256": "a642d118718b9b6697980f69820a8a1bfbd374ec450637bddf37eba65fea9b6f",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "version": "1.85.0",
+      "kind": "arc",
+      "retained": false,
+      "applied": false,
+      "original": 0,
+      "edited": 0,
+      "sha256": "b317ef9629d686fe20ea8fbfa8b7f03388467d075e65197cc81f65aa4e0fd881",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "version": "1.85.0",
+      "kind": "arc",
+      "retained": true,
+      "applied": false,
+      "original": 0,
+      "edited": 0,
+      "sha256": "730809076324936ca10a464429d2381273fdb82d65c166c37aa49b14f06b423e",
+      "compiler": "4d91de4e48198da2e33413efdcd9cd2cc0c46688"
+    },
+    {
+      "version": "1.86.0",
+      "kind": "rc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "c8e33539850c7c48da5b4bb45c5895c9e06bfdec07f583e4b4af3cc0adf9bc3f",
+      "compiler": "05f9846f893b09a1be1fc8560e33fc3c815cfecb"
+    },
+    {
+      "version": "1.86.0",
+      "kind": "rc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "b7594ccffa5d2efab2a3afe8d5244c6fb2b4dab499c1e0f6b5f51a7c97202ed8",
+      "compiler": "05f9846f893b09a1be1fc8560e33fc3c815cfecb"
+    },
+    {
+      "version": "1.86.0",
+      "kind": "arc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "7c1876db95da556735bd0fa1fba393a3d85043c845a68bf111e99bd438ff7b6e",
+      "compiler": "05f9846f893b09a1be1fc8560e33fc3c815cfecb"
+    },
+    {
+      "version": "1.86.0",
+      "kind": "arc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "55203f7b4ba1ea08714b19f7ece967261c44666fb658586c62b11aadcd37c073",
+      "compiler": "05f9846f893b09a1be1fc8560e33fc3c815cfecb"
+    },
+    {
+      "version": "1.91.0",
+      "kind": "rc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "c8e33539850c7c48da5b4bb45c5895c9e06bfdec07f583e4b4af3cc0adf9bc3f",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "version": "1.91.0",
+      "kind": "rc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "b7594ccffa5d2efab2a3afe8d5244c6fb2b4dab499c1e0f6b5f51a7c97202ed8",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "version": "1.91.0",
+      "kind": "arc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "7c1876db95da556735bd0fa1fba393a3d85043c845a68bf111e99bd438ff7b6e",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "version": "1.91.0",
+      "kind": "arc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "55203f7b4ba1ea08714b19f7ece967261c44666fb658586c62b11aadcd37c073",
+      "compiler": "f8297e351a40c1439a467bbbb6879088047f50b3"
+    },
+    {
+      "version": "1.101.0",
+      "kind": "rc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "c8e33539850c7c48da5b4bb45c5895c9e06bfdec07f583e4b4af3cc0adf9bc3f",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "version": "1.101.0",
+      "kind": "rc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "b7594ccffa5d2efab2a3afe8d5244c6fb2b4dab499c1e0f6b5f51a7c97202ed8",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "version": "1.101.0",
+      "kind": "arc",
+      "retained": false,
+      "applied": true,
+      "original": 0,
+      "edited": 1,
+      "sha256": "7c1876db95da556735bd0fa1fba393a3d85043c845a68bf111e99bd438ff7b6e",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    },
+    {
+      "version": "1.101.0",
+      "kind": "arc",
+      "retained": true,
+      "applied": true,
+      "original": 0,
+      "edited": 0,
+      "sha256": "55203f7b4ba1ea08714b19f7ece967261c44666fb658586c62b11aadcd37c073",
+      "compiler": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25"
+    }
+  ]
+}

@@ -115,11 +115,21 @@ def measure(root, version, name, case=None):
     return dict(row, status=status, edited=edited)
 
 
+def verify(kind, records):
+    """Match the full ordered trial list, including no-edit and negative controls."""
+    data = json.loads(Path(__file__).with_name("effects-baseline.json").read_text())
+    if records != data[kind]:
+        raise RuntimeError(f"{kind} differs from effects-baseline.json. Review all emitted records.")
+
+
 if __name__ == "__main__":
+    rows = []
     for version in ("1.85.0", "1.91.0", "1.101.0"):
         identity = subprocess.check_output(["rustc", "+" + version, "-vV"], text=True)
         for name in CASES:
             with tempfile.TemporaryDirectory() as work:
                 row = measure(Path(work), version, name)
                 row["compiler"] = identity.split("commit-hash: ")[1].splitlines()[0]
+                rows.append(row)
                 print("EFFECT", json.dumps(row), flush=True)
+    verify("EFFECT", rows)

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from effects import run
+from effects import verify, run
 from ownership import probe
 
 
@@ -59,6 +59,7 @@ def replay(root, version, kind, alias):
 
 
 if __name__ == "__main__":
+    rows = []
     for version in ("1.85.0", "1.86.0", "1.91.0", "1.101.0"):
         with tempfile.TemporaryDirectory() as work:
             identity = run(work, "rustc", "+" + version, "-vV")
@@ -67,4 +68,6 @@ if __name__ == "__main__":
                 for alias in (False, True):
                     row = replay(Path(work) / f"{kind}-{alias}", version, kind, alias)
                     row["compiler"] = identity.stdout.split("commit-hash: ")[1].splitlines()[0]
+                    rows.append(row)
                     print("NATIVE", json.dumps(row), flush=True)
+    verify("NATIVE", rows)
