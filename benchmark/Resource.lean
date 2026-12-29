@@ -102,3 +102,64 @@ theorem count_safe (xs : List Frame) :
   cases h : x.release <;> simp [h]
 
 end Resource
+
+namespace Resource
+
+/- A deterministic client may stop, change its aliases, or choose its next
+   action after seeing any previous observation. No fixed trace is assumed. -/
+variable {S Y : Type}
+
+def execute (step : S → Option (Frame × (Y → S))) (observe : Frame → Y) :
+    Nat → S → List Y
+  | 0, _ => []
+  | n + 1, s =>
+    match step s with
+    | none => []
+    | some (f, next) => observe f :: execute step observe n (next (observe f))
+
+def validPrefix (step : S → Option (Frame × (Y → S))) (observe : Frame → Y)
+    (guard : Frame → Prop) : Nat → S → Prop
+  | 0, _ => True
+  | n + 1, s =>
+    match step s with
+    | none => True
+    | some (f, next) => guard f ∧ validPrefix step observe guard n (next (observe f))
+
+/-- The safety test needs only the original run. Equal first observations
+    force both executions to take the same continuation. -/
+theorem adaptive (step : S → Option (Frame × (Y → S))) (a b : Frame → Y)
+    (guard : Frame → Prop) (exactGuard : ∀ f, a f = b f ↔ guard f)
+    (n : Nat) (s : S) :
+    execute step a n s = execute step b n s ↔ validPrefix step a guard n s := by
+  induction n generalizing s with
+  | zero => simp [execute, validPrefix]
+  | succ n ih =>
+    cases h : step s with
+    | none => simp [execute, validPrefix, h]
+    | some pair =>
+      rcases pair with ⟨f, next⟩
+      simp only [execute, validPrefix, h, List.cons.injEq]
+      constructor
+      · rintro ⟨same, tail⟩
+        rw [← same] at tail
+        exact ⟨(exactGuard f).mp same, (ih _).mp tail⟩
+      · rintro ⟨ok, rest⟩
+        have same := (exactGuard f).mpr ok
+        refine ⟨same, ?_⟩
+        rw [← same]
+        exact (ih _).mpr rest
+
+theorem all_prefixes (step : S → Option (Frame × (Access → S))) (s : S) :
+    (∀ n, execute step original n s = execute step edited n s) ↔
+    ∀ n, validPrefix step original (fun f => f.release = false ∨ f.other > 0) n s := by
+  exact forall_congr' (fun n => adaptive step original edited _ local_access n s)
+
+/-- If only exclusive borrowing is observed, a live weak handle suffices. -/
+theorem adaptive_borrow (step : S → Option (Frame × (Bool → S))) (n : Nat) (s : S) :
+    execute step (fun f => borrow (original f)) n s =
+      execute step (fun f => borrow (edited f)) n s ↔
+    validPrefix step (fun f => borrow (original f))
+      (fun f => f.release = false ∨ f.other > 0 ∨ f.weak > 0) n s :=
+  adaptive step _ _ _ local_borrow n s
+
+end Resource

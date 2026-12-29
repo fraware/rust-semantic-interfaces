@@ -243,6 +243,7 @@ jobs:
           done
           python3 benchmark/effects.py
           python3 benchmark/ownership.py
+          python3 benchmark/sites.py
   native-fix:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
