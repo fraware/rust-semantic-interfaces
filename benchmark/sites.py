@@ -1,5 +1,6 @@
 """Recheck pinned source locations and run original shape reductions only."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -54,13 +55,19 @@ def main():
                 raise ValueError("unrecognized pin")
             url = url.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/")
             with urlopen(url, timeout=30) as response:
-                matches = check_site(site, response.read(2_000_000).decode())
+                raw = response.read(2_000_000)
+                if hashlib.sha256(raw).hexdigest() != site["sha256"]:
+                    raise ValueError(f"source digest mismatch: {url}")
+                matches = check_site(site, raw.decode())
             print("SITE", site["url"], matches, flush=True)
     for context, kind in sorted({(s["context"], s["kind"]) for s in SITES}):
         with tempfile.TemporaryDirectory() as work:
             row = measure(Path(work), "1.101.0", "manual_repeat_n", probe(context, kind))
             print("SHAPE", context, kind, json.dumps(row), flush=True)
-            if row["status"] not in ("no_edit", "same"):
+            if context == "concrete":
+                if row["status"] != "compile_failure" or set(row["errors"]) != {"mismatched types"}:
+                    raise RuntimeError("concrete iterator type result changed")
+            elif row["status"] != "same":
                 raise RuntimeError("inspect downstream reduction")
 
 

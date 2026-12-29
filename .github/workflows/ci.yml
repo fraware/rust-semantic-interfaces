@@ -259,3 +259,15 @@ jobs:
           python3 benchmark/native_fix.py
           python3 benchmark/ownership_contract.py
           python3 benchmark/resources.py
+  module-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          for v in 1.85.0 1.86.0 1.101.0; do
+            rustup toolchain install "$v" --profile minimal --component clippy
+          done
+          python3 benchmark/module_replay.py

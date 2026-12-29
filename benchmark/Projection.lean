@@ -42,7 +42,7 @@ theorem reconstruction (s : Snapshot) (choice : Key)
     outcome s = decode (read s .alias) (read s .exhausted) (read s .weak) (read s choice) := by
   rcases s with ⟨k, r, a, w⟩
   rcases hc with h | h <;> subst choice <;>
-    cases k <;> cases r <;> cases a <;> cases w <;> rfl
+    cases k <;> cases r <;> cases a <;> cases w <;> simp [outcome, read, decode, Nat.add_eq_zero]
 
 def Sufficient (keep : Key → Prop) : Prop :=
   ∀ s t, (∀ i, keep i → read s i = read t i) → outcome s = outcome t
