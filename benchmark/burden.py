@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import tempfile
+from outcomes import verify
 from lints import VERSIONS, measure
 
 
@@ -28,4 +29,6 @@ if __name__ == "__main__":
             detail = {}
             measure(version, Path(work), detail)
             traces.append(detail)
-    print("BURDEN", json.dumps(compare(traces)))
+    result = compare(traces)
+    print("BURDEN", json.dumps(result))
+    verify("BURDEN", [result])

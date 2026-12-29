@@ -158,8 +158,23 @@ alone. It does not establish a general theorem about Rust programs.
 The [40-report matrix](CLIPPY.md) separates unavailable lints, rejected probes,
 warnings and quiet observations. Only six new reports have both a quiet earlier
 release and a later recovery around the warning. Together with the original four
-cases this yields ten observed onset-and-recovery sequences toward the stricter
-25-case target.
+cases this yields ten observed onset-and-recovery sequences. The second cohort
+adds fifteen more. See the [register](REGISTER.md) for scope and exclusions.
+
+On Linux with Python 3.11+, rustup, network access and room for multiple toolchains,
+replay the second cohort from the repository root. CI splits these groups across
+fresh runners. The commands install compilers, documentation and a Wasm target.
+
+```bash
+set -e
+for group in types analysis docs targets; do
+  python3 benchmark/reproduce.py "$group" --install
+done
+```
+
+See the [downstream and Clippy study](STUDY.md) for paired results,
+[contract refinement](REFINEMENT.md) for proof scope and
+[the prospective protocol](PROSPECTIVE.md) for the frozen evaluation.
 
 For the numeric formatting example, [nightly replay](nightlies.json) locates the
 first affected nightly in the tested interval on 2023-04-22. The preceding

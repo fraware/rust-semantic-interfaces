@@ -1,0 +1,438 @@
+{
+  "BURDEN": [
+    {
+      "pairs": 302,
+      "excluded": 58,
+      "full": 49,
+      "compact": 33,
+      "reduced": 31,
+      "edit_changes_hidden": 11
+    }
+  ],
+  "NATURAL": [
+    {
+      "issue": 10870,
+      "version": "1.70.0",
+      "build": true,
+      "test": true,
+      "default": 1,
+      "forced": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "edit_errors": [
+        "E0382"
+      ]
+    },
+    {
+      "issue": 13578,
+      "version": "1.83.0",
+      "build": true,
+      "test": true,
+      "default": 1,
+      "forced": 1
+    },
+    {
+      "issue": 13900,
+      "version": "1.75.0",
+      "build": true,
+      "test": true,
+      "default": 0,
+      "forced": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "edit_errors": [
+        "E0382"
+      ]
+    },
+    {
+      "issue": 14013,
+      "version": "1.86.0",
+      "build": true,
+      "test": true,
+      "default": 0,
+      "forced": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "edit_errors": [
+        "E0015"
+      ]
+    },
+    {
+      "issue": 14091,
+      "version": "1.86.0",
+      "build": true,
+      "test": true,
+      "default": 0,
+      "forced": 1,
+      "applicability": [
+        "MachineApplicable"
+      ],
+      "edit_errors": [
+        "E0015"
+      ]
+    },
+    {
+      "issue": 14833,
+      "version": "1.81.0",
+      "build": true,
+      "test": true,
+      "default": 1,
+      "forced": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "edit_errors": [
+        "E0277"
+      ]
+    },
+    {
+      "issue": 15176,
+      "version": "1.88.0",
+      "build": true,
+      "test": true,
+      "default": 1,
+      "forced": 1,
+      "applicability": [
+        "MaybeIncorrect"
+      ],
+      "edit_errors": [
+        "expected identifier, found `)`"
+      ]
+    }
+  ],
+  "MIGRATION": [
+    {
+      "project": "time",
+      "version": "1.79.0",
+      "commit": "129f3b9964af4d4a709d1383930ade12dfe7c081",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "time",
+      "version": "1.80.0",
+      "commit": "051478957371ee0084a7c0913941d2a8c4757bb9",
+      "check": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "time",
+      "version": "1.101.0",
+      "commit": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+      "check": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 101,
+        "errors": [
+          "E0282"
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "rustc-serialize",
+      "version": "1.79.0",
+      "commit": "129f3b9964af4d4a709d1383930ade12dfe7c081",
+      "check": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "rustc-serialize",
+      "version": "1.80.0",
+      "commit": "051478957371ee0084a7c0913941d2a8c4757bb9",
+      "check": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "rustc-serialize",
+      "version": "1.101.0",
+      "commit": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+      "check": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 101,
+        "errors": [
+          "E0310"
+        ],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "itoa",
+      "version": "1.79.0",
+      "commit": "129f3b9964af4d4a709d1383930ade12dfe7c081",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "itoa",
+      "version": "1.80.0",
+      "commit": "051478957371ee0084a7c0913941d2a8c4757bb9",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "itoa",
+      "version": "1.101.0",
+      "commit": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "byteorder",
+      "version": "1.79.0",
+      "commit": "129f3b9964af4d4a709d1383930ade12dfe7c081",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "byteorder",
+      "version": "1.80.0",
+      "commit": "051478957371ee0084a7c0913941d2a8c4757bb9",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "byteorder",
+      "version": "1.101.0",
+      "commit": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "unicode-segmentation",
+      "version": "1.79.0",
+      "commit": "129f3b9964af4d4a709d1383930ade12dfe7c081",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "unicode-segmentation",
+      "version": "1.80.0",
+      "commit": "051478957371ee0084a7c0913941d2a8c4757bb9",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    },
+    {
+      "project": "unicode-segmentation",
+      "version": "1.101.0",
+      "commit": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+      "check": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "clippy": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      },
+      "test": {
+        "exit": 0,
+        "errors": [],
+        "warnings": 0
+      }
+    }
+  ]
+}

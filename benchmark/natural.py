@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from outcomes import verify
 
 from consumer import SOURCE
 from lints import CASES
@@ -88,6 +89,9 @@ def trial(issue, version, test, root):
 
 
 if __name__ == "__main__":
+    observations = []
     for issue, (version, test) in CONTROLS.items():
         with tempfile.TemporaryDirectory() as work:
-            print("NATURAL", json.dumps(trial(issue, version, test, Path(work))), flush=True)
+            observations.append(trial(issue, version, test, Path(work)))
+            print("NATURAL", json.dumps(observations[-1]), flush=True)
+    verify("NATURAL", observations)

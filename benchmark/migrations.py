@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from outcomes import verify
 import time
 import tomllib
 
@@ -87,6 +88,7 @@ if __name__ == "__main__":
     parser.add_argument("--prospective", action="store_true")
     args = parser.parse_args()
     releases = ("1.101.0", "1.102.0") if args.prospective else ("1.79.0", "1.80.0", "1.101.0")
+    observations = []
     missing = []
     for project in TESTS:
         with tempfile.TemporaryDirectory() as work:
@@ -100,8 +102,11 @@ if __name__ == "__main__":
                     missing.append((project, tc))
                     print("INCOMPLETE", project, tc, str(exc)[:300], flush=True)
                     records.append(None)
+            observations.extend(records)
             for before, after in zip(records, records[1:]):
                 if before and after:
                     print("PAIR", json.dumps(classify(before, after)), flush=True)
     if missing:
         raise SystemExit(f"missing migrations: {missing}")
+    if not args.prospective:
+        verify("MIGRATION", observations)

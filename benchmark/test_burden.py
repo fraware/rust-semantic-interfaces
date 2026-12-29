@@ -21,3 +21,19 @@ class BurdenTests(unittest.TestCase):
         self.assertIsNone(single_edit([hit, hit], word))
         span["file_name"] = "elsewhere.rs"
         self.assertIsNone(single_edit([hit], word))
+
+    def test_historical_replay(self):
+        import json
+        from pathlib import Path
+        from outcomes import verify
+        rows = json.loads(Path(__file__).with_name("outcomes.json").read_text())["MIGRATION"]
+        self.assertEqual(len(rows), 15)
+        for row in rows:
+            for command in ("check", "clippy", "test"):
+                row[command]["seconds"] = 0.001
+        verify("MIGRATION", rows)
+        with self.assertRaises(RuntimeError):
+            verify("MIGRATION", rows[:-1])
+        rows[0]["check"]["exit"] = 101
+        with self.assertRaises(RuntimeError):
+            verify("MIGRATION", rows)

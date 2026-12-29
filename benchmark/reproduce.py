@@ -93,6 +93,10 @@ def main():
     args = parser.parse_args()
     seen = {}
     baseline = json.loads((ROOT / "register-baseline.json").read_text())
+    inventory = {str(issue): {v if isinstance(v, str) else f"1.{v}.0" for v in minors}
+                 for group in GROUPS.values() for issue, minors in group.items()}
+    if inventory != {key: set(rows) for key, rows in baseline.items()}:
+        raise ValueError("incomplete or unexpected register baseline")
     changed = []
     for issue, minors in GROUPS[args.group].items():
         fixture = source(issue) if issue != 149786 else b""
@@ -113,10 +117,9 @@ def main():
                 (folder / "main.rs").write_bytes(fixture)
                 result = measure(issue, version, folder)
                 print("TRIAL", json.dumps([issue, version, seen[version], result]), flush=True)
-                if str(issue) in baseline:
-                    expected = baseline[str(issue)][version]
-                    if seen[version] != expected["compiler"] or json.loads(json.dumps(result)) != expected["observation"]:
-                        changed.append((issue, version))
+                expected = baseline[str(issue)][version]
+                if seen[version] != expected["compiler"] or json.loads(json.dumps(result)) != expected["observation"]:
+                    changed.append((issue, version))
     if changed:
         raise SystemExit(f"registered observations changed: {changed}")
 
