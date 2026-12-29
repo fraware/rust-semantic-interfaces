@@ -175,6 +175,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 benchmark/lints.py
+      - run: python3 benchmark/burden.py
+      - run: |
+          rustup toolchain install 1.70.0 --profile minimal --component clippy
+          python3 benchmark/natural.py
   localize:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

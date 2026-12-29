@@ -50,7 +50,7 @@ CASES = {
 }
 
 
-def measure(version, work):
+def measure(version, work, detail=None):
     cmd = ["rustup", "run", version, "clippy-driver"]
     help_text = subprocess.check_output(cmd + ["-W", "help"], text=True)
     names = {line.split()[0].replace("-", "_") for line in help_text.splitlines()
@@ -58,6 +58,8 @@ def measure(version, work):
     observed = {}
     for issue, (name, source) in CASES.items():
         lint = "clippy::" + name
+        if detail is not None:
+            detail[issue] = None
         if lint not in names:
             observed[issue] = "absent"
             continue
@@ -72,6 +74,15 @@ def measure(version, work):
         else:
             observed[issue] = "warn" if any((e.get("code") or {}).get("code") == lint
                                               for e in events) else "quiet"
+            if detail is not None:
+                hits = [e for e in events if (e.get("code") or {}).get("code") == lint]
+                edits = [[(s["byte_start"], s["byte_end"], s["suggested_replacement"],
+                           s["suggestion_applicability"]) for s in child["spans"]
+                          if s.get("suggested_replacement") is not None]
+                         for e in hits for child in e["children"]]
+                detail[issue] = {"present": bool(hits), "edits": [group for group in edits if group],
+                                 "messages": [e["message"] for e in hits],
+                                 "children": [[child["message"] for child in e["children"]] for e in hits]}
     return observed
 
 
