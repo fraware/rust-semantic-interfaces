@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
+import tomllib
 
 ROOT = Path(__file__).resolve().parent
 PINS = json.loads((ROOT / "dependencies.json").read_text())
@@ -48,6 +49,16 @@ def measure(name, version, root):
     identity = subprocess.check_output(["rustc", "+" + version, "-vV"], text=True)
     if f"release: {version}\n" not in identity:
         raise RuntimeError(identity)
+    if version == "1.79.0":
+        # Capture the resolver's exact graph before freezing the canonical lock.
+        subprocess.run(["cargo", "+" + version, "fetch"], cwd=root, check=True, timeout=120)
+        graph = tomllib.loads((root / "Cargo.lock").read_text())["package"]
+        print("GRAPH", name, json.dumps(graph), flush=True)
+        for package in graph:
+            if package["name"] in PINS:
+                pin = PINS[package["name"]]
+                if (package["version"], package["checksum"]) != (pin["version"], pin["checksum"]):
+                    raise RuntimeError("registered dependency changed")
     subprocess.run(["cargo", "+" + version, "fetch", "--locked"], cwd=root, check=True, timeout=120)
     record = {"project": name, "version": version, "commit": identity.split("commit-hash: ")[1].splitlines()[0]}
     for action in ("check", "clippy", "test"):
