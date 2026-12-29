@@ -1,4 +1,4 @@
 include CITATION.cff CHANGELOG.md CONTRIBUTING.md
-include ci/check.sh ci/package.py
+include ci/workspace.sh ci/check.sh ci/package.py
 recursive-include compatkit/tests *.py
 prune research

@@ -2,7 +2,84 @@
 
 Compare what a Rust tool reports across compiler revisions. Check each answer against an independent expectation and replay the recorded evidence offline.
 
-[Compiler comparison](#will-my-library-compile-on-both-releases) · [Quickstart](#run-the-trait-example) · [Adapter protocol](#connect-your-tool) · [Evidence](#interpret-the-evidence) · [Contributing](CONTRIBUTING.md) · [Roadmap](https://github.com/fraware/rust-semantic-interfaces/blob/main/ROADMAP.md) · [Citation](CITATION.cff)
+[Cargo and Clippy](#check-a-cargo-workspace) · [Action](#github-action) · [Compiler comparison](#will-my-library-compile-on-both-releases) · [Quickstart](#run-the-trait-example) · [Adapter protocol](#connect-your-tool) · [Evidence](#interpret-the-evidence) · [Contributing](CONTRIBUTING.md) · [Roadmap](https://github.com/fraware/rust-semantic-interfaces/blob/main/ROADMAP.md) · [Citation](CITATION.cff)
+
+## A clone that Clippy said to remove
+
+[Clippy report 10870](https://github.com/rust-lang/rust-clippy/issues/10870)
+suggests a useful test. One branch clones a label. Later code reads both labels.
+Removing the clone moves the original value before its last use.
+
+| Rust release | Cargo check | Clippy `redundant_clone` | Compile after removing the clone |
+| --- | --- | --- | --- |
+| 1.69.0 | Pass | Silent | E0382 |
+| 1.70.0 | Pass | Flags the clone | E0382 |
+| 1.91.0 | Pass | Silent | E0382 |
+
+[Reproduce the experiment](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#clippy-and-a-necessary-clone).
+The edit fails on every sampled compiler. That independent check tells us why
+the lint matters here. Cargo accepts the original program throughout.
+
+## Check a Cargo workspace
+
+Use a trusted, self-contained workspace with a root `Cargo.lock`. Install both
+Rust versions and their Clippy components first. Pre-fetch dependencies for each
+version. The check runs offline and leaves the original tree untouched.
+
+```bash
+for version in 1.80.0 1.81.0; do
+  rustup toolchain install "$version" --profile minimal --component clippy
+done
+out=$(mktemp -d)
+python3 -m compatkit workspace /path/to/Cargo.toml \
+  --before 1.80.0 --after 1.81.0 --lint clippy::needless_return --out "$out/trial"
+python3 -m compatkit verify "$out/trial/report"
+```
+
+Omit `--lint` for Cargo alone. Each variant runs `cargo check --workspace --all-targets`
+with default features. With a lint, a separate Clippy invocation checks workspace
+members using `--no-deps` and `--force-warn`. The contract expects successful builds
+and zero findings for the selected individual lint. It records member, target,
+diagnostic code, source file, line and column. The same finding on both versions
+fails both checks. A moved source line also changes the observation.
+
+Read `report/report.md` first. For incomplete observations inspect the per-case
+stderr logs. Unknown lints, missing dependencies and missing tools fail the run.
+Offline replay verifies adapter records. It does not recompute the adapter’s
+interpretation of Cargo diagnostics.
+
+Use a fresh output directory outside the workspace. Each command copies ordinary
+files, including untracked files, to temporary storage and checks a hashed inventory.
+Root Git state and build output are excluded. Symlinks and external path dependencies
+are outside the supported scope. Build scripts and procedural macros execute with
+your environment. Cargo offline mode does not isolate those programs. Review the
+inventory and logs before sharing them.
+
+## GitHub Action
+
+On a trusted Linux runner with Python 3.11+, checkout first and install the two Rust
+toolchains with Clippy. Use read-only repository permissions and disable checkout
+credential persistence. Add this step after dependencies are available locally.
+
+```yaml
+- name: Compare workspace decisions
+  id: compat
+  uses: fraware/rust-semantic-interfaces@2a62d0fd852c69e61890f50b785870ecb0142874
+  with:
+    manifest: Cargo.toml
+    before: '1.80.0'
+    after: '1.81.0'
+    lint: clippy::needless_return
+```
+
+The Action verifies the evidence, writes a summary and propagates the check status.
+The `report` output points to the runner-local directory. There is no automatic
+artifact upload. Summaries include source locations. Use trusted code and avoid
+privileged workflows for external contributions.
+
+[Historical benchmark](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark)
+includes compiler changes, reversals and inconclusive examples. Its baseline
+records historical behavior, including known mistakes.
 
 ## Will my library compile on both releases?
 

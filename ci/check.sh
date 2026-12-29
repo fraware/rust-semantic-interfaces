@@ -120,6 +120,9 @@ if (before["status"] != "semantic_regression" or after["status"] != "pass"
         or 'observed ["E0658"]' not in (root / "report.md").read_text()):
     raise SystemExit("Unexpected core::error::Error availability")
 PYTHON
+    bash "$source_dir/ci/workspace.sh" "$work/demo"
+    "$cmd" workspace "$work/demo/Cargo.toml" --before 1.80.0 --after 1.81.0 --out "$work/workspace"
+    "$cmd" verify "$work/workspace/report"
     # Exercise the documented source commands in their own shell.
     cd "$source_dir"
     python3 - <<'PYTHON' > "$work/quickstart.sh"

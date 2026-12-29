@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.2.0 development
 
+- Compare locked Cargo workspaces on fresh copies and report named Clippy diagnostics by member.
+- Run the same check in a composite GitHub Action with verified reports and a job summary.
+- Replay a historical compiler matrix against pinned identities and source hashes.
 - Compare metadata compilation of a standalone library with two Rust versions.
 - Display expected and observed values for mismatched decisions.
 - Pin source hashes for the dated nightly example and check repository metadata in CI.

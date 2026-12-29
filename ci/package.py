@@ -21,7 +21,7 @@ RUNTIME = {f"compatkit/{name}.py" for name in MODULES.split()} | {
 }
 SOURCE = RUNTIME | {
     "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "CITATION.cff",
-    "pyproject.toml", "MANIFEST.in", "ci/check.sh", "ci/package.py",
+    "pyproject.toml", "MANIFEST.in", "ci/check.sh", "ci/workspace.sh", "ci/package.py",
     "compatkit/tests/__init__.py", "compatkit/tests/test_audit.py",
     "compatkit/tests/test_runner.py", "compatkit/tests/test_schema.py", "compatkit/tests/test_compiler.py", "compatkit/tests/test_workspace.py",
 }

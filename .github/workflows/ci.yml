@@ -88,6 +88,13 @@ jobs:
         run: |
           for version in 1.80.0 1.81.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
           bash ci/workspace.sh "$RUNNER_TEMP/demo"
+      - name: Exercise documented external Action pin
+        uses: fraware/rust-semantic-interfaces@2a62d0fd852c69e61890f50b785870ecb0142874
+        with:
+          manifest: ${{ runner.temp }}/demo/Cargo.toml
+          before: 1.80.0
+          after: 1.81.0
+          lint: clippy::needless_return
       - uses: ./
         id: clean
         with:

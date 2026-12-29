@@ -28,3 +28,25 @@ supplied the frozen observations. Matching them tests historical reproducibility
 including reproduction of incorrect behavior. This is a retrospective sample selected
 for small standalone examples. It estimates neither detection rates nor general
 compiler correctness. Keep prospective evaluations disjoint from these cases.
+
+## Clippy and a necessary clone
+
+[Upstream 10870](https://github.com/rust-lang/rust-clippy/issues/10870)
+reported a false positive in conditional cloning. This fourth recovered case
+uses a separate Cargo consumer and an edit control. Run from the repository root.
+
+```bash
+for version in 1.69.0 1.70.0 1.91.0; do
+  rustup toolchain install "$version" --profile minimal --component clippy
+done
+python3 benchmark/consumer.py
+```
+
+The runner creates a locked package and checks both adjacent pairs. It verifies
+both evidence directories before comparing observations against the
+[initial run](https://github.com/fraware/rust-semantic-interfaces/actions/runs/52416147517).
+Cargo accepts the original in all three releases. Only 1.70 flags the clone.
+Removing it moves the label, and the later read fails with E0382 in every release.
+The repeated 1.70 observation is a consistency check, counted once.
+The test checks the effect of deleting the clone directly. It does not evaluate
+automatic application of every Clippy suggestion.
