@@ -122,6 +122,9 @@ def check_fix(manifest, pin, lint, out):
             msg = json.loads(line).get("message") or {}
             if (msg.get("code") or {}).get("code") == lint:
                 for child in msg["children"]:
+                    edits = [s for s in child["spans"] if s.get("suggested_replacement") is not None]
+                    if any(s.get("suggestion_applicability") != "MachineApplicable" for s in edits):
+                        continue
                     group = tuple(sorted((s["file_name"], s["byte_start"], s["byte_end"],
                                           s["suggested_replacement"]) for s in child["spans"]
                                          if s.get("suggested_replacement") is not None
@@ -148,6 +151,22 @@ def check_fix(manifest, pin, lint, out):
         require(source == (b / site[0]).read_bytes(), "automatic fix included unrelated changes")
         report["edited_sha256"] = after[site[0]]
         shutil.copyfile(b / site[0], out / "edited.rs")
+        from .diagnose import parse_cargo
+        for label, src in (("original", a), ("edited", b)):
+            data, rc = run("check-" + label, pin, src, "cargo", "check", "--all-targets",
+                           "--offline", "--locked", "--message-format=json",
+                           "--target-dir", str(base / ("check-" + label)))
+            errors = parse_cargo(data, rc)
+            require(inventory(src) == (files if label == "original" else after), "check changed source")
+            if errors:
+                require(label == "edited", "original fails Cargo check")
+                report.update(status="compile_regression",
+                              errors=[(e.get("code") or {}).get("code") for e in errors])
+                save()
+                print(json.dumps({"status": report["status"], "errors": report["errors"]}))
+                return 1
+        report["compiled"] = True
+        save()
         result = matched(run, a, b, pin, base)
         require(inventory(root) == files, "checkout drift")
         report.update(result)

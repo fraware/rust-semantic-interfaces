@@ -88,6 +88,7 @@ jobs:
         run: |
           for version in 1.80.0 1.81.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
           bash ci/workspace.sh "$RUNNER_TEMP/demo"
+      - run: python3 benchmark/edits.py
       - name: Exercise documented external Action pin
         uses: fraware/rust-semantic-interfaces@2a62d0fd852c69e61890f50b785870ecb0142874
         with:
@@ -173,3 +174,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 benchmark/lints.py
+  localize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 benchmark/localize.py --install
