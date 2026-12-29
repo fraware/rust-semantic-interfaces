@@ -1,6 +1,6 @@
 # Frozen release comparison
 
-Register this protocol at its first Git commit. Use that exact tree on an
+Use the corrected freeze identified by the prospective workflow on an
 x86-64 Ubuntu 24.04 runner after stable Rust 1.102.0 is published. Baseline
 1.101.0 and candidate 1.102.0 must be unmodified official stable builds with
 matching Clippy. No beta, nightly or alternative patch release qualifies.
@@ -25,3 +25,13 @@ transitions and changes in warning counts. Report the two trials separately
 and investigate disagreements before claiming a finding. Time measurements
 are descriptive and do not estimate maintainer labor. No superiority or
 significance claim follows from a zero event count.
+
+## Before-release amendment
+
+The original b730cc0 protocol omitted optional transitive lockfile entries for
+time. Cargo rejected the lock before running any trial. The corrected freeze
+includes time.lock generated on 1.79 and checks the same registered pins.
+All five clients, candidate, baseline and decision criteria are unchanged.
+New Clippy warnings are operationalized as an increase in the warning count.
+The comparison cannot distinguish a replacement warning with the same count.
+The harness now records missing clients and continues to the other clients.

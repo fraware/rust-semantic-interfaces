@@ -20,9 +20,6 @@ TESTS = {
 
 def materialize(root, name):
     extra = ', features=["parsing"]' if name == "time" else ""
-    deps = [name]
-    if name == "time":
-        deps.extend(["deranged", "powerfmt", "num-conv", "time-core"])
     manifest = f"""[package]
 name = "client"
 version = "0.1.0"
@@ -31,14 +28,17 @@ edition = "2021"
 {name} = {{ version = "={PINS[name]['version']}"{extra} }}
 """
     lock = f'version = 3\n[[package]]\nname="client"\nversion="0.1.0"\ndependencies=["{name}"]\n'
-    for dep in deps:
-        pin = PINS[dep]
-        lock += f'[[package]]\nname="{dep}"\nversion="{pin["version"]}"\n'
+    if name == "time":
+        lock = (ROOT / "time.lock").read_text()
+    else:
+        pin = PINS[name]
+        lock += f'[[package]]\nname="{name}"\nversion="{pin["version"]}"\n'
         lock += f'source="registry+https://github.com/rust-lang/crates.io-index"\nchecksum="{pin["checksum"]}"\n'
-        if dep == "time":
-            lock += 'dependencies=["deranged","powerfmt","num-conv","time-core"]\n'
-        if dep == "deranged":
-            lock += 'dependencies=["powerfmt"]\n'
+    for package in tomllib.loads(lock)["package"]:
+        if package["name"] in PINS:
+            pin = PINS[package["name"]]
+            if (package["version"], package["checksum"]) != (pin["version"], pin["checksum"]):
+                raise RuntimeError("registered dependency changed")
     (root / "Cargo.toml").write_text(manifest)
     (root / "Cargo.lock").write_text(lock)
     (root / "src").mkdir()
@@ -49,16 +49,6 @@ def measure(name, version, root):
     identity = subprocess.check_output(["rustc", "+" + version, "-vV"], text=True)
     if f"release: {version}\n" not in identity:
         raise RuntimeError(identity)
-    if version == "1.79.0":
-        # Capture the resolver's exact graph before freezing the canonical lock.
-        subprocess.run(["cargo", "+" + version, "fetch"], cwd=root, check=True, timeout=120)
-        graph = tomllib.loads((root / "Cargo.lock").read_text())["package"]
-        print("GRAPH", name, json.dumps(graph), flush=True)
-        for package in graph:
-            if package["name"] in PINS:
-                pin = PINS[package["name"]]
-                if (package["version"], package["checksum"]) != (pin["version"], pin["checksum"]):
-                    raise RuntimeError("registered dependency changed")
     subprocess.run(["cargo", "+" + version, "fetch", "--locked"], cwd=root, check=True, timeout=120)
     record = {"project": name, "version": version, "commit": identity.split("commit-hash: ")[1].splitlines()[0]}
     for action in ("check", "clippy", "test"):
@@ -77,6 +67,19 @@ def measure(name, version, root):
                           "warnings": sum(m["level"] == "warning" for m in diagnostics),
                           "seconds": round(time.monotonic() - start, 3)}
     print("MIGRATION", json.dumps(record), flush=True)
+    return record
+
+
+def classify(before, after):
+    """Primary event excludes inherited failures, compile errors and new warnings."""
+    if before["project"] != after["project"]:
+        raise ValueError("client mismatch")
+    transition = {k: [before[k]["exit"], after[k]["exit"]] for k in ("check", "clippy", "test")}
+    event = (transition["test"] == [0, 101] and not after["test"]["errors"]
+             and transition["check"] == [0, 0] and transition["clippy"] == [0, 0]
+             and after["clippy"]["warnings"] <= before["clippy"]["warnings"])
+    return dict(project=before["project"], source=before["version"], target=after["version"],
+                primary=event, exits=transition)
 
 
 if __name__ == "__main__":
@@ -84,9 +87,21 @@ if __name__ == "__main__":
     parser.add_argument("--prospective", action="store_true")
     args = parser.parse_args()
     releases = ("1.101.0", "1.102.0") if args.prospective else ("1.79.0", "1.80.0", "1.101.0")
+    missing = []
     for project in TESTS:
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
             materialize(folder, project)
+            records = []
             for tc in releases:
-                measure(project, tc, folder)
+                try:
+                    records.append(measure(project, tc, folder))
+                except (RuntimeError, subprocess.SubprocessError) as exc:
+                    missing.append((project, tc))
+                    print("INCOMPLETE", project, tc, str(exc)[:300], flush=True)
+                    records.append(None)
+            for before, after in zip(records, records[1:]):
+                if before and after:
+                    print("PAIR", json.dumps(classify(before, after)), flush=True)
+    if missing:
+        raise SystemExit(f"missing migrations: {missing}")

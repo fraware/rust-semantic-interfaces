@@ -74,8 +74,8 @@ def trial(issue, version, test, root):
         record["applicability"] = applicability
         path.write_bytes(data)
         edited = run("check", "--all-targets", "--target-dir", "fresh")
-        codes = sorted({m["code"]["code"] for m in messages(edited)
-                        if m["level"] == "error" and m.get("code")})
+        codes = sorted({(m.get("code") or {}).get("code") or m["message"][:100]
+                        for m in messages(edited) if m["level"] == "error" and m.get("spans")})
         if bool(codes) != bool(edited.returncode):
             raise RuntimeError("unclassified edit outcome")
         record["edit_errors"] = codes
