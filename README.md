@@ -2,7 +2,43 @@
 
 Compare what a Rust tool reports across compiler revisions. Check each answer against an independent expectation and replay the recorded evidence offline.
 
-[Quickstart](#run-the-trait-example) · [Adapter protocol](#connect-your-tool) · [Evidence](#interpret-the-evidence) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[Compiler comparison](#will-my-library-compile-on-both-releases) · [Quickstart](#run-the-trait-example) · [Adapter protocol](#connect-your-tool) · [Evidence](#interpret-the-evidence) · [Contributing](CONTRIBUTING.md) · [Roadmap](https://github.com/fraware/rust-semantic-interfaces/blob/main/ROADMAP.md) · [Citation](CITATION.cff)
+
+## Will my library compile on both releases?
+
+From a checkout of `main` on Linux, use Python 3.11+ and rustup.
+This example tests a real change in library availability.
+[Rust 1.81 stabilized `core::error::Error`](https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/).
+A library promising support for 1.80 needs to account for that boundary.
+
+```sh
+for version in 1.80.0 1.81.0; do rustup toolchain install "$version" --profile minimal; done
+work=$(mktemp -d)
+printf '%s\n' '#![no_std]' 'pub fn describe(_: &dyn core::error::Error) {}' > "$work/lib.rs"
+status=0
+python3 -m compatkit compare "$work/lib.rs" --before 1.80.0 --after 1.81.0 --out "$work/trial" || status=$?
+test "$status" -eq 1
+cat "$work/trial/report/report.md"
+python3 -m compatkit verify "$work/trial/report"
+```
+
+| Rust | Expected | Observed |
+| --- | --- | --- |
+| 1.80.0 | Accepted | Rejected with E0658 |
+| 1.81.0 | Accepted | Accepted |
+
+The check exits 1 because the library misses its assumed minimum version. The
+`semantic_regression` label marks an expectation mismatch. Here the newer
+compiler adds support. Replay succeeds when the evidence records the mismatch faithfully.
+
+Try your own trusted, self-contained library by substituting its path and two installed
+toolchains. Experimental `compare` snapshots the source as `lib.rs` alongside a
+hashed adapter and a reusable `check.json`. It runs `rustc --emit=metadata` in
+edition 2021 by default. Select another edition with `--edition`. It checks
+acceptance and distinct error codes. It skips Cargo dependencies, linking and
+execution. Missing modules or relative includes invalidate the single-file assumption.
+Inspect stderr for process failures and uncoded diagnostics. Different toolchain
+labels sometimes resolve to one compiler, which the report flags.
 
 ## Two compilers agree. Are they right?
 

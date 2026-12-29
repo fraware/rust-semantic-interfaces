@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rust-semantic-compatibility-kit"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "Compare Rust tool decisions across compiler revisions and replay the recorded evidence"
 readme = "README.md"
 license = "MIT"
@@ -35,3 +35,9 @@ packages = ["compatkit", "compatkit.examples", "compatkit.examples.fixtures"]
 
 [tool.setuptools.package-data]
 compatkit = ["examples/*.json", "examples/probe.py", "examples/fixtures/*.rs"]
+
+[project.urls]
+Homepage = "https://github.com/fraware/rust-semantic-interfaces"
+Repository = "https://github.com/fraware/rust-semantic-interfaces"
+Issues = "https://github.com/fraware/rust-semantic-interfaces/issues"
+Changelog = "https://github.com/fraware/rust-semantic-interfaces/blob/main/CHANGELOG.md"

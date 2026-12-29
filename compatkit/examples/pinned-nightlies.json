@@ -26,17 +26,19 @@
         "decisions": {
           "Alpha::r#async": 11,
           "Beta::r#async": 23,
-          "Alpha::café": 31
+          "Alpha::caf\u00e9": 31
         }
       }
     }
   ],
   "inputs": [
     {
-      "path": "probe.py"
+      "path": "probe.py",
+      "sha256": "ee0851839fb584114c0fe71af74e42490e894c6d05af40c2da9ac3b59c46ef34"
     },
     {
-      "path": "fixtures/trait_dispatch.rs"
+      "path": "fixtures/trait_dispatch.rs",
+      "sha256": "5554f7fe22666540a54ff31827f86666c41f253341a61b89631010d286f55e9e"
     }
   ]
 }

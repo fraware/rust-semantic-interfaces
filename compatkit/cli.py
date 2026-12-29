@@ -26,28 +26,36 @@ def main(argv: list[str] | None = None) -> int:
         "verify", help="independently reparse an existing report's original logs"
     )
     verify.add_argument("report_dir", type=Path)
-    diagnose = commands.add_parser("diagnose", help="test a new Clippy finding against a Rust floor")
+    compare = commands.add_parser(
+        "compare", help="experimental: check one standalone Rust library on two toolchains"
+    )
+    compare.add_argument("source", type=Path)
+    compare.add_argument("--before", required=True)
+    compare.add_argument("--after", required=True)
+    compare.add_argument("--edition", choices=["2015", "2018", "2021", "2024"], default="2021")
+    compare.add_argument("--out", type=Path, required=True, help="new directory for inputs and report")
+    diagnose = commands.add_parser("diagnose", help="experimental: test a new Clippy finding against a Rust floor")
     diagnose.add_argument("manifest", type=Path, help="trusted standalone Cargo.toml")
     for option in ("floor", "before", "after"):
         diagnose.add_argument("--" + option, required=True, help="installed stable release X.Y.Z")
     diagnose.add_argument("--out", type=Path, required=True, help="new directory outside the crate")
-    fix = commands.add_parser("check-fix", help="compare tests before and after Cargo Clippy --fix")
+    fix = commands.add_parser("check-fix", help="experimental: compare tests before and after Cargo Clippy --fix")
     fix.add_argument("manifest", type=Path)
     fix.add_argument("--toolchain", required=True)
     fix.add_argument("--lint", required=True)
     fix.add_argument("--out", type=Path, required=True)
-    scan = commands.add_parser("review-edits", help="inspect existing Cargo JSON offline")
+    scan = commands.add_parser("review-edits", help="experimental: inspect existing Cargo JSON offline")
     scan.add_argument("stream", type=Path)
     scan.add_argument("--out", type=Path, required=True)
-    pair = commands.add_parser("compare-edits", help="compare original edited edited original outputs")
+    pair = commands.add_parser("compare-edits", help="experimental: compare original edited edited original outputs")
     pair.add_argument("report", type=Path)
     pair.add_argument("site")
     pair.add_argument("streams", type=Path, nargs=4)
-    binding = commands.add_parser("bind-tests", help="emit a Rust unit test from a scalar contract")
+    binding = commands.add_parser("bind-tests", help="experimental: emit a Rust unit test from a scalar contract")
     binding.add_argument("source", type=Path)
     binding.add_argument("contract", type=Path)
     binding.add_argument("--out", type=Path, required=True)
-    dispatch = commands.add_parser("resolve", help="compare a registered Rust method call")
+    dispatch = commands.add_parser("resolve", help="experimental: compare a registered Rust method call")
     dispatch.add_argument("source", type=Path)
     for option in ("before", "after", "trait", "expect"):
         dispatch.add_argument("--" + option, required=True)
@@ -99,6 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     try:
+        if args.action == "compare":
+            from .compiler import prepare
+            args.manifest = prepare(args.source, args.before, args.after, args.edition, args.out)
+            args.out = args.out / "report"
         plan = read_plan(args.manifest)
         report = run(plan, args.out)
     except (ContractError, OSError, ValueError) as exc:

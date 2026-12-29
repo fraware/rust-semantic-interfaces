@@ -5,7 +5,7 @@ title: Rust Semantic Compatibility Kit
 authors:
   - family-names: Petel
     given-names: Mateo
-version: "0.1.0"
+version: "0.2.0.dev0"
 license: MIT
 abstract: "Compare Rust tool decisions against explicit expectations across compiler revisions and replay the recorded evidence."
 keywords:
@@ -13,3 +13,4 @@ keywords:
   - compiler testing
   - program analysis
   - reproducibility
+repository-code: "https://github.com/fraware/rust-semantic-interfaces"

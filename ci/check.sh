@@ -103,13 +103,30 @@ if [[ ${1:-} == --nightlies ]]; then
 fi
 
 if [[ ${1:-} == --nightlies ]]; then
+    printf '%s\n' '#![no_std]' 'pub fn describe(_: &dyn core::error::Error) {}' > lib.rs
+    status=0
+    "$cmd" compare lib.rs --before 1.80.0 --after 1.81.0 --out trial || status=$?
+    test "$status" = 1
+    "$cmd" verify trial/report
+    python3 - <<'PYTHON'
+import json
+from pathlib import Path
+root = Path("trial/report")
+report = json.loads((root / "report.json").read_text())
+before, after = [v["cases"][0] for v in report["variants"]]
+if (before["status"] != "semantic_regression" or after["status"] != "pass"
+        or before["observed"] != {"accepted": False, "error_codes": ["E0658"]}
+        or report["comparisons"][0]["comparison"] != "different_observed"
+        or 'observed ["E0658"]' not in (root / "report.md").read_text()):
+    raise SystemExit("Unexpected core::error::Error availability")
+PYTHON
     # Exercise the documented source commands in their own shell.
     cd "$source_dir"
     python3 - <<'PYTHON' > "$work/quickstart.sh"
 import re
 from pathlib import Path
-smoke, control, pinned, tests = re.findall(r"```sh\n(.*?)\n```", Path("README.md").read_text(), re.S)
-print(smoke, control, pinned, sep="\n")
+comparison, smoke, control, pinned, tests = re.findall(r"```sh\n(.*?)\n```", Path("README.md").read_text(), re.S)
+print(comparison, smoke, control, pinned, sep="\n")
 PYTHON
     TMPDIR="$work" bash -eu "$work/quickstart.sh"
 fi

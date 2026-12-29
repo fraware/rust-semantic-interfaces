@@ -360,6 +360,17 @@ def write_report(root: Path, report: dict[str, Any]) -> None:
             problem = (case.get("error") or case.get("blocked_by")
                        or ", ".join(case.get("mismatched_keys", [])) or case["status"])
             lines.append(f"- **{variant}/{case['case']}:** {case['status']} — {problem}")
+    for variant, case in failures:
+        if case["status"] == "semantic_regression":
+            for key in case["mismatched_keys"]:
+                def display(values):
+                    if key not in values:
+                        return "(missing)"
+                    value = json.dumps(values[key], ensure_ascii=False, sort_keys=True)
+                    return value if len(value) <= 160 else value[:157] + "..."
+                lines.extend(["", "    " + variant + "/" + case["case"] + " " + json.dumps(key),
+                              "    expected " + display(case["expected"]),
+                              "    observed " + display(case["observed"])])
     lines += ["", "## Interpretation", "", report["interpretation"], "",
               "Full command outputs, exit codes, exact decisions, and SHA-256 digests are in report.json and logs/.", ""]
     (root / "report.md").write_text("\n".join(lines), encoding="utf-8")

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · 0.2.0 development
+
+- Compare metadata compilation of a standalone library with two Rust versions.
+- Display expected and observed values for mismatched decisions.
+- Pin source hashes for the dated nightly example and check repository metadata in CI.
+
 ## 0.1.0
 
 Initial release candidate for Linux and Python 3.11 or later.
