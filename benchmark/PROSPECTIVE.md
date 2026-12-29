@@ -35,3 +35,13 @@ All five clients, candidate, baseline and decision criteria are unchanged.
 New Clippy warnings are operationalized as an increase in the warning count.
 The comparison cannot distinguish a replacement warning with the same count.
 The harness now records missing clients and continues to the other clients.
+
+## Execution
+
+The corrected immutable revision is
+[d4331cc](https://github.com/fraware/rust-semantic-interfaces/commit/d4331cce013faa1906457fa78a88fae94e4ce3a2).
+The GitHub workflow schedules two separate runner jobs for 5 February 2027 at
+10:17 UTC. The year guard prevents scheduled experiments in later years.
+If the stable channel is delayed, rerun the identical workflow manually once
+both releases are available and report the incomplete scheduled attempt.
+The workflow reads repository contents and leaves measurements in its job logs.

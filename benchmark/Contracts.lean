@@ -37,3 +37,38 @@ theorem sufficient_iff_decoder {X I : Type} (obs : I → X → Int)
   · rintro ⟨decode, correct⟩ x y eq
     rw [← correct x, ← correct y]
     exact congrArg decode (funext fun i => eq i.val i.property)
+
+/-- The example contract has a unique smallest adequate subset. -/
+inductive Channel where
+  | total | balance | unrelated
+
+abbrev State := Int × Int × Int
+
+def observe : Channel → State → Int
+  | .total, (a, b, _) => a + b
+  | .balance, (a, b, _) => a - b
+  | .unrelated, (_, _, c) => c
+
+theorem exact_example (keep : Channel → Prop) :
+    Sufficient observe (fun x => x.1) keep ↔ keep .total ∧ keep .balance := by
+  constructor
+  · intro h
+    constructor
+    · obtain ⟨i, hi, diff⟩ := witness_cut observe (fun x => x.1) keep h
+        (0, 0, 0) (1, 1, 0) (by decide)
+      cases i with
+      | total => exact hi
+      | balance => exact False.elim (diff (by decide))
+      | unrelated => exact False.elim (diff (by decide))
+    · obtain ⟨i, hi, diff⟩ := witness_cut observe (fun x => x.1) keep h
+        (0, 0, 0) (-1, 1, 0) (by decide)
+      cases i with
+      | balance => exact hi
+      | total => exact False.elim (diff (by decide))
+      | unrelated => exact False.elim (diff (by decide))
+  · rintro ⟨ht, hb⟩ ⟨x, y, z⟩ ⟨u, v, w⟩ h
+    have t := h .total ht
+    have b := h .balance hb
+    simp only [observe] at t b
+    change x = u
+    omega

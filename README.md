@@ -24,6 +24,8 @@ the lint matters here. Cargo accepts the original program throughout.
 
 | Question | Experiment |
 | --- | --- |
+| Can an omitted observation change a decision? | [Counterexamples and Lean proofs](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/REFINEMENT.md) |
+| What will be measured on the next release? | [Frozen prospective protocol](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/PROSPECTIVE.md) |
 | Which regressions have been reproduced? | [25-report register](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/REGISTER.md) |
 | Which warnings changed? | [40 Clippy reports across 10 releases](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/CLIPPY.md) |
 | Which nightly first accepted an overflowing literal? | [Bisection and reduction](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#localize-a-compiler-disagreement) |
