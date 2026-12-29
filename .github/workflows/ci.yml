@@ -68,3 +68,12 @@ jobs:
           python -m venv "$RUNNER_TEMP/installed"
           "$RUNNER_TEMP/installed/bin/python" -m pip install --no-index --no-deps "$GITHUB_WORKSPACE"/dist/*.whl
           "$RUNNER_TEMP/installed/bin/python" -I -m unittest discover -s compatkit/tests
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Record historical compiler decisions
+        run: python3 benchmark/history.py --install
