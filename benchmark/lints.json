@@ -1,0 +1,256 @@
+{
+  "commits": {
+    "1.69.0": "84c898d65adf2f39a5a98507f1fe0ce10a2b8dbc",
+    "1.75.0": "82e1608dfa6e0b5569232559e3d385fea5a93112",
+    "1.81.0": "eeb90cda1969383f56a2637cbd3037bdf598841c",
+    "1.83.0": "90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf",
+    "1.85.0": "4d91de4e48198da2e33413efdcd9cd2cc0c46688",
+    "1.86.0": "05f9846f893b09a1be1fc8560e33fc3c815cfecb",
+    "1.87.0": "17067e9ac6d7ecb70e50f92c1944e545188d2359",
+    "1.88.0": "6b00bc3880198600130e1cf62b8f8a93494488cc",
+    "1.89.0": "29483883eed69d5fb4db01964cdf2af4d86e9cb2",
+    "1.91.0": "f8297e351a40c1439a467bbbb6879088047f50b3"
+  },
+  "cases": {
+    "11299": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/11299",
+      "pattern": "aqqqqqqqqq",
+      "lint": "needless_pass_by_ref_mut",
+      "sha256": "72963dff5e2a38f26ee91e10ab0458fadb95ff425cc8e7faf28a6b723dd2f0ca"
+    },
+    "11561": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/11561",
+      "pattern": "aqqqqqqqqq",
+      "lint": "needless_pass_by_ref_mut",
+      "sha256": "c2d9246c8bd6e38a54d91754d7cd350427f0a767af5c773a38a717321fc7071a"
+    },
+    "13578": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/13578",
+      "pattern": "qqqwqqqqqq",
+      "lint": "extra_unused_lifetimes",
+      "sha256": "0819046ac15b5c1396104baa859238d2aa7f6aa4cf912ed8f99ffbb5eb346881"
+    },
+    "13776": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/13776",
+      "pattern": "qqqqqqqqqq",
+      "lint": "needless_late_init",
+      "sha256": "cf6bc330156003a420ad22890840bad51c67329634a3fd3eb93d95639a6b8d81"
+    },
+    "13795": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/13795",
+      "pattern": "wwwwqqqqqq",
+      "lint": "shadow_unrelated",
+      "sha256": "10931c2c900e95e0531322315219568c0fc93e32e3f3dd16e9d099e7045b987c"
+    },
+    "13883": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/13883",
+      "pattern": "wwwwwwwwww",
+      "lint": "manual_assert",
+      "sha256": "d84847f53f70319269d5cf91bc31eda64a2cc3ba6f0f1004dce7aae488b43baa"
+    },
+    "13900": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/13900",
+      "pattern": "qwwwwwwqqq",
+      "lint": "redundant_clone",
+      "sha256": "169e06a00e426c39a1acc5914ddf6bfdf917b153893e3f8813a4c92f7e4292e3"
+    },
+    "14013": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14013",
+      "pattern": "qqqqqwqqqq",
+      "lint": "missing_const_for_fn",
+      "sha256": "760f3866a132b5e5769f2ed79e2b1787e71de9ba0715a856010b251039e7cdee"
+    },
+    "14054": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14054",
+      "pattern": "wwwwwwwwww",
+      "lint": "arithmetic_side_effects",
+      "sha256": "e0df0e60da99c84afde32a890ab1ed4f16a315d724d6eb87ac3e4cd2c234718d"
+    },
+    "14091": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14091",
+      "pattern": "qqqqqwqqqq",
+      "lint": "missing_const_for_fn",
+      "sha256": "16bfe20e953a88041933e3e564a72f83b014382ab82e3304b924689d1b3d5302"
+    },
+    "14099": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14099",
+      "pattern": "wwwwwwwwww",
+      "lint": "match_bool",
+      "sha256": "5f99fefffce08373f76d5658d7d38d1d77fd195b32d9a2772ff807107e76f2bd"
+    },
+    "14148": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14148",
+      "pattern": "wwwwwwqqqq",
+      "lint": "needless_option_as_deref",
+      "sha256": "2b1e312a731ccb86a00bf220e34b03643ca230ed4cb16d84d79b5750a0b810d1"
+    },
+    "14189": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14189",
+      "pattern": "aaaaawqqqq",
+      "lint": "manual_slice_fill",
+      "sha256": "849f1801af068c36ca987f95ce651b8b6cf05561484693a3b6d16979288e2e6b"
+    },
+    "14192": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14192",
+      "pattern": "aaaaaqqqqq",
+      "lint": "manual_slice_fill",
+      "sha256": "470050ba86702354d09d95c4928ec82b6d6f686938a68967cd337f8443a0df87"
+    },
+    "14201": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14201",
+      "pattern": "aaaawwwwww",
+      "lint": "unnecessary_map_or",
+      "sha256": "2347fc6a56549abc9dc308cd48699a9b8d1506823596daa05603689a5fed41ed"
+    },
+    "14255": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14255",
+      "pattern": "awwwwwwqqq",
+      "lint": "missing_asserts_for_indexing",
+      "sha256": "9d8b9f0bf78c29d7a7cebca61f783fea887c8600a57cc66071d43aaf15efc191"
+    },
+    "14377": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14377",
+      "pattern": "wwwwwwwqqq",
+      "lint": "shadow_unrelated",
+      "sha256": "06e89086f22620e72bb2ac225223813db57487d76d012a803bfceeff3d64880e"
+    },
+    "14474": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14474",
+      "pattern": "wwwwwwwwww",
+      "lint": "needless_return",
+      "sha256": "ddc925e016bb17ba1254c83e9d9e6588de4fca354fb372234a92bc902827ddd6"
+    },
+    "14562": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14562",
+      "pattern": "wwwwwwwwww",
+      "lint": "should_implement_trait",
+      "sha256": "553df4a54623c0d1862928fab78b28cf9fd4cd7353b26fa881543a4036da832e"
+    },
+    "14577": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14577",
+      "pattern": "wwwwwwwwwq",
+      "lint": "unused_unit",
+      "sha256": "ec7c2312acc8ab2fe5d286754889c1d8fc4909166d0a60efc7a720d4ea9154ed"
+    },
+    "14607": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14607",
+      "pattern": "wwwwwwwqqq",
+      "lint": "needless_lifetimes",
+      "sha256": "9bb32d04dc55728c21aa0c83844eae607d86bdea991a2e1850826137b6f8f5dc"
+    },
+    "14704": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14704",
+      "pattern": "rwwwwwwwqq",
+      "lint": "unused_async",
+      "sha256": "f4f152ca63201105c873ceae4fb005c37e807db3eee823eeb3101b1e96390218"
+    },
+    "14716": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14716",
+      "pattern": "aawwwwwqqq",
+      "lint": "manual_unwrap_or_default",
+      "sha256": "f5548679f96d683facfabbb8e8c23c5ddb59b9f11c566afb17d94f715dd545e8"
+    },
+    "14754": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14754",
+      "pattern": "wwwwwwwwqq",
+      "lint": "needless_match",
+      "sha256": "dc834be4376f2bb84acff937a4c70ecef499f103b82235a0e0e5b47cd45b485c"
+    },
+    "14833": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14833",
+      "pattern": "qqwwwwwwqq",
+      "lint": "unnecessary_to_owned",
+      "sha256": "c77fa396191169d3219823b0223f4b1e5aabde379ad121d63dc372c479722b51"
+    },
+    "14929": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14929",
+      "pattern": "wwwwwwwwww",
+      "lint": "range_zip_with_len",
+      "sha256": "7cf0c0d6be117e536073317d4d62c455d2723bb60970e1961d79e3a1f29765e7"
+    },
+    "14930": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14930",
+      "pattern": "rrrrrrrrrr",
+      "lint": "print_literal",
+      "sha256": "989bd9d16dd06b27dfe99d1b97e14d6bc598fe03c09348e5c280417f1ad01975"
+    },
+    "14932": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14932",
+      "pattern": "wwwwwwwwwq",
+      "lint": "identity_op",
+      "sha256": "093f9303ef84a48c725f9ac14d22a037ee751048f2b7663b3857d4d3d1064618"
+    },
+    "14934": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/14934",
+      "pattern": "wwwwwwwwwq",
+      "lint": "borrow_deref_ref",
+      "sha256": "b64b42fa77b0a12e390fced1eb704304a9f420efa92d75b3744f7f73e3cdb8ad"
+    },
+    "15029": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15029",
+      "pattern": "aaaaawwqqq",
+      "lint": "double_ended_iterator_last",
+      "sha256": "924d192ce6db99beffc5f433d3e03b4439bf976e2d34dd73fc54dd02e5be8dca"
+    },
+    "15032": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15032",
+      "pattern": "wwwwwwwwqq",
+      "lint": "needless_match",
+      "sha256": "1f008f3b8a35e5d5cdac3d24c8bb3daab176f143bdf4078f462e32302e7281fb"
+    },
+    "15051": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15051",
+      "pattern": "aaaaawwwww",
+      "lint": "manual_ok_err",
+      "sha256": "b59f4fc1d2d58c716d92bfe30b3cdcd7fae6624e918df749a4b566970813cab7"
+    },
+    "15068": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15068",
+      "pattern": "wwwwwwwwwq",
+      "lint": "needless_range_loop",
+      "sha256": "3e229873125d49b6edcf07e1634eacfa9d098429dbb04c5256ba6750c434f436"
+    },
+    "15169": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15169",
+      "pattern": "rrrwwwwwwq",
+      "lint": "missing_panics_doc",
+      "sha256": "e4b04945656688a49a34861ec30c80ca3ba8d05e3a78b17e6925782978d47d8e"
+    },
+    "15176": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15176",
+      "pattern": "qqqqqqqwqq",
+      "lint": "unused_unit",
+      "sha256": "f4e60960e0d5c67a744f95d893e3d4d9b9ed2dc09664e7f1aa4bc1a72895fd4c"
+    },
+    "15204": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15204",
+      "pattern": "aaaaaaaaaq",
+      "lint": "manual_is_multiple_of",
+      "sha256": "2b9b13e64587ed38add2cff1959394b3af7a61e0081f59105478f90ffc3e650a"
+    },
+    "15225": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15225",
+      "pattern": "wwwwwwwwwq",
+      "lint": "arithmetic_side_effects",
+      "sha256": "d674560b98c5b96f0f95ff035be573e88d78f249ad8b52e847bf50e599e5183a"
+    },
+    "15254": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15254",
+      "pattern": "aaaaaaawww",
+      "lint": "manual_abs_diff",
+      "sha256": "48b3cc7b158f7cb66b0077799bb6005ef77df64b2e9a7bdca4df0a616531f34d"
+    },
+    "15305": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15305",
+      "pattern": "wwwwwwwwwq",
+      "lint": "unused_async",
+      "sha256": "88c7dff89ec9e3d81e390e699d0a03f626e395b862ee6e3b46e49d79a3dcc96d"
+    },
+    "15309": {
+      "issue": "https://github.com/rust-lang/rust-clippy/issues/15309",
+      "pattern": "wwwwwwwwwq",
+      "lint": "needless_range_loop",
+      "sha256": "9e8af0a22a3c3ae0df25a619f0bf9a2a8e4734db0cc1939b2cdc5398a2685321"
+    }
+  }
+}

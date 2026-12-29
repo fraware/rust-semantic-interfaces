@@ -1,4 +1,5 @@
 """Small independent reductions motivated by rust-lang/rust-clippy issue numbers."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -75,9 +76,29 @@ def measure(version, work):
 
 
 if __name__ == "__main__":
+    baseline = json.loads(Path(__file__).with_name("lints.json").read_text())
+    cases = baseline["cases"]
+    if tuple(baseline["commits"]) != VERSIONS or set(cases) != set(map(str, CASES)):
+        raise SystemExit("Clippy benchmark inventory changed")
+    for issue, (name, source) in CASES.items():
+        record = cases[str(issue)]
+        if (record["sha256"] != hashlib.sha256(source.encode()).hexdigest()
+                or record["lint"] != name or len(record["pattern"]) != len(VERSIONS)
+                or record["issue"] != f"https://github.com/rust-lang/rust-clippy/issues/{issue}"):
+            raise SystemExit(f"unregistered change to {issue}")
+    differences = []
     with tempfile.TemporaryDirectory() as tmp:
         for release in VERSIONS:
             subprocess.run(["rustup", "toolchain", "install", release, "--profile", "minimal",
                             "--component", "clippy"], check=True, timeout=180)
             compiler = subprocess.check_output(["rustc", "+" + release, "-vV"], text=True)
-            print("LINTS", json.dumps([release, compiler, measure(release, Path(tmp))]), flush=True)
+            commit = baseline["commits"][release]
+            if f"commit-hash: {commit}\n" not in compiler or "host: x86_64-unknown-linux-gnu" not in compiler:
+                raise RuntimeError(compiler)
+            results = measure(release, Path(tmp))
+            print("LINTS", json.dumps([release, compiler, results]), flush=True)
+            for issue, result in results.items():
+                if cases[str(issue)]["pattern"][VERSIONS.index(release)] != result[0]:
+                    differences.append((issue, release, result))
+    if differences:
+        raise SystemExit(f"changed Clippy observations: {differences}")

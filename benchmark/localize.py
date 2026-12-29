@@ -48,6 +48,9 @@ def main():
     parser.add_argument("--start", type=date.fromisoformat, default=date(2023, 4, 20))
     parser.add_argument("--end", type=date.fromisoformat, default=date(2023, 4, 24))
     parser.add_argument("--source", type=Path, help="trusted standalone Rust library")
+    parser.add_argument("--diagnostic", default="overflowing_literals",
+                        help="single rustc error code to preserve on the rejecting side")
+    parser.add_argument("--direction", choices=("lost-error", "new-error"), default="lost-error")
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
     size = (args.end - args.start).days + 1
@@ -56,6 +59,7 @@ def main():
     versions = ["nightly-" + str(args.start + timedelta(days=i)) for i in range(size)]
     source = args.source.read_text() if args.source else (
         "pub fn prefix() -> usize { 4 }\n" + CASES[115423] + "\npub struct Tail;\n")
+    expected = ("error", "accepted") if args.direction == "lost-error" else ("accepted", "error")
     commits = {}
     with tempfile.TemporaryDirectory() as work:
         @lru_cache(None)
@@ -70,23 +74,27 @@ def main():
             if outcome["accepted"]:
                 return "accepted"
             codes = [d["code"] for d in outcome["diagnostics"] if d["level"] == "error"]
-            return "overflow" if codes == ["overflowing_literals"] else "other"
+            return "error" if codes == [args.diagnostic] else "other"
 
         def bad(version):
             result = probe(version, source)
             print(version, commits[version], result, flush=True)
             if result == "other":
                 raise ValueError("unexpected rejection")
-            return result == "accepted"
+            return result == expected[1]
 
         good, affected = boundary(versions, bad)
         def preserves(text):
-            return probe(good, text) == "overflow" and probe(affected, text) == "accepted"
+            return (probe(good, text), probe(affected, text)) == expected
 
         reduced = reduce_lines(source, preserves)
         if not args.source and reduced.strip() != CASES[115423]:
             raise RuntimeError("unexpected reduction")
-        print(json.dumps(dict(good=good, affected=affected, commits=commits, reduced=reduced)))
+        result = dict(good=good, affected=affected, commits=commits, reduced=reduced)
+        reference = json.loads(Path(__file__).with_name("nightlies.json").read_text())
+        if not args.source and set(versions) == set(reference["commits"]) and result != reference:
+            raise RuntimeError("nightly boundary, source or compiler identity changed")
+        print(json.dumps(result))
 
 
 if __name__ == "__main__":

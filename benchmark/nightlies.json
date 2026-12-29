@@ -1,0 +1,12 @@
+{
+  "good": "nightly-2023-04-21",
+  "affected": "nightly-2023-04-22",
+  "commits": {
+    "nightly-2023-04-20": "39c6804b92aa202369e402525cee329556bc1db0",
+    "nightly-2023-04-24": "7f94b314cead7059a71a265a8b64905ef2511796",
+    "nightly-2023-04-22": "fec9adcdbc21469ef105162cc8cabf81c72d06be",
+    "nightly-2023-04-21": "8bdcc62cb0362869f0e7b43a6ae4f96b953d3cbc",
+    "nightly-2023-04-23": "b628260df0587ae559253d8640ecb8738d3de613"
+  },
+  "reduced": "pub fn render() -> String { format!(\"{}\", 300u8) }\n"
+}

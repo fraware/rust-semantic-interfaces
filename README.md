@@ -20,6 +20,16 @@ Removing the clone moves the original value before its last use.
 The edit fails on every sampled compiler. That independent check tells us why
 the lint matters here. Cargo accepts the original program throughout.
 
+## Reproduce the research
+
+| Question | Experiment |
+| --- | --- |
+| Which warnings changed? | [40 Clippy reports across 10 releases](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/CLIPPY.md) |
+| Which nightly first accepted an overflowing literal? | [Bisection and reduction](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#localize-a-compiler-disagreement) |
+| Does a machine edit preserve a tested behavior? | [Matched edit trials](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#validate-a-suggested-edit) |
+| What does agreement miss? | [Five version interfaces and controlled errors](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#five-project-comparison) |
+| Which observations suffice on a finite table? | [Contract discovery and counterexamples](https://github.com/fraware/rust-semantic-interfaces/tree/main/benchmark#finite-observation-contracts) |
+
 ## Check a Cargo workspace
 
 Use a trusted, self-contained workspace with a root `Cargo.lock`. Install both

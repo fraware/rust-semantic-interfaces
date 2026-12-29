@@ -2,6 +2,10 @@
 
 ## Unreleased · 0.2.0 development
 
+- Screen 40 historical Clippy reports, bisect nightly changes and reduce Rust witnesses.
+- Check actual Clippy edits for compilation before testing behavior in matched repetitions.
+- Evaluate five pinned version interfaces against shared and individual injected errors.
+- Discover all minimum observation sets on bounded finite tables with omission witnesses.
 - Compare locked Cargo workspaces on fresh copies and report named Clippy diagnostics by member.
 - Run the same check in a composite GitHub Action with verified reports and a job summary.
 - Replay a historical compiler matrix against pinned identities and source hashes.
