@@ -184,3 +184,15 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s benchmark
       - run: python3 benchmark/localize.py --install
+  register:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [types, analysis, docs, targets]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 benchmark/reproduce.py ${{ matrix.group }} --install

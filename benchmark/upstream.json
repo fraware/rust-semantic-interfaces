@@ -1,0 +1,46 @@
+{
+  "1": [
+    "tests/ui/wasm/auxiliary/link-name-in-foreign-crate.rs",
+    "69d508518597ea919819da3ad8c2cf840e58b09a"
+  ],
+  "115377": [
+    "tests/ui/imports/import-after-macro-expand-12.rs",
+    "f92e8c12fca81bf3ac28220f67561702483d44ee"
+  ],
+  "142541": [
+    "tests/ui/lint/dead-code/unused-struct-with-external-trait-impl.rs",
+    "9243de364ce19f23d28ac8d4390b08f06527caf1"
+  ],
+  "144060": [
+    "tests/ui/lint/dead-code/allow-unused-trait.rs",
+    "4eb63bd4d27ab4a7e35fb222e1ec799a2536055b"
+  ],
+  "145185": [
+    "tests/ui/methods/rigid-alias-bound-is-not-inherent.rs",
+    "3dd63df3f39b969242f7f3deea9c46beab3cd75b"
+  ],
+  "147285": [
+    "tests/ui/async-await/higher-ranked-normalize-assumptions.rs",
+    "ec9cf3a152214a0c091b20c11f002fa82dc3ddeb"
+  ],
+  "148347": [
+    "tests/ui/wasm/wasm-link-name-in-foreign-crate-respected.rs",
+    "e2ceeb8ae13e22b72c9278c238b5dccc2d13ea83"
+  ],
+  "150464": [
+    "tests/ui/inline-const/dont-eval-const-block-during-promotion.rs",
+    "3ecf7acf8edc9f43ede97e6706f0a56e0ae6ecaa"
+  ],
+  "151791": [
+    "tests/ui/layout/rigid-alias-no-params.rs",
+    "bc2622eb7ca644af64cc2c53af3433bd7336b195"
+  ],
+  "162109": [
+    "tests/ui/coercion/fudge-inference/closure-input-in-fn-ptr-arg-162109.rs",
+    "3a7faeb4ac4e06bdb8cd9fbe3adde93c6c1af2f9"
+  ],
+  "166229": [
+    "tests/ui/iterators/delegated.rs",
+    "a6c282d4bffa53a83dcc41aab204f0e1c4960c0a"
+  ]
+}
