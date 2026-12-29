@@ -136,3 +136,14 @@ jobs:
           if report["counts"] != {"pass": 2, "execution_failure": 2}:
               raise SystemExit(report["counts"])
           PY
+  consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compare Clippy on a necessary clone and reject the edited negative control
+        run: |
+          for version in 1.69.0 1.70.0 1.91.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
+          python3 benchmark/consumer.py
