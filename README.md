@@ -24,6 +24,8 @@ the lint matters here. Cargo accepts the original program throughout.
 
 | Question | Experiment |
 | --- | --- |
+| When does a rewrite release a resource early? | [Channel closure, discovered contracts and Lean proofs](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/RESOURCES.md) |
+| What happens in a real downstream module? | [Concrete iterator type mismatch](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/DOWNSTREAM.md) |
 | Can an automatic Clippy fix change ownership? | [Rc and Arc example, native replay and Lean model](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/OWNERSHIP.md) |
 | Can an omitted observation change a decision? | [Counterexamples and Lean proofs](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/REFINEMENT.md) |
 | What did Cargo, tests and Clippy miss? | [Downstream migrations, suggested edits and review burden](https://github.com/fraware/rust-semantic-interfaces/blob/main/benchmark/STUDY.md) |

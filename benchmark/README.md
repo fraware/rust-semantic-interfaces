@@ -1,6 +1,9 @@
 # Historical Rust compiler decisions
 
 [25-report register](REGISTER.md) · [Clippy matrix](CLIPPY.md) · [Edit validation](#validate-a-suggested-edit) · [Project study](#five-project-comparison)
+
+[Resource lifetime](RESOURCES.md) · [Downstream replay](DOWNSTREAM.md) · [Review timing](STUDY.md#local-timing-pilot) · [Runner comparison](RECONCILE.md)
+
 Run `python3 benchmark/history.py --install > observations.jsonl` on x86-64 GNU/Linux
 with rustup. Omit `--install` when the six minimal release toolchains are already
 installed. The runner compiles each embedded witness as an edition 2021 library,
