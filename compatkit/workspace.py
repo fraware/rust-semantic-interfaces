@@ -106,6 +106,16 @@ def decide(events: list, status: int, members: dict, lint: str | None) -> dict:
     return {"accepted": not status, "diagnostics": [list(x) for x in sorted(findings)]}
 
 
+def require_lint(listing: str, lint: str) -> None:
+    """Only accept individual enabled-driver lint entries, excluding group summaries."""
+    for line in listing.splitlines():
+        fields = line.split()
+        if (len(fields) >= 2 and fields[0].replace("-", "_") == lint
+                and fields[1] in {"allow", "warn", "deny", "forbid"}):
+            return
+    raise ValueError(f"{lint} unavailable in clippy-driver -W help")
+
+
 def execute(root: Path, mode: str, lint: str | None = None) -> dict:
     catalog = json.loads(Path("inventory.json").read_text())
     if inventory(root) != catalog:
@@ -136,7 +146,11 @@ def execute(root: Path, mode: str, lint: str | None = None) -> dict:
             version = cargo("clippy", "--version")
             version.check_returncode()
             print(version.stdout.decode().strip(), file=sys.stderr)
-            args.extend(["--no-deps", "--", "-W", lint])
+            listing = subprocess.check_output(
+                ["rustup", "run", env["RUSTUP_TOOLCHAIN"], "clippy-driver", "-W", "help"],
+                cwd=work, env=env, text=True)
+            require_lint(listing, lint)
+            args.extend(["--no-deps", "--", "--force-warn", lint])
         result = cargo(*args)
         sys.stderr.buffer.write(result.stdout)
         if inventory(work) != catalog or inventory(root) != catalog:

@@ -1,0 +1,163 @@
+{
+  "commits": {
+    "1.68.0": "2c8cc343237b8f7d5a3c3703e3a87f2eb2c54a74",
+    "1.69.0": "84c898d65adf2f39a5a98507f1fe0ce10a2b8dbc",
+    "1.70.0": "90c541806f23a127002de5b4038be731ba1458ca",
+    "1.71.1": "eb26296b556cef10fb713a38f3d16b9886080f26",
+    "1.81.0": "eeb90cda1969383f56a2637cbd3037bdf598841c",
+    "1.91.0": "f8297e351a40c1439a467bbbb6879088047f50b3"
+  },
+  "cases": {
+    "112856": {
+      "sha256": "2a7288a9c6413233193063d93db30e0db06d4780a50ca7908638016ea9fe7303",
+      "observations": {
+        "1.68.0": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ],
+        "1.69.0": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ],
+        "1.70.0": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ],
+        "1.71.1": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ],
+        "1.81.0": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ],
+        "1.91.0": [
+          false,
+          "warning:unreachable_code",
+          "error:E0308"
+        ]
+      }
+    },
+    "112895": {
+      "sha256": "4f617947a54f1fc97574ec3937bb9bcd9528ed443abe79b07cf6819039f14b30",
+      "observations": {
+        "1.68.0": [
+          true
+        ],
+        "1.69.0": [
+          true
+        ],
+        "1.70.0": [
+          false,
+          "error:implementation of `PartialEq` is not general enough"
+        ],
+        "1.71.1": [
+          false,
+          "error:implementation of `PartialEq` is not general enough"
+        ],
+        "1.81.0": [
+          false,
+          "error:implementation of `PartialEq` is not general enough"
+        ],
+        "1.91.0": [
+          false,
+          "error:implementation of `PartialEq` is not general enough"
+        ]
+      }
+    },
+    "114730": {
+      "sha256": "216180427cc3030e03f0dd544ffcddee6537b2d6d5b0585b65a20cd13e7a9076",
+      "observations": {
+        "1.68.0": [
+          true,
+          "warning:dead_code"
+        ],
+        "1.69.0": [
+          true,
+          "warning:dead_code"
+        ],
+        "1.70.0": [
+          true,
+          "warning:dead_code"
+        ],
+        "1.71.1": [
+          true
+        ],
+        "1.81.0": [
+          true,
+          "warning:dead_code"
+        ],
+        "1.91.0": [
+          true,
+          "warning:dead_code"
+        ]
+      }
+    },
+    "115423": {
+      "sha256": "d742be5c7328532955d76c33afee91662fff27864a53e784129243ac6168a703",
+      "observations": {
+        "1.68.0": [
+          false,
+          "error:overflowing_literals"
+        ],
+        "1.69.0": [
+          false,
+          "error:overflowing_literals"
+        ],
+        "1.70.0": [
+          false,
+          "error:overflowing_literals"
+        ],
+        "1.71.1": [
+          true
+        ],
+        "1.81.0": [
+          false,
+          "error:overflowing_literals"
+        ],
+        "1.91.0": [
+          false,
+          "error:overflowing_literals"
+        ]
+      }
+    },
+    "137128": {
+      "sha256": "9bab2da6f1fa3b4bf0dd4d0bf04b42639168608bf14b2ff0f165e8d0c798fc4c",
+      "observations": {
+        "1.68.0": [
+          true,
+          "warning:non_upper_case_globals"
+        ],
+        "1.69.0": [
+          false,
+          "error:visibility `pub` is not followed by an item",
+          "error:expected item, found keyword `const`"
+        ],
+        "1.70.0": [
+          false,
+          "error:visibility `pub` is not followed by an item",
+          "error:expected item, found keyword `const`"
+        ],
+        "1.71.1": [
+          false,
+          "error:visibility `pub` is not followed by an item",
+          "error:expected item, found keyword `const`"
+        ],
+        "1.81.0": [
+          false,
+          "error:visibility `pub` is not followed by an item",
+          "error:expected item, found keyword `const`"
+        ],
+        "1.91.0": [
+          true,
+          "warning:non_upper_case_globals"
+        ]
+      }
+    }
+  }
+}

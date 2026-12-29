@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from compatkit.schema import read_plan
-from compatkit.workspace import decide, prepare
+from compatkit.workspace import decide, prepare, require_lint
 
 ART = {"reason": "compiler-artifact", "package_id": "id", "target": {"kind": ["lib"]}}
 END = {"reason": "build-finished", "success": True}
@@ -20,6 +20,13 @@ def diagnostic(code, level="warning"):
 
 
 class WorkspaceTest(unittest.TestCase):
+    def test_registry(self):
+        listing = "  clippy::needless-return  warn    description\nclippy::all clippy::needless-return"
+        require_lint(listing, LINT)
+        for invalid in ("clippy::all", "clippy::missing", "clippy::needless"):
+            with self.assertRaises(ValueError):
+                require_lint(listing, invalid)
+
     def test_bad_streams(self):
         for events in [[], [ART], [END], [ART, END, END], [END, ART],
                        [diagnostic("unknown_lints"), ART, END],

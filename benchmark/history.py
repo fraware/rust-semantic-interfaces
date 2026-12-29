@@ -52,6 +52,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install", action="store_true", help="install missing rustup releases")
     args = parser.parse_args()
+    baseline = json.loads(Path(__file__).with_name("baseline.json").read_text())
+    if set(baseline["cases"]) != {str(i) for i in CASES} or set(baseline["commits"]) != set(VERSIONS):
+        raise SystemExit("incomplete benchmark baseline")
+    changed = []
     with tempfile.TemporaryDirectory() as work:
         for version in VERSIONS:
             if args.install:
@@ -60,11 +64,24 @@ def main():
             compiler = subprocess.check_output(["rustc", "+" + version, "-vV"], text=True)
             if f"release: {version}\n" not in compiler:
                 raise RuntimeError(compiler)
+            commit = baseline["commits"][version]
+            if f"commit-hash: {commit}\n" not in compiler or "host: x86_64-unknown-linux-gnu\n" not in compiler:
+                raise RuntimeError("benchmark expects the recorded compiler and x86_64 Linux host")
             for issue, source in CASES.items():
                 result = observe(version, source, Path(work))
+                expected = baseline["cases"][str(issue)]
+                observed = [result["accepted"]] + [
+                    d["level"] + ":" + (d["code"] or d["message"]) for d in result["diagnostics"]
+                ]
+                if (hashlib.sha256(source.encode()).hexdigest() != expected["sha256"]
+                        or observed != expected["observations"][version]):
+                    changed.append((issue, version))
                 print(json.dumps({"issue": issue, "version": version, "compiler": compiler,
                                   "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
                                   **result}), flush=True)
+
+    if changed:
+        raise SystemExit(f"Historical observations changed: {changed}")
 
 
 if __name__ == "__main__":
