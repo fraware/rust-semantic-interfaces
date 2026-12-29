@@ -216,6 +216,7 @@ jobs:
           lean --version
           lean benchmark/Contracts.lean
           lean benchmark/Ownership.lean
+          lean benchmark/Resource.lean
           python3 -m compatkit refine benchmark/linear.json --lean "$RUNNER_TEMP/Result.lean"
           lean "$RUNNER_TEMP/Result.lean"
   migrations:
