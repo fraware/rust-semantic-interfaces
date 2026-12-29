@@ -259,6 +259,7 @@ jobs:
           python3 benchmark/native_fix.py
           python3 benchmark/ownership_contract.py
           python3 benchmark/resources.py
+          python3 benchmark/channel.py
   module-replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

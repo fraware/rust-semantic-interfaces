@@ -89,6 +89,10 @@ if __name__ == "__main__":
     src = fetch("src/common/toposort.rs", SITE["sha256"])
     check_site(SITE, src.decode())
     lock = fetch("Cargo.lock", LOCK)
+    rows = []
     for version in ("1.85.0", "1.86.0", "1.101.0"):
         with tempfile.TemporaryDirectory() as work:
-            print("MODULE", json.dumps(replay(Path(work), version, src, lock)), flush=True)
+            rows.append(replay(Path(work), version, src, lock))
+            print("MODULE", json.dumps(rows[-1]), flush=True)
+    if rows != json.loads(Path(__file__).with_name("module-baseline.json").read_text()):
+        raise RuntimeError("pinned downstream outcomes changed")
