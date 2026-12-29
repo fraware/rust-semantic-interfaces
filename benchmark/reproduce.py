@@ -13,7 +13,7 @@ GROUPS = {
     "types": {166229: [99, 100, 101], 162109: [98, 99, 101], 164571: [90, 91, "nightly-2026-12-18"],
               157565: [53, 54, 101]},
     "analysis": {147285: [89, 90, 95], 145185: [88, 89, 95], 144060: [88, 90, 95],
-                 150464: [87, 88, 95], 151791: [91, 93, 95]},
+                 150464: [87, 88, 95], 151791: [85, 88, 90, 92, 93, 95]},
     "docs": {149786: [92, 93, 101], 136777: [84, 85, 101], 134221: [81, 82, 101]},
     "targets": {142541: [37, 81, 95], 115377: [51, 52, 81], 148347: [90, 91, 95]},
 }
@@ -67,7 +67,7 @@ def measure(issue, version, root):
     flags = ["--edition", "2015" if issue in (142541, 157565, 115377) else
              "2024" if issue == 147285 else "2021", "--emit=metadata"]
     if issue == 151791:
-        flags = ["--edition=2021", "-O", "-Cdebug-assertions=on", "--emit=obj"]
+        flags = ["--edition=2021", "-Copt-level=1", "-Cdebug-assertions=on", "--emit=obj"]
     if issue == 148347:
         target = "wasm32-wasip1"
         (root / "aux.rs").write_bytes(source(1))
@@ -92,6 +92,8 @@ def main():
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
     seen = {}
+    baseline = json.loads((ROOT / "register-baseline.json").read_text())
+    changed = []
     for issue, minors in GROUPS[args.group].items():
         fixture = source(issue) if issue != 149786 else b""
         for minor in minors:
@@ -111,6 +113,12 @@ def main():
                 (folder / "main.rs").write_bytes(fixture)
                 result = measure(issue, version, folder)
                 print("TRIAL", json.dumps([issue, version, seen[version], result]), flush=True)
+                if str(issue) in baseline:
+                    expected = baseline[str(issue)][version]
+                    if seen[version] != expected["compiler"] or json.loads(json.dumps(result)) != expected["observation"]:
+                        changed.append((issue, version))
+    if changed:
+        raise SystemExit(f"registered observations changed: {changed}")
 
 
 if __name__ == "__main__":
