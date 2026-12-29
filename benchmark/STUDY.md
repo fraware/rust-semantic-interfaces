@@ -154,3 +154,27 @@ Keep the original task file byte-for-byte unchanged. Scoring checks the session
 digest and task IDs, rejects duplicate JSON fields and invalid timings, and
 excludes paused time even on interrupted sessions. This catches accidental
 packet mix-ups. It provides no independent authentication of participant logs.
+
+### Paired analysis
+
+Keep one private directory per randomized block, with tasks.json, session.jsonl
+and key.json. Assign globally distinct opaque task IDs. Include every enrolled
+block once, in enrollment order. Run from the checkout with Python 3.11+.
+
+```bash
+python3 benchmark/field.py ~/pilot/block-*
+```
+
+The report gives complete-pair median active time differences in seconds and
+counts errors separately. Missing and abandoned tasks count as zero or one
+possible missed action to bound the difference in missed-action counts.
+Retain the external enrollment log. The script cannot detect omitted directories.
+
+For 1–20 fully observed blocks, the report also enumerates the two-sided
+randomization tail for the absolute sum of paired differences rounded to
+milliseconds. Divide extreme by assignments. This tests the sharp null of
+no assignment effect on any task, conditional on task order, assuming independent
+fair within-block assignment and no interference or carryover. It does not
+test the median or establish acceptable error rates. With any missing outcome
+or more than 20 blocks the tail is omitted. Do not select blocks after review.
+This pilot does not cover the planned 30-day follow-up or total labor.
