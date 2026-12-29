@@ -1,0 +1,218 @@
+{
+  "sha256": "9ccc376ddb7a7936ccc548656cfd6cff9719a4717fe07a7acfd4e865cf6dd9c7",
+  "pairs": 342,
+  "changes": {
+    "early": 30,
+    "recover": 24,
+    "borrow": 8
+  },
+  "learned": {
+    "recover": {
+      "training": 54,
+      "transfer": 117,
+      "contracts": [
+        {
+          "keys": [
+            "alias",
+            "empty",
+            "exhausted"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 6,
+          "omissions": {
+            "alias": [
+              18,
+              21
+            ],
+            "empty": [
+              0,
+              18
+            ],
+            "exhausted": [
+              9,
+              18
+            ]
+          }
+        },
+        {
+          "keys": [
+            "alias",
+            "exhausted",
+            "zero_steps"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 8,
+          "omissions": {
+            "alias": [
+              18,
+              21
+            ],
+            "exhausted": [
+              18,
+              36
+            ],
+            "zero_steps": [
+              0,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    "borrow": {
+      "training": 54,
+      "transfer": 117,
+      "contracts": [
+        {
+          "keys": [
+            "alias",
+            "empty",
+            "exhausted",
+            "weak"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 12,
+          "omissions": {
+            "alias": [
+              18,
+              21
+            ],
+            "empty": [
+              0,
+              18
+            ],
+            "exhausted": [
+              9,
+              18
+            ],
+            "weak": [
+              18,
+              19
+            ]
+          }
+        },
+        {
+          "keys": [
+            "alias",
+            "exhausted",
+            "weak",
+            "zero_steps"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 16,
+          "omissions": {
+            "alias": [
+              18,
+              21
+            ],
+            "exhausted": [
+              18,
+              36
+            ],
+            "weak": [
+              18,
+              19
+            ],
+            "zero_steps": [
+              0,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    "early": {
+      "training": 54,
+      "transfer": 117,
+      "contracts": [
+        {
+          "keys": [
+            "alias",
+            "exhausted"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 4,
+          "omissions": {
+            "alias": [
+              0,
+              3
+            ],
+            "exhausted": [
+              9,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    "joint": {
+      "training": 54,
+      "transfer": 117,
+      "contracts": [
+        {
+          "keys": [
+            "alias",
+            "empty",
+            "exhausted",
+            "weak"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 12,
+          "omissions": {
+            "alias": [
+              0,
+              3
+            ],
+            "empty": [
+              0,
+              18
+            ],
+            "exhausted": [
+              9,
+              18
+            ],
+            "weak": [
+              18,
+              19
+            ]
+          }
+        },
+        {
+          "keys": [
+            "alias",
+            "exhausted",
+            "weak",
+            "zero_steps"
+          ],
+          "errors": 0,
+          "missing": 0,
+          "patterns": 16,
+          "omissions": {
+            "alias": [
+              0,
+              3
+            ],
+            "exhausted": [
+              18,
+              36
+            ],
+            "weak": [
+              18,
+              19
+            ],
+            "zero_steps": [
+              0,
+              18
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

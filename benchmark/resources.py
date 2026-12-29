@@ -79,6 +79,20 @@ def analyze(raw):
                 changes=dict(counts), learned=results)
 
 
+def check_model(raw):
+    """Test the bridge from measured Rust rows to the mathematical assumptions."""
+    for key, observed in parse(raw).items():
+        kind, n, k, other, weak, edit = key
+        release = bool(edit and k == n)
+        early = release and not other
+        owns = early and k > 0
+        expected = dict(value=7*k, strong=(other + 2 - int(release)) if k else 0,
+                        weak=weak if k else 0, recover=int(owns), borrow=int(owns and not weak),
+                        early=int(early), late=int(other == 0))
+        if expected != observed:
+            raise RuntimeError((kind, key, expected, observed))
+
+
 def main():
     with tempfile.TemporaryDirectory() as work:
         binary = Path(work) / "probe"
@@ -92,6 +106,9 @@ def main():
             result = analyze(raw)
             print("RESOURCE", version, level, identification.split("commit-hash: ")[1].splitlines()[0],
                   json.dumps(result), flush=True)
+            check_model(raw)
+            if result != json.loads((ROOT / "resource-baseline.json").read_text()):
+                raise RuntimeError("measurements or discovered contracts changed")
             if baseline is not None and raw != baseline:
                 raise RuntimeError("profiles or releases disagree")
             baseline = raw
