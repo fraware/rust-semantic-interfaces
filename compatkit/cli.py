@@ -66,7 +66,18 @@ def main(argv: list[str] | None = None) -> int:
     for option in ("before", "after", "trait", "expect"):
         dispatch.add_argument("--" + option, required=True)
     dispatch.add_argument("--out", type=Path, required=True)
+    discovery = commands.add_parser("discover", help="experimental: minimize finite observation contracts")
+    discovery.add_argument("rows", type=Path)
     args = parser.parse_args(argv)
+    if args.action == "discover":
+        from .contracts import read_contracts
+        try:
+            result = read_contracts(args.rows)
+            print(result)
+            return int(json.loads(result)["status"] == "insufficient")
+        except (OSError, ValueError, RecursionError) as exc:
+            print(f"discovery incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "resolve":
         from .resolution import resolve
         try:

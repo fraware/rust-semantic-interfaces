@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-VERSIONS = ("1.69.0", "1.75.0", "1.81.0", "1.85.0", "1.86.0", "1.87.0", "1.88.0", "1.89.0", "1.91.0")
+VERSIONS = ("1.69.0", "1.75.0", "1.81.0", "1.83.0", "1.85.0", "1.86.0", "1.87.0", "1.88.0", "1.89.0", "1.91.0")
 CASES = {
     15309: ("needless_range_loop", "fn f(a: [u8; 8]) { for j in 0..8 { std::hint::black_box((a[j], [2; 8][j])); } }"),
     15305: ("unused_async", 'async fn fetch() -> u16 { todo!("later") }'),
@@ -35,6 +35,14 @@ CASES = {
     14192: ("manual_slice_fill", "fn f(s:&mut [usize]){for i in 0..s.len(){s[i]=i;}}"),
     14189: ("manual_slice_fill", "fn f(){let mut data=vec![1u8,2];for item in &mut data{*item=!*item;}println!(\"{data:?}\");}"),
     14148: ("needless_option_as_deref", "fn consume(_:Option<&mut String>){} trait Hook{fn run(&self,mut x:Option<&mut String>){consume(x.as_deref_mut());consume(x);}}"),
+    14099: ("match_bool", "fn f(flag:bool){match flag {true=>'exit:{break 'exit;},false=>()}}"),
+    14091: ("missing_const_for_fn", "struct Guard<'a>(u32,&'a mut Vec<u8>);impl Guard<'_>{fn id(self)->u32{let g=std::mem::ManuallyDrop::new(self);g.0}}"),
+    14054: ("arithmetic_side_effects", "fn concatenate(a:String,b:String)->String{a+&b}"),
+    14013: ("missing_const_for_fn", "pub fn access(p:&std::sync::Arc<u8>)->&u8{p}"),
+    13900: ("redundant_clone", 'fn pair(x:impl Clone+std::fmt::Display)->String{let y=x.clone();format!("{}/{}",x,y)}'),
+    13883: ("manual_assert", 'fn f(){if cfg!(debug_assertions){panic!("development")}}'),
+    13795: ("shadow_unrelated", "struct Node{n:u8} fn take(n:Node)->u8{let Node{n,..}=n;n}"),
+    13776: ("needless_late_init", "macro_rules! set{($p:ident)=>{$p=3;}} fn f()->u8{let val;set!(val);val}"),
     13578: ("extra_unused_lifetimes", "trait Ref{} impl<'a,T:'a> Ref for Box<T> where &'a T:Ref {}"),
     11561: ("needless_pass_by_ref_mut", "pub fn adapt(p:&mut impl FnMut(u8)->bool)->impl FnMut(&u8)->bool + '_ {move |v|p(*v)}"),
     11299: ("needless_pass_by_ref_mut", "async fn tick(n:&mut usize){async{*n+=2;}.await;}"),
