@@ -10,12 +10,12 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 GROUPS = {
-    "types": {166229: [99, 100, 101], 162109: [98, 99, 101], 164571: [90, 91, 101],
+    "types": {166229: [99, 100, 101], 162109: [98, 99, 101], 164571: [90, 91, "nightly-2026-12-18"],
               157565: [53, 54, 101]},
     "analysis": {147285: [89, 90, 95], 145185: [88, 89, 95], 144060: [88, 90, 95],
-                 150464: [87, 88, 95], 151791: [92, 93, 95]},
+                 150464: [87, 88, 95], 151791: [91, 93, 95]},
     "docs": {149786: [92, 93, 101], 136777: [84, 85, 101], 134221: [81, 82, 101]},
-    "targets": {142541: [37, 38, 95], 115377: [51, 52, 81], 148347: [90, 91, 95]},
+    "targets": {142541: [37, 81, 95], 115377: [51, 52, 81], 148347: [90, 91, 95]},
 }
 SOURCES = {
     157565: "#[cfg(any())] type Unused = dyn + dyn; fn main() {}",
@@ -57,7 +57,7 @@ def measure(issue, version, root):
         return {"width": bool(re.search(r"64-bit|target_pointer_width", block[:1600])),
                 "portability": re.findall(r'(?i).{0,30}64-bit.{0,30}', block[:1600])[:2]}
     if issue == 136777:
-        run(rustdoc + ["--edition=2021", "--crate-name", "probe", "main.rs"], root)
+        run(rustdoc + ["--edition=2021", "--crate-name", "probe", "-o", ".", "main.rs"], root)
         html = (root / "probe/index.html").read_text()
         return {"links": re.findall(r'href="([^"]+)"[^>]*>(first|second)</a>', html)}
     if issue == 134221:
@@ -95,7 +95,7 @@ def main():
     for issue, minors in GROUPS[args.group].items():
         fixture = source(issue) if issue != 149786 else b""
         for minor in minors:
-            version = f"1.{minor}.0"
+            version = minor if isinstance(minor, str) else f"1.{minor}.0"
             with tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
                 if version not in seen:

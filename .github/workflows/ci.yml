@@ -196,3 +196,30 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 benchmark/reproduce.py ${{ matrix.group }} --install
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the generic theorem and generated integer certificates
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.19.0-linux/bin:$PATH"
+          lean --version
+          lean benchmark/Contracts.lean
+          python3 -m compatkit refine benchmark/linear.json --lean "$RUNNER_TEMP/Result.lean"
+          lean "$RUNNER_TEMP/Result.lean"
+  migrations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          for version in 1.79.0 1.80.0 1.101.0; do rustup toolchain install "$version" --profile minimal --component clippy; done
+          python3 benchmark/migrations.py

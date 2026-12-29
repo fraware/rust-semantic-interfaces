@@ -68,7 +68,17 @@ def main(argv: list[str] | None = None) -> int:
     dispatch.add_argument("--out", type=Path, required=True)
     discovery = commands.add_parser("discover", help="experimental: minimize finite observation contracts")
     discovery.add_argument("rows", type=Path)
+    refine = commands.add_parser("refine", help="experimental: refine integer linear contracts")
+    refine.add_argument("model", type=Path)
+    refine.add_argument("--lean", type=Path, help="write a new Lean proof source file")
     args = parser.parse_args(argv)
+    if args.action == "refine":
+        from .refine import run as refine_model
+        try:
+            return refine_model(args.model, args.lean)
+        except (OSError, ValueError, RecursionError) as exc:
+            print(f"refinement incomplete: {exc}", file=sys.stderr)
+            return 2
     if args.action == "discover":
         from .contracts import read_contracts
         try:

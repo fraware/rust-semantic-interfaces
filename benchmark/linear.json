@@ -1,0 +1,8 @@
+{
+  "observations": {
+    "accepted_total": [1, 1, 0],
+    "checked_balance": [1, -1, 0],
+    "unrelated_count": [0, 0, 1]
+  },
+  "decision": [1, 0, 0]
+}
