@@ -49,3 +49,19 @@ for the registered pair after release. Install both corresponding stable
 toolchains with Clippy first. Run from the repository root with network access
 for locked dependency retrieval. The job emits VECTOR and COMPARISON records.
 Any result other than stable requests review and exits nonzero.
+
+## Historical rehearsal and execution
+
+[Rehearsal](https://github.com/fraware/rust-semantic-interfaces/actions/runs/52475432027)
+on 1.80.0 and 1.101.0 produced [six records](coverage-rehearsal.json).
+All three clients passed on both releases, including the original assertions,
+the added observations and matched Cargo tests. No Clippy warnings appeared.
+The 134,351 inputs per release represent three correlated client measurements.
+There were zero new mismatches. Neither release was held out.
+
+The [supplementary workflow](../.github/workflows/coverage-study.yml) pins
+[4c1ebae](https://github.com/fraware/rust-semantic-interfaces/commit/4c1ebae3df4773ccaccb4d677f4cef82e1e5631e)
+for two fresh jobs at 10:37 UTC on 5 February 2027. Preserve each runner's log
+including failures. If stable is delayed, record missing observations and
+manually dispatch the identical comparison after release. Do not combine
+these counts with the original five-client experiment.

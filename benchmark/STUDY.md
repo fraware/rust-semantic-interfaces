@@ -109,3 +109,42 @@ python3 benchmark/natural.py
 The [prospective study](PROSPECTIVE.md) uses a separate frozen revision.
 Historical measurements played a role in client selection and harness
 debugging. They are exploratory.
+
+## Local timing pilot
+
+[review.py](review.py) measures time to an initial decision on two distinct,
+comparable real tasks per consenting reviewer and project. Assign one full and
+one reduced view randomly, independently randomizing task order. Each task
+appears once. Enroll consecutive eligible pairs before seeing the assignment.
+Keep an external enrollment log including interrupted and missing sessions.
+Keep all participant files in a private directory outside the checkout.
+The script sends no data and stores no diagnostic text in the results.
+
+Provide a JSON array with exactly two task objects. Use opaque unique `id`
+strings, a neutral `context` describing the code and expected behavior, and
+`before` and `after` objects. Each observation contains a boolean `present`
+and arrays `edits`, `messages` and `children` following [lints.py](lints.py).
+Use reviewed source excerpts and retain full evidence for adjudication.
+Exclude unavailable observations before randomization. Avoid leaking the
+messages into the shared context. A coordinator prepares the files.
+Use a private terminal with Python 3.11 or later.
+
+```bash
+umask 077
+python3 benchmark/review.py run ~/pilot/tasks.json ~/pilot/session.jsonl
+python3 benchmark/review.py score ~/pilot/session.jsonl ~/pilot/key.json
+```
+
+Choose `act` when the upgrade needs corrective action and `accept` otherwise.
+Use `full` to see additional detail, `pause` only for interruptions, and
+`abandon` for unresolved tasks. Include investigation and reruns in the timer.
+An independent reviewer receives the original full task files without the
+session log or assignments. They supply a JSON object mapping both task IDs
+to adjudicated decisions (`act` or `accept`). Resolve disputed labels before
+scoring. Never use the participant's answer as ground truth.
+
+Report paired reduced minus full time, errors, missed actions, escalations,
+abandonments and missing tasks. Timing includes display and depends on honest
+pause reporting. A negative difference in one pair is descriptive. Track
+subsequent corrections and reopened decisions for 30 days separately. This
+tool measures initial review only. No human observations are included here.
