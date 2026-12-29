@@ -73,8 +73,8 @@ def observe(root, version, path, source):
     return int(proc.stdout)
 
 
-def measure(root, version, name):
-    body, value, extra = CASES[name]
+def measure(root, version, name, case=None):
+    body, value, extra = CASES[name] if case is None else case
     (root / "src").mkdir()
     (root / "Cargo.toml").write_text('[package]\nname="probe"\nversion="0.1.0"\nedition="2021"\n')
     (root / "src/main.rs").write_text('fn main(){println!("{}",probe::sample().1);}')

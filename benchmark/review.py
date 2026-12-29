@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import math
+import os
 from pathlib import Path
 import random
 import time
@@ -16,7 +18,7 @@ def validate(tasks):
     if not isinstance(tasks, list) or len(tasks) != 2:
         raise ValueError("supply exactly two tasks")
     for task in tasks:
-        if set(task) != {"id", "context", "before", "after"}:
+        if not isinstance(task, dict) or set(task) != {"id", "context", "before", "after"}:
             raise ValueError("expected id, context, before and after")
         if not all(isinstance(task[k], str) and task[k].strip() for k in ("id", "context")):
             raise ValueError("empty task identifier or context")
@@ -53,8 +55,10 @@ def collect(task, arm, ask=input, clock=time.monotonic):
                 break
             if choice == "pause":
                 stopped = clock()
-                ask("Press Enter to resume > ")
-                pauses += clock() - stopped
+                try:
+                    ask("Press Enter to resume > ")
+                finally:
+                    pauses += clock() - stopped
             if choice == "full":
                 escalated = arm == "reduced"
                 print(json.dumps(display(task, "full"), indent=2))
@@ -64,17 +68,29 @@ def collect(task, arm, ask=input, clock=time.monotonic):
                 paused_seconds=pauses, escalated=escalated, decision=decision)
 
 
-def run(source, output):
-    raw = source.read_bytes()
-    tasks = json.loads(raw)
-    validate(tasks)
-    if output.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+def unique(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return data
+
+
+def private(path):
+    if path.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
         raise ValueError("keep private records outside this repository")
+    return path
+
+
+def run(source, output):
+    raw = private(source).read_bytes()
+    tasks = json.loads(raw, object_pairs_hook=unique)
+    validate(tasks)
+    private(output)
     rng = random.SystemRandom()
     arms = list(ARMS)
     rng.shuffle(tasks)
     rng.shuffle(arms)
-    with output.open("x", encoding="utf-8") as stream:
+    with open(output, "x", encoding="utf-8", opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
         def save(data):
             print(json.dumps(data), file=stream, flush=True)
         save(dict(sha256=hashlib.sha256(raw).hexdigest(),
@@ -85,14 +101,27 @@ def run(source, output):
 
 def score(records, truth):
     """Use separately supplied blind adjudications. Never impute unfinished tasks."""
-    assignment = records[0]["assignment"]
+    if not records or not isinstance(records[0], dict) or not isinstance(truth, dict):
+        raise ValueError("missing assignment or invalid adjudications")
+    assignment = records[0].get("assignment")
+    if not isinstance(assignment, dict) or any(v not in ARMS for v in assignment.values()):
+        raise ValueError("invalid assignment")
     if sorted(assignment.values()) != sorted(ARMS) or set(assignment) != set(truth):
         raise ValueError("assignment and adjudication mismatch")
     if any(v not in CALLS for v in truth.values()):
         raise ValueError("unresolved adjudication")
     rows = {}
     for row in records[1:]:
+        fields = {"id", "arm", "active_seconds", "paused_seconds", "decision", "escalated"}
+        if not isinstance(row, dict) or set(row) != fields or not isinstance(row["id"], str):
+            raise ValueError("invalid session record")
         key, arm = row["id"], row["arm"]
+        for field in ("active_seconds", "paused_seconds"):
+            val = row[field]
+            if type(val) not in (float, int) or not 0 <= val <= 1e308 or not math.isfinite(val):
+                raise ValueError("invalid timing")
+        if type(row["escalated"]) is not bool or (arm == "full" and row["escalated"]):
+            raise ValueError("invalid escalation")
         if assignment.get(key) != arm or arm in rows or arm not in ARMS:
             raise ValueError("unexpected result")
         if row["decision"] not in (*CALLS, "abandoned"):
@@ -115,14 +144,32 @@ def score(records, truth):
     return result
 
 
+def score_files(session, adjudications, source):
+    """Check that the adjudicated packet matches the one used for allocation."""
+    entries = [json.loads(line, object_pairs_hook=unique)
+               for line in private(session).read_text(encoding="utf-8").splitlines()]
+    raw = private(source).read_bytes()
+    tasks = json.loads(raw, object_pairs_hook=unique)
+    validate(tasks)
+    if (not entries or not isinstance(entries[0], dict)
+            or entries[0].get("sha256") != hashlib.sha256(raw).hexdigest()):
+        raise ValueError("session does not match the original task file")
+    truth = json.loads(private(adjudications).read_bytes(), object_pairs_hook=unique)
+    if not isinstance(truth, dict) or set(truth) != {t["id"] for t in tasks}:
+        raise ValueError("adjudication ids differ from original tasks")
+    return score(entries, truth)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["run", "score"])
     parser.add_argument("source", type=Path)
     parser.add_argument("other", type=Path)
+    parser.add_argument("--tasks", type=Path, help="original task file for scoring")
     args = parser.parse_args()
     if args.mode == "run":
         run(args.source, args.other)
     else:
-        entries = [json.loads(line) for line in args.source.read_text().splitlines()]
-        print(json.dumps(score(entries, json.loads(args.other.read_text())), indent=2))
+        if not args.tasks:
+            parser.error("score needs --tasks with the original packet")
+        print(json.dumps(score_files(args.source, args.other, args.tasks), indent=2))

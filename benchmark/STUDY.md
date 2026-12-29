@@ -132,7 +132,7 @@ Use a private terminal with Python 3.11 or later.
 ```bash
 umask 077
 python3 benchmark/review.py run ~/pilot/tasks.json ~/pilot/session.jsonl
-python3 benchmark/review.py score ~/pilot/session.jsonl ~/pilot/key.json
+python3 benchmark/review.py score ~/pilot/session.jsonl ~/pilot/key.json --tasks ~/pilot/tasks.json
 ```
 
 Choose `act` when the upgrade needs corrective action and `accept` otherwise.
@@ -148,3 +148,9 @@ abandonments and missing tasks. Timing includes display and depends on honest
 pause reporting. A negative difference in one pair is descriptive. Track
 subsequent corrections and reopened decisions for 30 days separately. This
 tool measures initial review only. No human observations are included here.
+
+
+Keep the original task file byte-for-byte unchanged. Scoring checks the session
+digest and task IDs, rejects duplicate JSON fields and invalid timings, and
+excludes paused time even on interrupted sessions. This catches accidental
+packet mix-ups. It provides no independent authentication of participant logs.

@@ -240,3 +240,4 @@ jobs:
             rustup toolchain install "$v" --profile minimal --component clippy
           done
           python3 benchmark/effects.py
+          python3 benchmark/ownership.py
